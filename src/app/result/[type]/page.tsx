@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ResultPicks from "@/components/ResultPicks";
 import types from "@/data/types.json";
+import { accentForSlug } from "@/lib/palette";
 import { SITE_URL, characterSrc, slugForType, typeIdForSlug } from "@/lib/site";
 
 type Params = { type: string };
@@ -46,6 +47,7 @@ export default async function ResultPage({ params }: { params: Promise<Params> }
   const id = typeIdForSlug(slug);
   const type = types.find((item) => item.id === id);
   if (!type || !id) notFound();
+  const accent = accentForSlug(slug);
   const url = `${SITE_URL}/result/${slug}/`;
   const ld = {
     "@context": "https://schema.org",
@@ -59,8 +61,14 @@ export default async function ResultPage({ params }: { params: Promise<Params> }
     <main className="wrap" id="content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="hero-type">
-        <img src={characterSrc(slug)} alt={type.character.alt} width={1024} height={1024} />
-        <div className="panel">
+        <img
+          src={characterSrc(slug)}
+          alt={type.character.alt}
+          width={1024}
+          height={1024}
+          style={{ background: accent.tint }}
+        />
+        <div className="panel" style={{ background: accent.tint }}>
           <h1>{type.name}</h1>
           <p>{type.blurb}</p>
         </div>

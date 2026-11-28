@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public" / "og"
 FONTS = ROOT / "public" / "fonts"
 CHARS = ROOT / "public" / "art" / "characters"
-OFF, INK, LAV, BLUE = (243, 246, 237), (0, 0, 0), (212, 182, 255), (26, 56, 206)
+OFF, INK, SOFT, BLUE = "#F3F6ED", "#000000", "#3D3E3B", "#1A38CE"
+LAV = "#D4B6FF"
 SITE = "https://plantidote.pages.dev"
 
 SLUGS = {
@@ -50,12 +51,20 @@ def crop_alpha(im: Image.Image) -> Image.Image:
     return im.crop(box) if box else im
 
 
-def card(name: str, blurb: str, character: Image.Image | None, dest: Path, kicker: str = "YOUR PLANT TYPE") -> None:
+def card(
+    name: str,
+    blurb: str,
+    character: Image.Image | None,
+    dest: Path,
+    kicker: str = "YOUR PLANT TYPE",
+    panel_fill: str = LAV,
+    kicker_fill: str = BLUE,
+) -> None:
     w, h, m = 1200, 630, 64
     img = Image.new("RGB", (w, h), OFF)
     draw = ImageDraw.Draw(img)
     panel = (m, m, m + 440, h - m)
-    draw.rounded_rectangle(panel, radius=40, fill=LAV)
+    draw.rounded_rectangle(panel, radius=40, fill=panel_fill)
     if character is not None:
         pad = 30
         pw, ph = panel[2] - panel[0], panel[3] - panel[1]
@@ -72,7 +81,7 @@ def card(name: str, blurb: str, character: Image.Image | None, dest: Path, kicke
     y = m + 12
     kick = kicker
     kw = int(draw.textlength(kick, font=kick_f)) + 36
-    draw.rounded_rectangle((x, y, x + kw, y + 36), radius=18, fill=BLUE)
+    draw.rounded_rectangle((x, y, x + kw, y + 36), radius=18, fill=kicker_fill)
     draw.text((x + kw / 2, y + 18), kick, font=kick_f, fill=OFF, anchor="mm")
     y += 56
     for line in wrap(draw, name, name_f, col_w):
@@ -80,7 +89,7 @@ def card(name: str, blurb: str, character: Image.Image | None, dest: Path, kicke
         y += 56
     y += 8
     for line in wrap(draw, blurb, body_f, col_w):
-        draw.text((x, y), line, font=body_f, fill=INK)
+        draw.text((x, y), line, font=body_f, fill=SOFT)
         y += 34
     draw.text((x, h - m - 28), SITE, font=url_f, fill=BLUE)
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -90,10 +99,19 @@ def card(name: str, blurb: str, character: Image.Image | None, dest: Path, kicke
 
 def main() -> None:
     types = json.loads((ROOT / "src/data/types.json").read_text())
+    art = json.loads((ROOT / "src/data/art-types.json").read_text())
     for item in types:
         slug = SLUGS[item["id"]]
+        accent = art[slug]["accent"]
         character = crop_alpha(Image.open(CHARS / f"char_{slug}.png").convert("RGBA"))
-        card(item["name"], item["blurb"], character, OUT / f"{slug}.png")
+        card(
+            item["name"],
+            item["blurb"],
+            character,
+            OUT / f"{slug}.png",
+            panel_fill=accent["tint"],
+            kicker_fill=accent["dark"],
+        )
     card(
         "Plantidote",
         "A fun 'which plant are you' personality result plus practical, easy-care indoor plant picks.",

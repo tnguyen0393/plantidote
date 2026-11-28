@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { accentForSlug, BLUE, INK, INK_SOFT, OFF } from "@/lib/palette";
 import { SITE_URL, characterSrc } from "@/lib/site";
 
 type Props = {
@@ -9,12 +10,6 @@ type Props = {
   blurb: string;
   picks: string[];
 };
-
-const OFF = "#F3F6ED";
-const INK = "#000000";
-const LIME = "#E1ED63";
-const LAV = "#D4B6FF";
-const BLUE = "#1A38CE";
 
 export default function ShareCards({ slug, name, blurb, picks }: Props) {
   const [busy, setBusy] = useState<string | null>(null);
@@ -100,10 +95,18 @@ function roundRect(
   w: number,
   h: number,
   r: number,
+  fill: string,
+  stroke?: string,
 ) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = fill;
   ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
 }
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
@@ -136,6 +139,7 @@ async function renderCard(
   await document.fonts.load("600 64px Fraunces");
   await document.fonts.load("700 28px 'Nunito Sans'");
   await document.fonts.ready;
+  const accent = accentForSlug(content.slug);
   const character = cropAlpha(await loadImage(characterSrc(content.slug)));
   const width = format === "og" ? 1200 : 1080;
   const height = format === "og" ? 630 : 1080;
@@ -153,8 +157,7 @@ async function renderCard(
     format === "og"
       ? { x: margin, y: margin, w: 440, h: height - margin * 2 }
       : { x: margin, y: margin, w: width - margin * 2, h: 460 };
-  ctx.fillStyle = LAV;
-  roundRect(ctx, panel.x, panel.y, panel.w, panel.h, 40);
+  roundRect(ctx, panel.x, panel.y, panel.w, panel.h, 40, accent.tint);
 
   const pad = 30;
   const scale = Math.min(
@@ -175,14 +178,13 @@ async function renderCard(
   const colW = format === "og" ? width - margin - colX : width - margin * 2;
   const url = SITE_URL;
   ctx.textBaseline = "top";
-  ctx.fillStyle = BLUE;
   ctx.font = "800 17px 'Nunito Sans'";
   const kicker = "YOUR PLANT TYPE";
   const kickerW = ctx.measureText(kicker).width + 36;
   const kickerH = 36;
   const kickerX = format === "og" ? colX : colX + (colW - kickerW) / 2;
   let y = format === "og" ? margin + 8 : panel.y + panel.h + 28;
-  roundRect(ctx, kickerX, y, kickerW, kickerH, kickerH / 2);
+  roundRect(ctx, kickerX, y, kickerW, kickerH, kickerH / 2, accent.dark);
   ctx.fillStyle = OFF;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -208,7 +210,7 @@ async function renderCard(
   }
   y += 8;
 
-  ctx.fillStyle = INK;
+  ctx.fillStyle = INK_SOFT;
   let blurbSize = format === "og" ? 22 : 28;
   ctx.font = `400 ${blurbSize}px 'Nunito Sans'`;
   let blurbLines = wrap(ctx, content.blurb, colW);
@@ -225,21 +227,25 @@ async function renderCard(
 
   if (content.picks.length) {
     ctx.font = "700 16px 'Nunito Sans'";
-    ctx.fillStyle = INK;
+    ctx.fillStyle = INK_SOFT;
+    ctx.textAlign = format === "og" ? "left" : "center";
     ctx.fillText("TOP PICKS", nameX, y);
     y += 28;
     ctx.font = "700 20px 'Nunito Sans'";
     const chipH = 40;
     for (const pick of content.picks) {
-      const label = ellipsize(ctx, pick, colW - 36);
-      const chipW = Math.min(colW, ctx.measureText(label).width + 36);
+      const label = ellipsize(ctx, pick, colW - 52);
+      const chipW = Math.min(colW, ctx.measureText(label).width + 52);
       const chipX = format === "og" ? colX : colX + (colW - chipW) / 2;
-      ctx.fillStyle = LIME;
-      roundRect(ctx, chipX, y, chipW, chipH, chipH / 2);
+      roundRect(ctx, chipX, y, chipW, chipH, chipH / 2, OFF, INK);
+      ctx.beginPath();
+      ctx.arc(chipX + 18, y + chipH / 2, 6, 0, Math.PI * 2);
+      ctx.fillStyle = accent.fill;
+      ctx.fill();
       ctx.fillStyle = INK;
-      ctx.textAlign = "center";
+      ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(label, chipX + chipW / 2, y + chipH / 2 + 1);
+      ctx.fillText(label, chipX + 32, y + chipH / 2 + 1);
       ctx.textAlign = format === "og" ? "left" : "center";
       ctx.textBaseline = "top";
       y += chipH + 10;

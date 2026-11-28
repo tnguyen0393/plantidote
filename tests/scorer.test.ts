@@ -117,15 +117,51 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
-test("text and UI pairs used on the site clear WCAG AA", () => {
+test("answer alt text matches answers_alt.json", () => {
+  const alts = readJson("src/data/answers_alt.json") as Record<string, string>;
+  const qIndex: Record<string, string> = {
+    q_light: "q01",
+    q_time: "q02",
+    q_travel: "q03",
+    q_pets: "q04",
+    q_kids: "q05",
+    q_place: "q06",
+    q_space: "q07",
+    q_air: "q08",
+    q_love: "q09",
+    q_weekend: "q10",
+  };
+  const seen = new Set<string>();
+  for (const question of questions) {
+    for (const answer of question.answers) {
+      const slug = answer.id.replace(/^a_/, "").replaceAll("_", "-");
+      const file = `answer_${qIndex[question.id]}_${slug}.png`;
+      seen.add(file);
+      assert.equal(answer.visual.alt, alts[file], file);
+    }
+  }
+  assert.deepEqual([...seen].sort(), Object.keys(alts).sort());
+});
+
+test("text on type accents and site colors clears WCAG AA", () => {
+  const art = readJson("src/data/art-types.json") as Record<
+    string,
+    { accent: { fill: string; dark: string; tint: string } }
+  >;
   const pairs: [string, string, number][] = [
     ["#000000", "#F3F6ED", 4.5],
-    ["#000000", "#E1ED63", 4.5],
-    ["#000000", "#D4B6FF", 4.5],
+    ["#3D3E3B", "#F3F6ED", 4.5],
     ["#1A38CE", "#F3F6ED", 4.5],
     ["#F3F6ED", "#1A38CE", 4.5],
+    ["#000000", "#E1ED63", 4.5],
+    ["#000000", "#D4B6FF", 4.5],
     ["#1A38CE", "#D4B6FF", 3],
   ];
+  for (const row of Object.values(art)) {
+    pairs.push(["#F3F6ED", row.accent.dark, 4.5]);
+    pairs.push(["#000000", row.accent.tint, 4.5]);
+    pairs.push(["#000000", row.accent.fill, 4.5]);
+  }
   for (const [fg, bg, min] of pairs) {
     const ratio = contrast(fg, bg);
     assert.ok(ratio >= min, `${fg} on ${bg} = ${ratio.toFixed(2)} < ${min}`);

@@ -176,7 +176,7 @@ main { padding-bottom: 3rem; }
   background: var(--bg);
 }
 
-.choice[aria-pressed="true"] {
+.choice[aria-checked="true"] {
   background: var(--lav);
   border-color: var(--blue);
 }
@@ -197,7 +197,6 @@ main { padding-bottom: 3rem; }
 .hero-type img {
   width: min(100%, 16rem);
   height: auto;
-  background: var(--lav);
   border: 3px solid var(--ink);
   border-radius: 1.5rem;
 }
@@ -281,10 +280,10 @@ main { padding-bottom: 3rem; }
 }
 
 .panel {
-  background: var(--lav);
   border: 3px solid var(--ink);
   border-radius: 1.25rem;
   padding: 1rem;
+  color: var(--ink);
 }
 
 @media (min-width: 700px) {

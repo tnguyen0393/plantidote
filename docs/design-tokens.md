@@ -1,45 +1,58 @@
 # Design tokens
 
-Palette replaces the parchment / clay / moss set in `art/style_direction.md`. Ratios use the WCAG 2.x relative-luminance formula. Body text needs 4.5:1. Large text and non-text UI need 3:1.
+Brand colors: off-white `#F3F6ED`, black `#000000`, lime `#E1ED63`, lavender `#D4B6FF`, blue `#1A38CE`.
 
-Lime `#E1ED63` and lavender `#D4B6FF` are backgrounds and accents only. They are never text colors.
+Lime and lavender are backgrounds and accents only. They are never text colors.
 
-| Token | Hex | Role |
-| --- | --- | --- |
-| Off-white | `#F3F6ED` | Page background, text on blue |
-| Black | `#000000` | Body, headings, borders |
-| Lime | `#E1ED63` | Callouts, secondary buttons, share-card chips |
-| Lavender | `#D4B6FF` | Type panel, selected answer, share-card character panel |
-| Blue | `#1A38CE` | Links, primary buttons, focus ring, progress, wordmark |
+Ink Soft `#3D3E3B` is the art palette's secondary text (off-white 25% + black 75%). Type accents come from `src/data/art-types.json`. Apricot, sky teal, and pink are extension hues in that file. Periwinkle, the lime dark sibling, and the lavender dark sibling are mixes declared there. Nothing here uses a color outside that palette.
 
-## Text / background pairs in the UI
+Ratios use the WCAG 2.x relative-luminance formula. Body text needs 4.5:1. Large text and non-text UI need 3:1.
+
+## Site UI
 
 | Text | Background | Ratio | Where |
 | --- | --- | ---: | --- |
-| `#000000` | `#F3F6ED` | 19.22:1 | Body, headings, ghost buttons, captions |
-| `#000000` | `#E1ED63` | 16.50:1 | Long-absence callout, Tough room note, lime button, share chips |
-| `#000000` | `#D4B6FF` | 11.93:1 | Personality panel, selected picture choice |
-| `#1A38CE` | `#F3F6ED` | 7.68:1 | Links, wordmark |
-| `#F3F6ED` | `#1A38CE` | 7.68:1 | Primary button label, skip link, share-card kicker |
+| `#000000` | `#F3F6ED` | 19.22:1 | Body, headings, captions, share-card names and pick names |
+| `#3D3E3B` | `#F3F6ED` | 9.85:1 | Share-card blurb and "TOP PICKS" label |
+| `#000000` | `#E1ED63` | 16.50:1 | Long-absence callout, Tough room note, lime button |
+| `#000000` | `#D4B6FF` | 11.93:1 | Selected picture choice |
+| `#1A38CE` | `#F3F6ED` | 7.68:1 | Links, wordmark, share-card URL |
+| `#F3F6ED` | `#1A38CE` | 7.68:1 | Primary button, skip link, home OG kicker |
+| `#1A38CE` | `#D4B6FF` | 4.77:1 | Selected-answer border (non-text) |
 
-## Non-text UI
+Blue text is not placed on lime, lavender, or a type tint.
 
-| Foreground | Adjacent | Ratio | Where |
-| --- | --- | ---: | --- |
-| `#1A38CE` | `#F3F6ED` | 7.68:1 | Focus ring, progress fill, primary button edge |
-| `#1A38CE` | `#D4B6FF` | 4.77:1 | Selected-answer border on lavender |
-| `#000000` | `#F3F6ED` | 19.22:1 | Card borders, lime-button border, dashed placeholders |
+## Result panels and share cards
 
-Blue text is not placed on lime or lavender.
+The result panel and the share-card character panel use the type tint with black text. The share-card kicker uses off-white text on the accent's dark sibling. Off-white text on the accent fills was not used: those pairs are below 4.5:1 (lime fill is 1.16:1, apricot 1.69:1, pink 1.85:1, sky teal 2.02:1, lavender 1.61:1, periwinkle 3.05:1).
+
+| Type | Prop (art only) | Text | Background | Ratio | Role |
+| --- | --- | --- | --- | ---: | --- |
+| Low-Key Legend | folded lavender hoodie | `#F3F6ED` | `#8A3D0F` apricot dark | 6.97:1 | Kicker |
+| Low-Key Legend | | `#000000` | `#F8D8BD` apricot tint | 15.55:1 | Panel |
+| Low-Key Legend | | `#000000` | `#FFAB76` apricot fill | 11.34:1 | Fill, if text were placed on it |
+| Jungle Romantic | curling vine with a blue bloom | `#F3F6ED` | `#0B5558` sky teal dark | 7.83:1 | Kicker |
+| Jungle Romantic | | `#000000` | `#AEE0DD` sky teal tint | 14.51:1 | Panel |
+| Jungle Romantic | | `#000000` | `#46BFC4` sky teal fill | 9.51:1 | Fill |
+| Sun Worshipper | wide-brim lavender hat | `#F3F6ED` | `#565A26` lime dark | 6.66:1 | Kicker |
+| Sun Worshipper | | `#000000` | `#ECF2B6` lime tint | 17.94:1 | Panel |
+| Sun Worshipper | | `#000000` | `#E1ED63` lime fill | 16.50:1 | Fill |
+| Cozy Homebody | steaming mug | `#F3F6ED` | `#483E57` lavender dark | 9.14:1 | Kicker |
+| Cozy Homebody | | `#000000` | `#E7DCF4` lavender tint | 15.94:1 | Panel |
+| Cozy Homebody | | `#000000` | `#D4B6FF` lavender fill | 11.93:1 | Fill |
+| Tiny Curator | lime sphere on a plinth | `#F3F6ED` | `#1A38CE` periwinkle dark | 7.68:1 | Kicker |
+| Tiny Curator | | `#000000` | `#C1CAE6` periwinkle tint | 12.86:1 | Panel |
+| Tiny Curator | | `#000000` | `#7588DB` periwinkle fill | 6.30:1 | Fill |
+| Helicopter Plant Parent | mister bottle | `#F3F6ED` | `#8C1F56` pink dark | 7.86:1 | Kicker |
+| Helicopter Plant Parent | | `#000000` | `#F4D2DD` pink tint | 15.11:1 | Panel |
+| Helicopter Plant Parent | | `#000000` | `#F59BC6` pink fill | 10.39:1 | Fill |
+
+Pick names on the share card sit in black on off-white chips (19.22:1). The accent fill is only the chip's dot.
 
 ## Type
 
-- Headings: Fraunces (self-hosted, `public/fonts/Fraunces.ttf`, SIL OFL 1.1).
-- Body, UI, buttons: Nunito Sans (self-hosted, `public/fonts/NunitoSans.ttf`, SIL OFL 1.1).
-- Body size is 17px. License texts sit next to the font files.
+- Headings: Fraunces (`public/fonts/Fraunces.ttf`, SIL OFL 1.1).
+- Body and UI: Nunito Sans (`public/fonts/NunitoSans.ttf`, SIL OFL 1.1).
+- Body size is 17px.
 
-## Art on the new palette
-
-Character and answer-tile art was drawn for the old warm palette (soil ink, olive, ochre, dusty rose, slate teal, sage, cornflower, and a mist-leaf tile fill around `#E7EFE4`). It was not redrawn.
-
-Off-white `#F3F6ED` is close to the original parchment, so the tiles sit reasonably on the page. The lavender character panel clashes with the ochre Sun Worshipper and the dusty-rose Helicopter Plant Parent, and less so with olive and sage. Lime chips do not appear behind the illustrations.
+Answer-tile alt text matches `src/data/answers_alt.json`. Character alt text matches the quiz `types.json` character alts, which match `art-types.json`.

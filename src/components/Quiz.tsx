@@ -24,6 +24,7 @@ export default function Quiz() {
     questions.map(() => null),
   );
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [roving, setRoving] = useState(0);
   const question = questions[index];
   const choice = selected[index];
   const isLast = index === questions.length - 1;
@@ -33,26 +34,41 @@ export default function Quiz() {
     headingRef.current?.focus();
   }, [index]);
 
+  function showQuestion(nextIndex: number) {
+    const id = selected[nextIndex];
+    const at = questions[nextIndex].answers.findIndex((answer) => answer.id === id);
+    setRoving(at >= 0 ? at : 0);
+    setIndex(nextIndex);
+  }
+
   function choose(id: string) {
     setSelected((current) => {
       const next = [...current];
       next[index] = id;
       return next;
     });
+    const at = question.answers.findIndex((answer) => answer.id === id);
+    if (at >= 0) setRoving(at);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const buttons = Array.from(
       event.currentTarget.querySelectorAll<HTMLButtonElement>("button[data-answer]"),
     );
-    const current = buttons.findIndex((button) => button === document.activeElement);
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
-      return;
-    }
+    const key = event.key;
+    if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(key)) return;
     event.preventDefault();
-    const delta = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
-    const next = buttons[(current + delta + buttons.length) % buttons.length];
-    next?.focus();
+    const current = buttons.findIndex((button) => button === document.activeElement);
+    const start = current >= 0 ? current : roving;
+    let next = start;
+    if (key === "Home") next = 0;
+    else if (key === "End") next = buttons.length - 1;
+    else {
+      const delta = key === "ArrowDown" || key === "ArrowRight" ? 1 : -1;
+      next = (start + delta + buttons.length) % buttons.length;
+    }
+    setRoving(next);
+    buttons[next]?.focus();
   }
 
   function finish(ids: string[]) {
@@ -70,7 +86,7 @@ export default function Quiz() {
   function goNext() {
     if (!choice) return;
     if (!isLast) {
-      setIndex((n) => n + 1);
+      showQuestion(index + 1);
       return;
     }
     const ids = selected.map((id, i) => id ?? (questions[i].id === "q_air" ? "a_air_skip" : null));
@@ -82,7 +98,7 @@ export default function Quiz() {
     choose("a_air_skip");
     const ids = selected.map((id, i) => (i === index ? "a_air_skip" : id));
     if (ids.some((id) => !id)) {
-      setIndex((n) => n + 1);
+      showQuestion(index + 1);
       return;
     }
     finish(ids as string[]);
@@ -109,16 +125,17 @@ export default function Quiz() {
       </h1>
       <div
         className="choices"
-        role="group"
+        role="radiogroup"
         aria-label="Answers"
         onKeyDown={onKeyDown}
       >
-        {question.answers.map((answer) => (
+        {question.answers.map((answer, answerIndex) => (
           <Choice
             key={answer.id}
             question={question}
             answer={answer}
             pressed={choice === answer.id}
+            tabIndex={answerIndex === roving ? 0 : -1}
             onChoose={() => choose(answer.id)}
           />
         ))}
@@ -127,7 +144,7 @@ export default function Quiz() {
         <button
           type="button"
           className="btn btn-ghost"
-          onClick={() => setIndex((n) => Math.max(0, n - 1))}
+          onClick={() => showQuestion(Math.max(0, index - 1))}
           disabled={index === 0}
         >
           Back
@@ -154,19 +171,23 @@ function Choice({
   question,
   answer,
   pressed,
+  tabIndex,
   onChoose,
 }: {
   question: Question;
   answer: Answer;
   pressed: boolean;
+  tabIndex: number;
   onChoose: () => void;
 }) {
   return (
     <button
       type="button"
       className="choice"
+      role="radio"
       data-answer={answer.id}
-      aria-pressed={pressed}
+      aria-checked={pressed}
+      tabIndex={tabIndex}
       onClick={onChoose}
     >
       <img
