@@ -132,6 +132,76 @@ test("catalog scoring fields match plants.json", () => {
   }
 });
 
+test("prayer-plant fail-closed pet toxicity stays out of pet paths", () => {
+  const plants = readJson("src/data/plants.json") as PlantRecord[];
+  const prayer = plants.find((plant) => plant.id === "prayer-plant");
+  assert.ok(prayer);
+  assert.equal(prayer.pet_safety?.cats, "toxic");
+  assert.equal(prayer.pet_safety?.dogs, "toxic");
+  const permissive = [
+    "a_light_direct",
+    "a_time_all",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_normal",
+    "a_love_smother",
+    "a_wk_market",
+  ];
+  const withCat = permissive.map((id) => (id === "a_pets_none" ? "a_pets_cat" : id));
+  const withDog = permissive.map((id) => (id === "a_pets_none" ? "a_pets_dog" : id));
+  const withBoth = permissive.map((id) => (id === "a_pets_none" ? "a_pets_zoo" : id));
+  assert.equal(score(permissive, [prayer], "production", answerMap, types).plants.includes("prayer-plant"), true);
+  for (const answers of [withCat, withDog, withBoth]) {
+    const result = score(answers, [prayer], "production", answerMap, types);
+    assert.equal(result.eligible_count, 0);
+    assert.equal(result.plants.includes("prayer-plant"), false);
+  }
+  for (const rel of ["src/data/plants.json", "src/data/catalog.json"]) {
+    const catalog = readJson(rel) as PlantRecord[];
+    for (const answers of [withCat, withDog, withBoth]) {
+      const result = score(answers, catalog, "production", answerMap, types);
+      assert.equal(result.plants.includes("prayer-plant"), false, rel);
+      assert.equal(result.top_plants.includes("prayer-plant"), false, rel);
+    }
+  }
+});
+
+test("scorer ignores safety basis fields", () => {
+  const plants = readJson("src/data/plants.json") as PlantRecord[];
+  const withBasis = plants.map((plant) => ({
+    ...plant,
+    pet_safety: plant.pet_safety
+      ? {
+          ...plant.pet_safety,
+          cats_basis: "fail_closed_default" as const,
+          dogs_basis: "sourced" as const,
+        }
+      : plant.pet_safety,
+    human_safety: plant.human_safety
+      ? { ...plant.human_safety, basis: "fail_closed_default" as const }
+      : plant.human_safety,
+  }));
+  const answers = [
+    "a_light_direct",
+    "a_time_all",
+    "a_travel_never",
+    "a_pets_zoo",
+    "a_kids_yes",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_normal",
+    "a_love_smother",
+    "a_wk_market",
+  ];
+  assert.deepStrictEqual(
+    score(answers, withBasis, "production", answerMap, types),
+    score(answers, plants, "production", answerMap, types),
+  );
+});
+
 test("answer tiles and characters exist", () => {
   const qIndex: Record<string, string> = {
     q_light: "q01",

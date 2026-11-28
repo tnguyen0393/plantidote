@@ -5,9 +5,9 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Plantidote";
 
-/** Spec hook. Not rewritten marketing copy. */
+/** Homepage sentence and the default meta description. */
 export const SITE_HOOK =
-  "A fun 'which plant are you' personality result plus practical, easy-care indoor plant picks.";
+  "A fun 'which plant are you' personality result plus practical indoor plant picks that fit your personality, each labeled easy, moderate or challenging.";
 
 export const TYPE_SLUGS: Record<string, string> = {
   low_key_legend: "low-key-legend",

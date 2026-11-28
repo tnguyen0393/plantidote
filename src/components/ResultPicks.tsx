@@ -10,7 +10,9 @@ import { fallbackNote } from "@/lib/fallback-copy";
 import { score, type AnswerRecord, type PlantRecord, type TypeRecord } from "@/lib/scorer";
 import { slugForType } from "@/lib/site";
 import { careLabel, lightLabel, waterLabel } from "@/lib/format";
+import { safetyLabel } from "@/lib/safety-label";
 import AffiliateLink from "./AffiliateLink";
+import SafetyChip from "./SafetyChip";
 import Disclosure from "./Disclosure";
 import PhotoCredit from "./PhotoCredit";
 import ShareCards from "./ShareCards";
@@ -125,6 +127,10 @@ export default function ResultPicks({ typeId, slug }: { typeId: string; slug: st
                         {careLabel(plant.care_level)} care · {plant.light.map(lightLabel).join(", ")} ·{" "}
                         {waterLabel(plant.water_need)} water
                       </p>
+                      <ul className="chips" aria-label={`${plant.common_name} labels`}>
+                        <SafetyChip label={safetyLabel("pets", plant.pet_safety)} />
+                        <SafetyChip label={safetyLabel("kids", plant.human_safety)} />
+                      </ul>
                       {plant.image ? <PhotoCredit plantId={plant.id} image={plant.image} /> : null}
                     </div>
                   </article>
