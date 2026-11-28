@@ -27,7 +27,9 @@ Quiz answers are passed as `?a=` plus ten answer ids in question order, comma-se
 
 ## Plants
 
-`src/data/plants.json` is the catalog (schema `src/data/plant-schema.v2.json`). Detail pages and `/plants/` read it at build time. Pet and kid labels on the catalog use `safetyVerdict` in `src/lib/safety-label.ts` and fail closed: `Pet-safe` only when both `pet_safety.cats` and `pet_safety.dogs` are `non_toxic`, `Kid-safe` only when `human_safety.humans` is `non_toxic`. The `pet_friendly` tag is not a safety label. There is no separate kids field; kid safety is `human_safety`.
+`src/data/plants.json` is the catalog (schema `src/data/plant-schema.v2.json`). Detail pages and `/plants/` read it at build time. Pet and kid labels on the catalog use `safetyLabel` in `src/lib/safety-label.ts` and fail closed: `Pet-safe` only when both `pet_safety.cats` and `pet_safety.dogs` are `non_toxic`, `Kid-safe` only when `human_safety.humans` is `non_toxic`. The `pet_friendly` tag is not a safety label. There is no separate kids field; kid safety is `human_safety`.
+
+Optional `human_safety.basis`, `pet_safety.cats_basis`, and `pet_safety.dogs_basis` are each `sourced` or `fail_closed_default`: a toxic value with `fail_closed_default` is labeled "Kid safety not confirmed" or, when every toxic animal is `fail_closed_default`, "Pet safety not confirmed"; a missing basis keeps the toxic caution.
 
 `src/data/catalog.json` is the client subset used to score and render picks: id, names, light, care, water need, pet and human safety, indoor/outdoor, space, humidity, tags, height, and the hero image with author, license, license URL, source URL, attribution, width, and height. A test checks those fields against `plants.json`.
 
