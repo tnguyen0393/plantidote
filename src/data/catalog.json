@@ -25,7 +25,9 @@
       "low_light_tolerant",
       "humidity_lover",
       "pet_friendly",
-      "compact"
+      "compact",
+      "flowering",
+      "attention_lover"
     ],
     "mature_size": {
       "height_in_max": 9
@@ -67,7 +69,8 @@
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
-      "sun_lover"
+      "sun_lover",
+      "sculptural"
     ],
     "mature_size": {
       "height_in_max": 24
@@ -109,7 +112,8 @@
       "low_maintenance",
       "humidity_lover",
       "pet_friendly",
-      "compact"
+      "compact",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 12
@@ -144,7 +148,7 @@
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "toxic"
+      "humans": "non_toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
@@ -153,7 +157,8 @@
       "low_maintenance",
       "low_light_tolerant",
       "pet_friendly",
-      "compact"
+      "compact",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 12
@@ -195,7 +200,8 @@
     "personality_tags": [
       "low_maintenance",
       "humidity_lover",
-      "pet_friendly"
+      "pet_friendly",
+      "trailing"
     ],
     "mature_size": {
       "height_in_max": 36
@@ -223,13 +229,13 @@
     "care_level": "easy",
     "water_need": "low",
     "pet_safety": {
-      "cats": "toxic",
-      "dogs": "toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
       "toxic_principles": null,
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "toxic"
+      "humans": "non_toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "medium",
@@ -238,6 +244,7 @@
       "low_maintenance",
       "forgiving_of_neglect",
       "sun_lover",
+      "pet_friendly",
       "trailing"
     ],
     "mature_size": {
@@ -324,7 +331,8 @@
     "personality_tags": [
       "low_maintenance",
       "low_light_tolerant",
-      "humidity_lover"
+      "humidity_lover",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 20
@@ -365,7 +373,9 @@
     "personality_tags": [
       "low_maintenance",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural",
+      "collector"
     ],
     "mature_size": {
       "height_in_max": 12
@@ -408,7 +418,8 @@
       "humidity_lover",
       "pet_friendly",
       "flowering",
-      "compact"
+      "compact",
+      "trailing"
     ],
     "mature_size": {
       "height_in_max": 24
@@ -493,7 +504,8 @@
     "humidity": "average",
     "personality_tags": [
       "low_maintenance",
-      "statement_size"
+      "statement_size",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 120
@@ -536,7 +548,8 @@
       "low_maintenance",
       "forgiving_of_neglect",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural"
     ],
     "mature_size": {
       "height_in_max": 6
@@ -581,7 +594,8 @@
       "forgiving_of_neglect",
       "low_light_tolerant",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural"
     ],
     "mature_size": {
       "height_in_max": 12
@@ -623,7 +637,8 @@
     "personality_tags": [
       "low_maintenance",
       "low_light_tolerant",
-      "statement_size"
+      "statement_size",
+      "trailing"
     ],
     "mature_size": {
       "height_in_max": 72
@@ -667,7 +682,8 @@
       "low_maintenance",
       "forgiving_of_neglect",
       "sun_lover",
-      "statement_size"
+      "statement_size",
+      "sculptural"
     ],
     "mature_size": {
       "height_in_max": 72
@@ -754,7 +770,8 @@
       "humidity_lover",
       "pet_friendly",
       "statement_size",
-      "attention_lover"
+      "attention_lover",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 96
@@ -795,7 +812,8 @@
     "humidity": "high",
     "personality_tags": [
       "humidity_lover",
-      "statement_size"
+      "statement_size",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 96
@@ -839,7 +857,8 @@
       "low_maintenance",
       "low_light_tolerant",
       "pet_friendly",
-      "statement_size"
+      "statement_size",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 60
@@ -881,7 +900,9 @@
     "humidity": null,
     "personality_tags": [
       "low_maintenance",
-      "low_light_tolerant"
+      "low_light_tolerant",
+      "flowering",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 36
@@ -915,14 +936,16 @@
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "toxic"
+      "humans": "non_toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
     "humidity": "high",
     "personality_tags": [
       "humidity_lover",
-      "pet_friendly"
+      "pet_friendly",
+      "attention_lover",
+      "collector"
     ],
     "mature_size": {
       "height_in_max": 24
@@ -964,7 +987,8 @@
     "personality_tags": [
       "low_maintenance",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural"
     ],
     "mature_size": {
       "height_in_max": 8
@@ -1007,7 +1031,8 @@
       "low_maintenance",
       "forgiving_of_neglect",
       "low_light_tolerant",
-      "statement_size"
+      "statement_size",
+      "trailing"
     ],
     "mature_size": {
       "height_in_max": 96
@@ -1051,7 +1076,8 @@
       "low_maintenance",
       "low_light_tolerant",
       "humidity_lover",
-      "compact"
+      "compact",
+      "collector"
     ],
     "mature_size": {
       "height_in_max": 12
@@ -1137,7 +1163,8 @@
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
-      "low_light_tolerant"
+      "low_light_tolerant",
+      "sculptural"
     ],
     "mature_size": {
       "height_in_max": 48
@@ -1179,7 +1206,8 @@
     "humidity": "average",
     "personality_tags": [
       "low_light_tolerant",
-      "pet_friendly"
+      "pet_friendly",
+      "trailing"
     ],
     "mature_size": {
       "height_in_max": 24
@@ -1221,7 +1249,8 @@
     "personality_tags": [
       "low_maintenance",
       "pet_friendly",
-      "compact"
+      "compact",
+      "collector"
     ],
     "mature_size": {
       "height_in_max": 8
@@ -1433,7 +1462,8 @@
     "personality_tags": [
       "low_light_tolerant",
       "compact",
-      "pet_friendly"
+      "pet_friendly",
+      "lush"
     ],
     "mature_size": {
       "height_in_max": 24
@@ -1565,7 +1595,8 @@
       "humidity_lover",
       "lush",
       "attention_lover",
-      "pet_friendly"
+      "pet_friendly",
+      "trailing"
     ],
     "mature_size": {
       "height_in_max": 6
@@ -1653,7 +1684,8 @@
       "low_maintenance",
       "forgiving_of_neglect",
       "sculptural",
-      "compact"
+      "compact",
+      "trailing"
     ],
     "mature_size": {
       "height_in_max": 24
@@ -1739,7 +1771,8 @@
       "sculptural",
       "sun_lover",
       "low_maintenance",
-      "forgiving_of_neglect"
+      "forgiving_of_neglect",
+      "collector"
     ],
     "mature_size": {
       "height_in_max": 36
@@ -1782,7 +1815,8 @@
       "forgiving_of_neglect",
       "sun_lover",
       "pet_friendly",
-      "statement_size"
+      "statement_size",
+      "sculptural"
     ],
     "mature_size": {
       "height_in_max": 96
@@ -1827,7 +1861,8 @@
       "forgiving_of_neglect",
       "low_light_tolerant",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural"
     ],
     "mature_size": {
       "height_in_max": 6
@@ -1867,7 +1902,9 @@
     "space_class": "small",
     "humidity": null,
     "personality_tags": [
-      "trailing"
+      "trailing",
+      "attention_lover",
+      "collector"
     ],
     "mature_size": {
       "height_in_max": 24
@@ -1882,6 +1919,136 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File%3ASenecio_rowleyanus_potted.jpg",
       "attribution_text": "Photo by Forest & Kim Starr / Wikimedia Commons / CC BY 2.0"
+    }
+  },
+  {
+    "id": "hoya-carnosa",
+    "common_name": "Wax plant",
+    "scientific_name": "Hoya carnosa",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "high",
+    "personality_tags": [
+      "trailing",
+      "flowering",
+      "forgiving_of_neglect",
+      "humidity_lover",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": null
+    },
+    "image": {
+      "src": "/images/plants/hoya-carnosa/hero.jpg",
+      "alt": "Glossy, thick, oval green leaves of a wax plant (Hoya carnosa) on a climbing stem, beaded with water droplets.",
+      "width": 750,
+      "height": 1000,
+      "author": "M108t",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AHoya_carnosa_leaves_in_Tropical_Dream_Center%2C_Okinawa.jpg",
+      "attribution_text": "Photo by M108t / Wikimedia Commons / CC BY 4.0, resized"
+    }
+  },
+  {
+    "id": "cissus-rhombifolia",
+    "common_name": "Grape ivy",
+    "scientific_name": "Cissus rhombifolia",
+    "light": [
+      "bright_indirect",
+      "low",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "trailing",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 120
+    },
+    "image": {
+      "src": "/images/plants/cissus-rhombifolia/hero.jpg",
+      "alt": "A dense mass of grape ivy (Cissus alata, syn. Cissus rhombifolia) with glossy, toothed, diamond-shaped green leaflets in threes and thin tendrils.",
+      "width": 1200,
+      "height": 900,
+      "author": "Agnieszka Kwiecie\u0144, Nova",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACissus_alata_Cissus_rombolistny_2023-10-31_01.jpg",
+      "attribution_text": "Photo by Agnieszka Kwiecie\u0144, Nova / Wikimedia Commons / CC BY-SA 4.0, resized"
+    }
+  },
+  {
+    "id": "exacum-affine",
+    "common_name": "Persian violet",
+    "scientific_name": "Exacum affine",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "flowering",
+      "compact",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 18
+    },
+    "image": {
+      "src": "/images/plants/exacum-affine/hero.jpg",
+      "alt": "A pale violet-blue Persian violet flower with a bright yellow center among small glossy green leaves and buds.",
+      "width": 1200,
+      "height": 800,
+      "author": "David J. Stang",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AExacum_affine_4zz.jpg",
+      "attribution_text": "Photo by David J. Stang / Wikimedia Commons / CC BY-SA 4.0, resized"
     }
   }
 ]
