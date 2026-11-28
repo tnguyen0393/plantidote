@@ -10,8 +10,7 @@ import { fallbackNote } from "@/lib/fallback-copy";
 import { score, type AnswerRecord, type PlantRecord, type TypeRecord } from "@/lib/scorer";
 import { slugForType } from "@/lib/site";
 import { careLabel, lightLabel, waterLabel } from "@/lib/format";
-import AffiliateLink from "./AffiliateLink";
-import Disclosure from "./Disclosure";
+import AffiliateLinks from "./AffiliateLinks";
 import PhotoCredit from "./PhotoCredit";
 import ShareCards from "./ShareCards";
 
@@ -132,8 +131,7 @@ export default function ResultPicks({ typeId, slug }: { typeId: string; slug: st
               ))}
             </ol>
           ) : null}
-          <Disclosure />
-          <AffiliateLink />
+          <AffiliateLinks />
           <ShareCards slug={slug} name={type.name} blurb={type.blurb} picks={state.names} />
         </>
       ) : null}

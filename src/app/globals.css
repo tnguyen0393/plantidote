@@ -105,6 +105,12 @@ main { padding-bottom: 2rem; }
   padding: 1.25rem 0 2rem;
 }
 
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+
 .lede { font-size: 1.15rem; }
 
 .btn {
