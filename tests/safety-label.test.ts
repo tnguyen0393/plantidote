@@ -91,6 +91,7 @@ test("every kid value and basis combination", () => {
         JSON.stringify({ humans, basis }),
       );
       assertBadge(label);
+      assert.equal(label.verdict, safetyVerdict(humans));
       if (label.text === "Kid-safe") assert.equal(humans, "non_toxic");
     }
   }
@@ -114,6 +115,7 @@ test("every pet value and per-animal basis combination", () => {
             JSON.stringify({ cats, dogs, catsBasis, dogsBasis }),
           );
           assertBadge(label);
+          assert.equal(label.verdict, safetyVerdict([cats, dogs]));
           if (label.text === "Pet-safe") {
             assert.equal(cats, "non_toxic");
             assert.equal(dogs, "non_toxic");

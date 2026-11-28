@@ -34,6 +34,11 @@ function readField(record: object | null | undefined, key: string): string | nul
   return undefined;
 }
 
+/** Schema v2.2: a missing basis is treated as sourced. */
+function effectiveBasis(record: object | null | undefined, key: string): SafetyBasis {
+  return readField(record, key) === "fail_closed_default" ? "fail_closed_default" : "sourced";
+}
+
 function present(text: string, tone: SafetyLabelTone, verdict: SafetyVerdict): SafetyLabel {
   const className =
     tone === "caution" ? "chip chip-caution" : tone === "neutral" ? "chip chip-unknown" : "chip";
@@ -43,8 +48,9 @@ function present(text: string, tone: SafetyLabelTone, verdict: SafetyVerdict): S
 /**
  * Kid and pet badge copy. Kid-safe and Pet-safe require `non_toxic`
  * (for pets, both cats and dogs). A toxic value with `fail_closed_default`
- * is "not confirmed"; `sourced` or a missing basis keeps the toxic caution.
- * Pet "not confirmed" requires every toxic animal to be `fail_closed_default`.
+ * says safety is not confirmed. A missing basis counts as `sourced` and
+ * keeps the toxic caution. Pet "not confirmed" requires every toxic animal
+ * to be `fail_closed_default`. The returned verdict ignores basis.
  */
 export function safetyLabel(
   audience: "kids" | "pets",
@@ -54,7 +60,7 @@ export function safetyLabel(
     const verdict = safetyVerdict(readField(safety, "humans"));
     if (verdict === "safe") return present("Kid-safe", "default", verdict);
     if (verdict === "toxic") {
-      if (readField(safety, "basis") === "fail_closed_default") {
+      if (effectiveBasis(safety, "basis") === "fail_closed_default") {
         return present("Kid safety not confirmed", "neutral", verdict);
       }
       return present("Caution: toxic to kids", "caution", verdict);
@@ -67,9 +73,9 @@ export function safetyLabel(
   const verdict = safetyVerdict([cats, dogs]);
   if (verdict === "safe") return present("Pet-safe", "default", verdict);
   if (verdict === "toxic") {
-    const bases: (string | null | undefined)[] = [];
-    if (cats === "toxic") bases.push(readField(safety, "cats_basis"));
-    if (dogs === "toxic") bases.push(readField(safety, "dogs_basis"));
+    const bases: SafetyBasis[] = [];
+    if (cats === "toxic") bases.push(effectiveBasis(safety, "cats_basis"));
+    if (dogs === "toxic") bases.push(effectiveBasis(safety, "dogs_basis"));
     if (bases.length > 0 && bases.every((basis) => basis === "fail_closed_default")) {
       return present("Pet safety not confirmed", "neutral", verdict);
     }

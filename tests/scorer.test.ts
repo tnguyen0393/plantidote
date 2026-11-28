@@ -131,6 +131,39 @@ test("catalog scoring fields match plants.json", () => {
   }
 });
 
+test("scorer ignores safety basis fields", () => {
+  const plants = readJson("src/data/plants.json") as PlantRecord[];
+  const withBasis = plants.map((plant) => ({
+    ...plant,
+    pet_safety: plant.pet_safety
+      ? {
+          ...plant.pet_safety,
+          cats_basis: "fail_closed_default" as const,
+          dogs_basis: "sourced" as const,
+        }
+      : plant.pet_safety,
+    human_safety: plant.human_safety
+      ? { ...plant.human_safety, basis: "fail_closed_default" as const }
+      : plant.human_safety,
+  }));
+  const answers = [
+    "a_light_direct",
+    "a_time_all",
+    "a_travel_never",
+    "a_pets_zoo",
+    "a_kids_yes",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_normal",
+    "a_love_smother",
+    "a_wk_market",
+  ];
+  assert.deepStrictEqual(
+    score(answers, withBasis, "production", answerMap, types),
+    score(answers, plants, "production", answerMap, types),
+  );
+});
+
 test("answer tiles and characters exist", () => {
   const qIndex: Record<string, string> = {
     q_light: "q01",

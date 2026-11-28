@@ -6,7 +6,7 @@ import SafetyChip from "@/components/SafetyChip";
 import imageMeta from "@/data/image-meta.json";
 import plants from "@/data/plants.json";
 import { careLabel } from "@/lib/format";
-import { safetyLabel } from "@/lib/safety-label";
+import { safetyLabel, safetyVerdict } from "@/lib/safety-label";
 import { SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/plants/";
@@ -54,8 +54,8 @@ function PlantCard({ plant }: { plant: Plant }) {
   return (
     <li
       className="plant-card"
-      data-pet={pet.verdict}
-      data-kid={kid.verdict}
+      data-pet={safetyVerdict([plant.pet_safety?.cats, plant.pet_safety?.dogs])}
+      data-kid={safetyVerdict(plant.human_safety?.humans)}
       data-low-light={lowLight ? "true" : "false"}
       data-care={plant.care_level ?? ""}
     >
@@ -94,8 +94,8 @@ export default function PlantsPage() {
   const url = `${SITE_URL}${PAGE_PATH}`;
   const facts: PlantFilterFact[] = list.map((plant) => ({
     id: plant.id,
-    pet: safetyLabel("pets", plant.pet_safety).verdict,
-    kid: safetyLabel("kids", plant.human_safety).verdict,
+    pet: safetyVerdict([plant.pet_safety?.cats, plant.pet_safety?.dogs]),
+    kid: safetyVerdict(plant.human_safety?.humans),
     lowLight: plant.light.includes("low"),
     care: plant.care_level ?? "",
   }));
