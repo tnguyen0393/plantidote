@@ -274,13 +274,8 @@ test("v4 art is staged outside the v3.1 quiz", () => {
   const quizSrc = fs.readFileSync(path.join(root, "src/components/Quiz.tsx"), "utf8");
   assert.equal(quizSrc.includes("answerImage(answer.id)"), true);
   assert.equal(quizSrc.includes("q0"), false);
-  for (const retired of [
-    "answer_q03_travel-never.png",
-    "answer_q03_travel-weekends.png",
-    "answer_q03_travel-weekly.png",
-    "answer_q03_travel-nomad.png",
-    "answer_q10_wk-blanket.png",
-  ]) {
-    assert.equal(fs.existsSync(path.join(root, "public/art/answers", retired)), false, retired);
-  }
+  const tileNames = fs.readdirSync(path.join(root, "public/art/answers"));
+  assert.equal(tileNames.some((name) => name.startsWith("answer_q03_travel")), false);
+  assert.equal(tileNames.some((name) => name.startsWith("answer_q10_wk")), false);
+  assert.equal(tileNames.filter((name) => name.startsWith("answer_q03_")).length, 4);
 });
