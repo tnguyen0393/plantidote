@@ -1,0 +1,122 @@
+{
+  "african-violet": {
+    "width": 1024,
+    "height": 768
+  },
+  "aloe-vera": {
+    "width": 1200,
+    "height": 1600
+  },
+  "artillery-plant": {
+    "width": 1600,
+    "height": 1067
+  },
+  "baby-rubber-plant": {
+    "width": 1600,
+    "height": 914
+  },
+  "boston-fern": {
+    "width": 705,
+    "height": 599
+  },
+  "burros-tail": {
+    "width": 1600,
+    "height": 1600
+  },
+  "cast-iron-plant": {
+    "width": 1600,
+    "height": 1067
+  },
+  "chinese-evergreen": {
+    "width": 1600,
+    "height": 1200
+  },
+  "chinese-money-plant": {
+    "width": 1200,
+    "height": 1600
+  },
+  "christmas-cactus": {
+    "width": 1067,
+    "height": 1600
+  },
+  "emerald-ripple-peperomia": {
+    "width": 1600,
+    "height": 1063
+  },
+  "fiddle-leaf-fig": {
+    "width": 1064,
+    "height": 1600
+  },
+  "haworthia-retusa": {
+    "width": 1280,
+    "height": 812
+  },
+  "haworthiopsis-attenuata": {
+    "width": 1200,
+    "height": 1600
+  },
+  "heartleaf-philodendron": {
+    "width": 1600,
+    "height": 1200
+  },
+  "jade-plant": {
+    "width": 1200,
+    "height": 1600
+  },
+  "lady-palm": {
+    "width": 684,
+    "height": 1023
+  },
+  "money-tree": {
+    "width": 900,
+    "height": 1600
+  },
+  "monstera": {
+    "width": 1600,
+    "height": 1200
+  },
+  "parlor-palm": {
+    "width": 1600,
+    "height": 1200
+  },
+  "peace-lily": {
+    "width": 1600,
+    "height": 960
+  },
+  "peacock-plant": {
+    "width": 1200,
+    "height": 1600
+  },
+  "pearl-plant": {
+    "width": 978,
+    "height": 1600
+  },
+  "pothos": {
+    "width": 1200,
+    "height": 1600
+  },
+  "prayer-plant": {
+    "width": 1600,
+    "height": 1067
+  },
+  "red-edged-peperomia": {
+    "width": 1600,
+    "height": 1200
+  },
+  "snake-plant": {
+    "width": 1200,
+    "height": 1600
+  },
+  "spider-plant": {
+    "width": 963,
+    "height": 1280
+  },
+  "watermelon-peperomia": {
+    "width": 1600,
+    "height": 1067
+  },
+  "zz-plant": {
+    "width": 1200,
+    "height": 1600
+  }
+}

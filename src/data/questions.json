@@ -1,0 +1,754 @@
+[
+  {
+    "id": "q_light",
+    "constraint_dimension": "light",
+    "prompt": "It's 2pm on a sunny day. Your place is giving…",
+    "answers": [
+      {
+        "id": "a_light_cave",
+        "label": "Cozy cave. I own lamps, not windows.",
+        "emoji": "🦇",
+        "visual": {
+          "description": "A dim living room with the curtains drawn, lit only by a floor lamp, an empty pot waiting in the shadows.",
+          "alt": "Dim living room lit by a lamp, curtains closed, empty plant pot in shadow."
+        },
+        "hard_constraints": {
+          "user_light": "low"
+        },
+        "type_weights": {
+          "cozy_homebody": 2
+        },
+        "tag_weights": {
+          "low_light_tolerant": 2
+        }
+      },
+      {
+        "id": "a_light_soft",
+        "label": "Soft glow. Some sun, mostly vibes.",
+        "emoji": "🌥️",
+        "visual": {
+          "description": "A quiet room behind sheer curtains, with a gentle overcast glow falling on a side table.",
+          "alt": "Room with sheer curtains and a soft overcast glow on a side table."
+        },
+        "hard_constraints": {
+          "user_light": "medium"
+        },
+        "type_weights": {
+          "cozy_homebody": 1,
+          "low_key_legend": 1
+        },
+        "tag_weights": {
+          "low_light_tolerant": 1
+        }
+      },
+      {
+        "id": "a_light_bright",
+        "label": "Bright and breezy, but the sun never hits me directly.",
+        "emoji": "🌤️",
+        "visual": {
+          "description": "A breezy room with a large window full of bright, even light and no harsh sunbeam, a plant stand in the glow.",
+          "alt": "Bright room with a large window, even light, and a plant stand, no direct sunbeam."
+        },
+        "hard_constraints": {
+          "user_light": "bright_indirect"
+        },
+        "type_weights": {
+          "jungle_romantic": 1,
+          "tiny_curator": 1
+        },
+        "tag_weights": {
+          "lush": 1
+        }
+      },
+      {
+        "id": "a_light_direct",
+        "label": "Full sun. I need sunglasses at the window.",
+        "emoji": "😎",
+        "visual": {
+          "description": "A sun-drenched windowsill, sunglasses on the ledge, a sharp beam of light cutting across the floor.",
+          "alt": "Sunny indoor windowsill with sunglasses on the ledge and a sharp beam of light on the floor."
+        },
+        "hard_constraints": {
+          "user_light": "full_sun"
+        },
+        "type_weights": {
+          "sun_worshipper": 3
+        },
+        "tag_weights": {
+          "sun_lover": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q_time",
+    "constraint_dimension": "care_level",
+    "prompt": "Your relationship with chores, honestly:",
+    "answers": [
+      {
+        "id": "a_time_none",
+        "label": "Chores? I barely water myself.",
+        "emoji": "🫠",
+        "visual": {
+          "description": "A sink of untouched dishes and a watering can still in its shrink wrap, the owner strolling past.",
+          "alt": "Person walking past a sink of dishes and an unused watering can still in packaging."
+        },
+        "hard_constraints": {
+          "allowed_care_levels": [
+            "easy"
+          ]
+        },
+        "type_weights": {
+          "low_key_legend": 3
+        },
+        "tag_weights": {
+          "low_maintenance": 2,
+          "forgiving_of_neglect": 1
+        }
+      },
+      {
+        "id": "a_time_some",
+        "label": "A quick tidy on Sundays. Very civilized.",
+        "emoji": "🧹",
+        "visual": {
+          "description": "Someone making a short, tidy Sunday pass with a watering can, then hanging up an apron and leaving.",
+          "alt": "Person doing a brief Sunday watering, then hanging up an apron to leave."
+        },
+        "hard_constraints": {
+          "allowed_care_levels": [
+            "easy"
+          ]
+        },
+        "type_weights": {
+          "low_key_legend": 1,
+          "cozy_homebody": 1
+        },
+        "tag_weights": {
+          "low_maintenance": 1
+        }
+      },
+      {
+        "id": "a_time_lots",
+        "label": "I find chores therapeutic. Give me a project.",
+        "emoji": "🧘",
+        "visual": {
+          "description": "A calm person misting leaves with care, a small tray of tools neatly laid out beside them.",
+          "alt": "Calm person misting a plant with a tidy tray of care tools beside them."
+        },
+        "hard_constraints": {
+          "allowed_care_levels": [
+            "easy",
+            "moderate"
+          ]
+        },
+        "type_weights": {
+          "doting_parent": 2,
+          "jungle_romantic": 1
+        },
+        "tag_weights": {
+          "attention_lover": 1
+        }
+      },
+      {
+        "id": "a_time_all",
+        "label": "I alphabetize my spice rack for fun.",
+        "emoji": "🧂",
+        "visual": {
+          "description": "A perfectly lined-up spice rack and a person checking a plant with the same precision, notebook in hand.",
+          "alt": "Person with a notebook inspecting a plant next to a perfectly alphabetized spice rack."
+        },
+        "hard_constraints": {
+          "allowed_care_levels": [
+            "easy",
+            "moderate"
+          ]
+        },
+        "type_weights": {
+          "doting_parent": 3
+        },
+        "tag_weights": {
+          "attention_lover": 2,
+          "flowering": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "q_travel",
+    "constraint_dimension": "travel",
+    "prompt": "How often is your suitcase out of the closet?",
+    "answers": [
+      {
+        "id": "a_travel_never",
+        "label": "Never. My couch has my shape.",
+        "emoji": "🛋️",
+        "visual": {
+          "description": "A well-loved couch with a permanent sit-spot, a suitcase boxed away in a closet.",
+          "alt": "Sagging favorite couch and a suitcase stored away in a closet."
+        },
+        "hard_constraints": {
+          "allowed_water_needs": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "long_absence_tip": false
+        },
+        "type_weights": {
+          "doting_parent": 1,
+          "cozy_homebody": 1
+        },
+        "tag_weights": {
+          "attention_lover": 1
+        }
+      },
+      {
+        "id": "a_travel_weekends",
+        "label": "A weekend away now and then.",
+        "emoji": "🎒",
+        "visual": {
+          "description": "A small backpack by the door and a plant left with a hopeful wave, keys in hand.",
+          "alt": "Person with keys and a weekend backpack waving goodbye to a plant by the door."
+        },
+        "hard_constraints": {
+          "allowed_water_needs": [
+            "low",
+            "medium"
+          ],
+          "long_absence_tip": false
+        },
+        "type_weights": {
+          "cozy_homebody": 1
+        },
+        "tag_weights": {}
+      },
+      {
+        "id": "a_travel_weekly",
+        "label": "I'm gone a week at a time. Regularly.",
+        "emoji": "🧳",
+        "visual": {
+          "description": "A rolling suitcase mid-pack and a plant sitting independently on the sill, no sitter in sight.",
+          "alt": "Packed rolling suitcase and a plant left on the windowsill without a sitter."
+        },
+        "hard_constraints": {
+          "allowed_water_needs": [
+            "low"
+          ],
+          "long_absence_tip": false
+        },
+        "type_weights": {
+          "low_key_legend": 2
+        },
+        "tag_weights": {
+          "forgiving_of_neglect": 1
+        }
+      },
+      {
+        "id": "a_travel_nomad",
+        "label": "My passport has more stamps than my plants have leaves.",
+        "emoji": "✈️",
+        "visual": {
+          "description": "An open passport thick with stamps, a boarding pass, and one sturdy plant holding down an empty apartment.",
+          "alt": "Open stamped passport and boarding pass beside a single sturdy plant in an empty apartment."
+        },
+        "hard_constraints": {
+          "allowed_water_needs": [
+            "low"
+          ],
+          "long_absence_tip": true
+        },
+        "type_weights": {
+          "low_key_legend": 3
+        },
+        "tag_weights": {
+          "forgiving_of_neglect": 2,
+          "low_maintenance": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "q_pets",
+    "constraint_dimension": "pets",
+    "prompt": "Who else is on the lease (officially or not)?",
+    "answers": [
+      {
+        "id": "a_pets_none",
+        "label": "Just me and my thoughts.",
+        "emoji": "🧍",
+        "visual": {
+          "description": "A quiet apartment with one pair of shoes by the door and no pet bowls in sight.",
+          "alt": "Quiet apartment with a single pair of shoes by the door and no pet bowls."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "tiny_curator": 1
+        },
+        "tag_weights": {}
+      },
+      {
+        "id": "a_pets_cat",
+        "label": "A cat who thinks every leaf is a salad.",
+        "emoji": "🐈",
+        "visual": {
+          "description": "A cat mid-pounce toward a leafy plant, the owner gently intercepting.",
+          "alt": "Cat leaping toward a leafy plant while a person reaches in to redirect it."
+        },
+        "hard_constraints": {
+          "requires_non_toxic_cats": true
+        },
+        "type_weights": {
+          "cozy_homebody": 1
+        },
+        "tag_weights": {}
+      },
+      {
+        "id": "a_pets_dog",
+        "label": "A dog who 'tastes' everything first.",
+        "emoji": "🐕",
+        "visual": {
+          "description": "A cheerful dog sniffing a pot at nose height, soil already slightly disturbed.",
+          "alt": "Dog sniffing a potted plant at nose height with a little soil disturbed."
+        },
+        "hard_constraints": {
+          "requires_non_toxic_dogs": true
+        },
+        "type_weights": {
+          "sun_worshipper": 1
+        },
+        "tag_weights": {}
+      },
+      {
+        "id": "a_pets_zoo",
+        "label": "A full-on zoo. Cats, dogs, chaos.",
+        "emoji": "🦜",
+        "visual": {
+          "description": "A cat on the sofa, a dog on the rug, and a trailing plant just barely out of reach of both.",
+          "alt": "Cat on a sofa and dog on a rug in a lively room, a trailing plant kept just out of reach."
+        },
+        "hard_constraints": {
+          "requires_non_toxic_cats": true,
+          "requires_non_toxic_dogs": true
+        },
+        "type_weights": {
+          "doting_parent": 1
+        },
+        "tag_weights": {}
+      }
+    ]
+  },
+  {
+    "id": "q_kids",
+    "constraint_dimension": "kids",
+    "prompt": "Any tiny humans who put things in their mouths?",
+    "answers": [
+      {
+        "id": "a_kids_no",
+        "label": "Nope, everyone here chews with their mouth closed.",
+        "emoji": "🙅",
+        "visual": {
+          "description": "A calm adult-only living room, plants at an easy arm's reach, no toys on the floor.",
+          "alt": "Calm adult living room with plants within easy reach and no children's toys."
+        },
+        "hard_constraints": {},
+        "type_weights": {},
+        "tag_weights": {}
+      },
+      {
+        "id": "a_kids_yes",
+        "label": "Yes, and they're fast.",
+        "emoji": "🧒",
+        "visual": {
+          "description": "A small child mid-dash toward a low shelf of plants, a grown-up already in motion.",
+          "alt": "Young child running toward plants on a low shelf as an adult moves to intercept."
+        },
+        "hard_constraints": {
+          "requires_non_toxic_humans": true
+        },
+        "type_weights": {
+          "doting_parent": 1
+        },
+        "tag_weights": {}
+      },
+      {
+        "id": "a_kids_visit",
+        "label": "Only when the nieces and nephews raid the place.",
+        "emoji": "🍭",
+        "visual": {
+          "description": "A tote of toys dropped by the door and a visiting child eyeing a leaf, weekend-guest energy.",
+          "alt": "Tote of toys by the door and a visiting child looking closely at a plant leaf."
+        },
+        "hard_constraints": {
+          "requires_non_toxic_humans": true
+        },
+        "type_weights": {},
+        "tag_weights": {}
+      }
+    ]
+  },
+  {
+    "id": "q_place",
+    "constraint_dimension": "indoor_spot",
+    "prompt": "Where in your place does this plant get to live?",
+    "answers": [
+      {
+        "id": "a_place_sill",
+        "label": "A sunny windowsill. Prime real estate.",
+        "emoji": "🪟",
+        "visual": {
+          "description": "A bright indoor windowsill with a pot soaking up the view, sun catching the glass.",
+          "alt": "Bright indoor windowsill with a potted plant in the sun, city or sky visible outside."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "sun_worshipper": 3
+        },
+        "tag_weights": {
+          "sun_lover": 1,
+          "compact": 1
+        }
+      },
+      {
+        "id": "a_place_desk",
+        "label": "On my desk or a shelf, close at hand.",
+        "emoji": "🖥️",
+        "visual": {
+          "description": "A tidy desk or narrow shelf with one small plant beside a notebook and a lamp.",
+          "alt": "Small plant on a tidy desk or shelf beside a notebook and a lamp."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "tiny_curator": 2
+        },
+        "tag_weights": {
+          "compact": 1,
+          "sculptural": 1
+        }
+      },
+      {
+        "id": "a_place_floor",
+        "label": "A floor corner or stand. I'm going big.",
+        "emoji": "🪴",
+        "visual": {
+          "description": "A floor-standing plant in an indoor corner or on a plant stand, leaves reaching up into the room.",
+          "alt": "Floor-standing indoor plant in a corner or on a stand, leaves reaching upward."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "jungle_romantic": 2
+        },
+        "tag_weights": {
+          "statement_size": 2,
+          "lush": 1
+        }
+      },
+      {
+        "id": "a_place_hang",
+        "label": "Trailing off a bookcase or hanging in a corner.",
+        "emoji": "📚",
+        "visual": {
+          "description": "A trailing plant spilling from a high bookcase or hanging planter in a cozy indoor corner.",
+          "alt": "Trailing plant spilling from a bookcase or hanging planter in a cozy indoor corner."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "cozy_homebody": 2
+        },
+        "tag_weights": {
+          "trailing": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q_space",
+    "constraint_dimension": "space",
+    "prompt": "Your square footage energy:",
+    "answers": [
+      {
+        "id": "a_space_shoebox",
+        "label": "Shoebox chic. Every inch is spoken for.",
+        "emoji": "📦",
+        "visual": {
+          "description": "A tiny room where a desk, a chair, and one small pot are carefully negotiated into place.",
+          "alt": "Tiny room with a desk, a chair, and one small potted plant carefully fitted in."
+        },
+        "hard_constraints": {
+          "max_size": "small"
+        },
+        "type_weights": {
+          "tiny_curator": 3
+        },
+        "tag_weights": {
+          "compact": 2,
+          "sculptural": 1
+        }
+      },
+      {
+        "id": "a_space_cozy",
+        "label": "Cozy, with room for one dramatic corner.",
+        "emoji": "🪴",
+        "visual": {
+          "description": "A modest room with a clearly claimed plant corner and a trailing vine starting to show off.",
+          "alt": "Modest room with a dedicated plant corner and a trailing vine."
+        },
+        "hard_constraints": {
+          "max_size": "medium"
+        },
+        "type_weights": {
+          "cozy_homebody": 1
+        },
+        "tag_weights": {
+          "trailing": 1
+        }
+      },
+      {
+        "id": "a_space_loft",
+        "label": "Loft life. My echo has an echo.",
+        "emoji": "🏛️",
+        "visual": {
+          "description": "A tall, roomy space with a floor-standing plant and plenty of empty air above it.",
+          "alt": "Tall roomy loft with a floor-standing plant and lots of open space above it."
+        },
+        "hard_constraints": {
+          "max_size": "large"
+        },
+        "type_weights": {
+          "jungle_romantic": 2
+        },
+        "tag_weights": {
+          "statement_size": 2,
+          "lush": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "q_air",
+    "constraint_dimension": "humidity",
+    "optional": true,
+    "prompt": "Lick your finger and hold it up. The air feels…",
+    "answers": [
+      {
+        "id": "a_air_dry",
+        "label": "Desert dry. My lips are cracked.",
+        "emoji": "🏜️",
+        "visual": {
+          "description": "A sunlit, dry room, a person dabbing chapped lips, no steam in sight.",
+          "alt": "Dry sunlit room with a person dabbing chapped lips and no steam in the air."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "low_key_legend": 1
+        },
+        "tag_weights": {
+          "forgiving_of_neglect": 1
+        },
+        "profile": {
+          "user_humidity": "low"
+        }
+      },
+      {
+        "id": "a_air_normal",
+        "label": "Normal? I've never thought about air.",
+        "emoji": "🤷",
+        "visual": {
+          "description": "An ordinary living room, a shrugged figure, nothing notably dry or steamy about the air.",
+          "alt": "Ordinary living room with a person shrugging, the air looking neither dry nor steamy."
+        },
+        "hard_constraints": {},
+        "type_weights": {},
+        "tag_weights": {},
+        "profile": {
+          "user_humidity": "average"
+        }
+      },
+      {
+        "id": "a_air_steamy",
+        "label": "Steamy. My hair has opinions.",
+        "emoji": "💦",
+        "visual": {
+          "description": "A steamed-up bathroom or a lush, humid corner, curly hair gaining volume in the air.",
+          "alt": "Steamy bathroom or humid corner where a person's hair is gaining volume."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "jungle_romantic": 3
+        },
+        "tag_weights": {
+          "humidity_lover": 2,
+          "lush": 1
+        },
+        "profile": {
+          "user_humidity": "high"
+        }
+      },
+      {
+        "id": "a_air_skip",
+        "label": "Skip, I'm not licking anything.",
+        "emoji": "⏭️",
+        "visual": {
+          "description": "A hand waving the question off, no weather or moisture cues in the frame.",
+          "alt": "A hand waving off the question, with no dryness or humidity cues shown."
+        },
+        "hard_constraints": {},
+        "type_weights": {},
+        "tag_weights": {},
+        "profile": {
+          "user_humidity": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "q_love",
+    "constraint_dimension": "care_style",
+    "prompt": "When you love something, you…",
+    "answers": [
+      {
+        "id": "a_love_smother",
+        "label": "Smother it. Daily check-ins. Pep talks.",
+        "emoji": "🥰",
+        "visual": {
+          "description": "Someone kneeling at plant level, talking to a leaf, a spray bottle already in hand.",
+          "alt": "Person kneeling and talking to a plant leaf, spray bottle in hand."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "doting_parent": 3
+        },
+        "tag_weights": {
+          "attention_lover": 2,
+          "flowering": 1
+        }
+      },
+      {
+        "id": "a_love_space",
+        "label": "Give it space. Love is trusting it'll be fine.",
+        "emoji": "🕊️",
+        "visual": {
+          "description": "A person leaving a room with a casual backwards wave, the plant looking perfectly unbothered.",
+          "alt": "Person leaving a room with a casual wave, the plant looking unbothered."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "low_key_legend": 2
+        },
+        "tag_weights": {
+          "forgiving_of_neglect": 1,
+          "low_maintenance": 1
+        }
+      },
+      {
+        "id": "a_love_show",
+        "label": "Show it off. Everyone needs to see it.",
+        "emoji": "📸",
+        "visual": {
+          "description": "Someone framing a dramatic plant in a phone camera, already angling for the best light.",
+          "alt": "Person photographing a dramatic plant, angling a phone to catch the best light."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "jungle_romantic": 1,
+          "sun_worshipper": 1
+        },
+        "tag_weights": {
+          "statement_size": 1,
+          "flowering": 1
+        }
+      },
+      {
+        "id": "a_love_curate",
+        "label": "Arrange it just right. Aesthetics matter.",
+        "emoji": "📐",
+        "visual": {
+          "description": "A carefully styled shelf, one sculptural plant placed with exacting attention next to a single object.",
+          "alt": "Styled shelf with one sculptural plant placed carefully beside one decorative object."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "tiny_curator": 3
+        },
+        "tag_weights": {
+          "sculptural": 2,
+          "compact": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "q_weekend",
+    "constraint_dimension": "vibe",
+    "prompt": "Pick your ideal Saturday:",
+    "answers": [
+      {
+        "id": "a_wk_blanket",
+        "label": "Blanket, tea, and a show I've seen six times.",
+        "emoji": "🍵",
+        "visual": {
+          "description": "A person wrapped in a blanket with tea, a familiar show on, a leafy plant at the edge of the couch.",
+          "alt": "Person in a blanket with tea and a familiar show on, a leafy plant beside the couch."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "cozy_homebody": 3
+        },
+        "tag_weights": {
+          "low_light_tolerant": 1,
+          "trailing": 1
+        }
+      },
+      {
+        "id": "a_wk_market",
+        "label": "Farmers market, then brunch, then a nap.",
+        "emoji": "🧺",
+        "visual": {
+          "description": "A sunny market stall of flowers and produce, a basket on an arm, brunch plates waiting later.",
+          "alt": "Sunny farmers market stall of flowers and produce with a basket on someone's arm."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "sun_worshipper": 2
+        },
+        "tag_weights": {
+          "flowering": 1,
+          "sun_lover": 1
+        }
+      },
+      {
+        "id": "a_wk_trip",
+        "label": "Spontaneous road trip. Tell no one.",
+        "emoji": "🚗",
+        "visual": {
+          "description": "A packed car at dawn, a handwritten note on the table, the highway starting to glow.",
+          "alt": "Packed car at dawn and a handwritten note on a table as the highway begins to glow."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "low_key_legend": 3
+        },
+        "tag_weights": {
+          "low_maintenance": 1,
+          "forgiving_of_neglect": 1
+        }
+      },
+      {
+        "id": "a_wk_jungle",
+        "label": "Getting lost in a botanical garden on purpose.",
+        "emoji": "🌺",
+        "visual": {
+          "description": "A person disappearing down a path into dense leaves and a burst of tropical color.",
+          "alt": "Person walking into a dense botanical-garden path with lush leaves and tropical color."
+        },
+        "hard_constraints": {},
+        "type_weights": {
+          "jungle_romantic": 3
+        },
+        "tag_weights": {
+          "lush": 1,
+          "humidity_lover": 1
+        }
+      }
+    ]
+  }
+]
