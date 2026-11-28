@@ -307,12 +307,12 @@
         "forgiving_of_neglect"
       ],
       "character": {
-        "description": "A relaxed figure in a worn hoodie, slouched in a chair beside one sturdy plant that has clearly been ignored and is fine anyway. One hand is mid-casual wave, as if already leaving.",
+        "description": "A cartoon apricot pot with a smiling face and a black outline, topped with a snake plant that's clearly been ignored and is fine anyway. A folded lavender hoodie sits beside it, as if this pot is already halfway out the door.",
         "alt": "The Low-Key Legend character: a cartoon apricot plant pot with a smiling face and black outline, topped with snake plant, with folded lavender hoodie beside it.",
         "palette_hint": "muted olive, warm gray, dusty clay"
       },
       "new_art_needed": false,
-      "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
       "live": true,
       "fallback_while_inactive": null,
       "activation": null
@@ -328,12 +328,12 @@
         "statement_size"
       ],
       "character": {
-        "description": "A delighted person almost hidden in a cloud of broad leaves, arms open, slightly overdressed for a living room. A vine is making a bid for their shoulder.",
+        "description": "A cartoon sky teal pot with a smiling face and a black outline, almost hidden under broad split leaves (monstera-style). A curling vine with a blue bloom is making a bid for its shoulder — more leaves, more drama.",
         "alt": "The Jungle Romantic character: a cartoon sky teal plant pot with a smiling face and black outline, topped with broad split leaves (monstera-style), with curling vine with a blue bloom beside it.",
         "palette_hint": "deep emerald, moss, a flash of magenta"
       },
       "new_art_needed": false,
-      "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
       "live": true,
       "fallback_while_inactive": null,
       "activation": null
@@ -347,7 +347,7 @@
         "sun_lover"
       ],
       "character": {
-        "description": "A sun-flushed figure in a wide-brim hat, standing at a bright indoor window with chin lifted toward the light, a blooming pot on the sill.",
+        "description": "A cartoon lime pot with a smiling face and a black outline, topped with sun-facing daisy-style blooms, rim lifted toward the light. A wide-brim lavender hat sits beside it, ready for golden hour at the one bright window.",
         "alt": "The Sun Worshipper character: a cartoon lime plant pot with a smiling face and black outline, topped with sun-facing daisy-style blooms, with wide-brim lavender hat beside it.",
         "palette_hint": "golden yellow, terracotta, sky blue"
       },
@@ -357,7 +357,7 @@
       ],
       "v4_change": "flowering moves to The Bloom Chaser so the two types stop sharing picks",
       "new_art_needed": false,
-      "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
       "live": true,
       "fallback_while_inactive": null,
       "activation": null
@@ -372,7 +372,7 @@
         "trailing"
       ],
       "character": {
-        "description": "Someone curled into a deep couch with a mug, socks on, a trailing plant framing the lamp-lit corner like a soft curtain.",
+        "description": "A cartoon lavender pot with a smiling face and a black outline, draped in a trailing heart-leaf vine (pothos-style) like a soft curtain. A steaming mug sits beside it: hygge, but make it green.",
         "alt": "The Cozy Homebody character: a cartoon lavender plant pot with a smiling face and black outline, topped with trailing heart-leaf vine (pothos-style), with steaming mug beside it.",
         "palette_hint": "oatmeal, blush, soft sage"
       },
@@ -382,7 +382,7 @@
       ],
       "v4_change": "low_maintenance is on 24/30 plants and made Cozy a copy of Low-Key; trailing matches the character art",
       "new_art_needed": false,
-      "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
       "live": true,
       "fallback_while_inactive": null,
       "activation": null
@@ -397,12 +397,12 @@
         "sculptural"
       ],
       "character": {
-        "description": "A precise figure standing at a narrow shelf, adjusting one small architectural plant by a centimeter, a single object as its companion.",
+        "description": "A cartoon periwinkle pot with a smiling face and a black outline, topped with a tidy symmetric rosette (haworthia-style) adjusted to the last centimeter. A lime sphere on a plinth sits beside it — one small sculpture, carefully placed.",
         "alt": "The Tiny Curator character: a cartoon periwinkle plant pot with a smiling face and black outline, topped with tidy symmetric rosette (haworthia-style), with lime sphere on a plinth beside it.",
         "palette_hint": "charcoal, cream, a single brass accent"
       },
       "new_art_needed": false,
-      "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
       "live": true,
       "fallback_while_inactive": null,
       "activation": null
@@ -417,7 +417,7 @@
         "humidity_lover"
       ],
       "character": {
-        "description": "A kneeling caretaker at plant height, offering a pep talk and a mister, a little handwritten name tag tucked into the pot.",
+        "description": "A cartoon pink pot with a smiling face and a black outline, topped with a lush leaf mound with lavender blooms and a mister bottle at the ready. It would like a pep talk, a name, and a check-in twice a day.",
         "alt": "The Helicopter Plant Parent character: a cartoon pink plant pot with a smiling face and black outline, topped with lush leaf mound with lavender blooms, with mister bottle beside it.",
         "palette_hint": "leafy green, warm cream, soft coral"
       },
@@ -428,7 +428,7 @@
       ],
       "v4_change": "flowering moves to Bloom Chaser, lush stays with Jungle Romantic; misting-happy humidity lovers fit the mister in the art",
       "new_art_needed": false,
-      "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
       "live": true,
       "fallback_while_inactive": null,
       "activation": null
@@ -442,7 +442,7 @@
         "flowering"
       ],
       "character": {
-        "description": "A delighted person crouched nose-to-petal with a small flowering pot on a kitchen table, a few fallen petals like confetti, and a wall calendar with one day circled 'BLOOM DAY'.",
+        "description": "A cartoon poppy pot with a smiling face and a black outline, topped with two arching spikes of pink blossoms (orchid-style), a few petals like confetti. A tear-off calendar with a circled day sits beside it — bloom day, obviously.",
         "alt": "The Bloom Chaser character: a cartoon poppy plant pot with a smiling face and black outline, topped with two arching spikes of pink blossoms (orchid-style), with tear-off calendar with a circled day beside it.",
         "palette_hint": "rose pink, butter yellow, fresh leaf green"
       },
@@ -466,7 +466,7 @@
         "attention_lover"
       ],
       "character": {
-        "description": "A focused person in reading glasses at a shelf crowded with propagation jars and hand-labeled pots, holding a tiny moisture meter to one leaf like a stethoscope.",
+        "description": "A cartoon spring green pot with a smiling face and a black outline, topped with a fan of striped oval leaves (calathea-style). A handheld moisture meter is held to one leaf like a stethoscope, because this pot has opinions about soil.",
         "alt": "The Plant Nerd character: a cartoon spring green plant pot with a smiling face and black outline, topped with fan of striped oval leaves (calathea-style), with handheld moisture meter beside it.",
         "palette_hint": "lab white, deep teal, amber glass"
       },
@@ -493,7 +493,7 @@
       "bloom_chaser": "sun_worshipper",
       "plant_nerd": "doting_parent"
     },
-    "how_to_measure": "Run a diagnostic full enumeration with cfg.force_all_live=true (python3 v4-src/check_activation.py). Build each type's frequency-top-5 plant-id set (ties broken by id ASC). Jaccard(A,B)=|A∩B|/|A∪B|. A gated type may be set live when its Jaccard with every other type in the 8-type set is ≤ 0.75. Types may activate independently. Setting result_types[].live is a spec edit after the bar is met; the scorer does not flip the flag itself.",
+    "how_to_measure": "Run a diagnostic full enumeration with cfg.force_all_live=true (python3 v4-src/check_activation.py). Build each type's frequency-top-5 plant-id set (ties broken by id ASC). Jaccard(A,B)=|A∩B|/|A∪B|. A gated type may be set live when its frequency-top-5 Jaccard with every other type in the 8-type set is ≤ 0.75. This is signature_top5_jaccard, not mean_weighted_jaccard / mean_weighted_jaccard_live_pairs / mean_weighted_jaccard_all_pairs. Types may activate independently. Setting result_types[].live is a spec edit after the bar is met; the scorer does not flip the flag itself.",
     "current_catalog_measurement": {
       "catalog": "plants.json (30 indoor records, 0 challenging)",
       "measured_on": "2026-11-27",
@@ -1815,7 +1815,8 @@
       }
     },
     "why": "Mostly hard filters, correctly: it is toxic to pets and kids and high water, so it is excluded on 581,632 of 589,824 paths (98.6%). On the 8,192 paths where it is safe (never away, no pets, no kids, not shoebox) it loses on soft scoring: only 2 generic tags (low_maintenance, low_light_tolerant) and 36 inches tall, so smaller plants with the same or more tags win every tie (rank 8th or lower on all 8,192; 10th+ on 7,459).",
-    "should_it_show": "Yes, on those safe paths, especially for Cozy Homebody and Bloom Chaser. v4 room-size-fit tie-break shows it on 2838 of 2,359,296 paths (current catalog); the tag-audit what-if (flowering, lush) raises that to 5655."
+    "should_it_show": "Yes, on those safe paths, especially for Cozy Homebody and Bloom Chaser. v4 room-size-fit tie-break shows it on 2496 of 2,359,296 paths (current catalog, official launch matching with gated types routed); the tag-audit what-if (flowering, lush) raises that to 3618.",
+    "should_it_show_correction": "The figures 2,838 (launch) and 5,655 (what-if) were stale: they came from a pre-final proposal enumeration that treated all 8 types as active, before D1 gating routed Bloom Chaser and Plant Nerd. Official launch matching is 2,496; the same what-if under launch matching is the v4_tag_audit_whatif count in results (confirmed by v4-src/run_all.py)."
   },
   "results": {
     "launch_current_catalog": {
@@ -1830,10 +1831,16 @@
         "pct_from1to4": 25.35,
         "pct_zero": 0.0
       },
+      "mean_weighted_jaccard_live_pairs": 0.575,
+      "n_weighted_jaccard_live_pairs": 15,
+      "mean_weighted_jaccard_all_pairs": 0.319,
+      "n_weighted_jaccard_all_pairs_defined": 27,
+      "n_weighted_jaccard_all_pairs": 28,
       "weighted_jaccard_mean_live_types": 0.575,
       "weighted_jaccard_max_live_types": 0.739,
       "top5_set_jaccard_mean_live_types": 0.657,
       "top5_set_jaccard_max_live_types": 1.0,
+      "jaccard_notes": "mean_weighted_jaccard_live_pairs (15 pairs) is the launch variety number (0.575). mean_weighted_jaccard_all_pairs (0.319) is the unfiltered enumerate_v4.metrics mean: 27 defined of 28 pairs, including 12 live-inactive zeros (the remaining pair is the two inactive types, undefined). The activation rule does not use weighted Jaccard; it uses frequency-top-5 set Jaccard (signature_top5_jaccard) versus every other type.",
       "never_shown": [],
       "peace_lily_paths_shown": 2496,
       "care_mix_of_shown_picks_pct": {
@@ -2149,7 +2156,7 @@
       "note_on_type_shares": "Helicopter Plant Parent is 36.36% of paths and Sun Worshipper 27.31% because inactive Plant Nerd and Bloom Chaser weights are routed to them. This is expected launch behavior and will rebalance when those types activate."
     },
     "diagnostic_all_eight_active": {
-      "description": "Diagnostic only (force_all_live). Used to measure the activation rule. Not launch matching.",
+      "description": "Diagnostic only (force_all_live). Used to measure the activation rule (frequency-top-5 Jaccard vs every other type, not weighted Jaccard). Not launch matching.",
       "coverage": {
         "paths": 2359296,
         "ge5": 1761280,
@@ -2160,6 +2167,8 @@
         "pct_zero": 0.0
       },
       "weighted_jaccard_mean_original_six": 0.555,
+      "mean_weighted_jaccard_live_pairs": 0.555,
+      "mean_weighted_jaccard_all_pairs": 0.621,
       "bloom_chaser_max_top5_jaccard": 1.0,
       "plant_nerd_max_top5_jaccard": 1.0,
       "per_type_shares_pct": {
@@ -2184,11 +2193,11 @@
         "pct_from1to4": 25.35,
         "pct_zero": 0.0
       },
-      "pct_paths_with_any_challenging_pick_when_all_eight_active": 23.22,
+      "pct_paths_with_any_challenging_pick_when_all_eight_active": 25.35,
       "care_mix_of_shown_picks_pct_when_all_eight_active": {
-        "challenging": 7.76,
-        "easy": 89.11,
-        "moderate": 3.12
+        "challenging": 8.86,
+        "easy": 87.66,
+        "moderate": 3.49
       }
     }
   },

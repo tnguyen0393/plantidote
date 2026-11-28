@@ -16,7 +16,7 @@
 
 A gated type goes live only when its frequency-top-5 plant set has Jaccard overlap ≤ 0.75 with every other type in the 8-type set, measured on a diagnostic full enumeration that treats all 8 types as active. While inactive, its type weights are added to fallback_while_inactive and it is excluded from result_type argmax.
 
-Run a diagnostic full enumeration with cfg.force_all_live=true (python3 v4-src/check_activation.py). Build each type's frequency-top-5 plant-id set (ties broken by id ASC). Jaccard(A,B)=|A∩B|/|A∪B|. A gated type may be set live when its Jaccard with every other type in the 8-type set is ≤ 0.75. Types may activate independently. Setting result_types[].live is a spec edit after the bar is met; the scorer does not flip the flag itself.
+Run a diagnostic full enumeration with cfg.force_all_live=true (python3 v4-src/check_activation.py). Build each type's frequency-top-5 plant-id set (ties broken by id ASC). Jaccard(A,B)=|A∩B|/|A∪B|. A gated type may be set live when its frequency-top-5 Jaccard with every other type in the 8-type set is ≤ 0.75. This is signature_top5_jaccard, not mean_weighted_jaccard / mean_weighted_jaccard_live_pairs / mean_weighted_jaccard_all_pairs. Types may activate independently. Setting result_types[].live is a spec edit after the bar is met; the scorer does not flip the flag itself.
 
 **Fallback while inactive:** Bloom Chaser type weights are added to Sun Worshipper (`sun_worshipper`). Plant Nerd type weights are added to Helicopter Plant Parent (`doting_parent`). The inactive type is then excluded from result_type argmax. `type_weights_raw` keeps the unrouted sums; `type_weights` and `result_type` are post-routing; `inactive_routes` names the mapping in effect.
 
@@ -35,9 +35,23 @@ Run a diagnostic full enumeration with cfg.force_all_live=true (python3 v4-src/c
 | 7 | 🌸 **The Bloom Chaser** | Leaves are nice. Flowers are the plot twist. You want a plant that throws a party. | flowering | NEW art | no — routes to The Sun Worshipper | 0.0% |
 | 8 | 🔬 **The Plant Nerd** | Moisture meter, propagation jars, strong opinions about soil. You want a plant that's a project. | collector, attention_lover | NEW art | no — routes to The Helicopter Plant Parent | 0.0% |
 
-**The Bloom Chaser** character: A delighted person crouched nose-to-petal with a small flowering pot on a kitchen table, a few fallen petals like confetti, and a wall calendar with one day circled 'BLOOM DAY'. Palette: rose pink, butter yellow, fresh leaf green.
+Each type's character is the cartoon pot from the art (accent-colored pot, smiling face, black outline, the type's plant on top, and its prop), not a person scene. Descriptions come from `v4-src/types.v4.json`.
 
-**The Plant Nerd** character: A focused person in reading glasses at a shelf crowded with propagation jars and hand-labeled pots, holding a tiny moisture meter to one leaf like a stethoscope. Palette: lab white, deep teal, amber glass.
+**The Low-Key Legend** character: A cartoon apricot pot with a smiling face and a black outline, topped with a snake plant that's clearly been ignored and is fine anyway. A folded lavender hoodie sits beside it, as if this pot is already halfway out the door. Palette: muted olive, warm gray, dusty clay.
+
+**The Jungle Romantic** character: A cartoon sky teal pot with a smiling face and a black outline, almost hidden under broad split leaves (monstera-style). A curling vine with a blue bloom is making a bid for its shoulder — more leaves, more drama. Palette: deep emerald, moss, a flash of magenta.
+
+**The Sun Worshipper** character: A cartoon lime pot with a smiling face and a black outline, topped with sun-facing daisy-style blooms, rim lifted toward the light. A wide-brim lavender hat sits beside it, ready for golden hour at the one bright window. Palette: golden yellow, terracotta, sky blue.
+
+**The Cozy Homebody** character: A cartoon lavender pot with a smiling face and a black outline, draped in a trailing heart-leaf vine (pothos-style) like a soft curtain. A steaming mug sits beside it: hygge, but make it green. Palette: oatmeal, blush, soft sage.
+
+**The Tiny Curator** character: A cartoon periwinkle pot with a smiling face and a black outline, topped with a tidy symmetric rosette (haworthia-style) adjusted to the last centimeter. A lime sphere on a plinth sits beside it — one small sculpture, carefully placed. Palette: charcoal, cream, a single brass accent.
+
+**The Helicopter Plant Parent** character: A cartoon pink pot with a smiling face and a black outline, topped with a lush leaf mound with lavender blooms and a mister bottle at the ready. It would like a pep talk, a name, and a check-in twice a day. Palette: leafy green, warm cream, soft coral.
+
+**The Bloom Chaser** character: A cartoon poppy pot with a smiling face and a black outline, topped with two arching spikes of pink blossoms (orchid-style), a few petals like confetti. A tear-off calendar with a circled day sits beside it — bloom day, obviously. Palette: rose pink, butter yellow, fresh leaf green.
+
+**The Plant Nerd** character: A cartoon spring green pot with a smiling face and a black outline, topped with a fan of striped oval leaves (calathea-style). A handheld moisture meter is held to one leaf like a stethoscope, because this pot has opinions about soil. Palette: lab white, deep teal, amber glass.
 
 Existing-type tag changes (names, one-liners, and art unchanged): Sun Worshipper is `sun_lover` only; Cozy Homebody is `low_light_tolerant` + `trailing`; Helicopter Plant Parent is `attention_lover` + `humidity_lover`.
 
@@ -64,11 +78,11 @@ Launch type shares are uneven on purpose: Helicopter Plant Parent is 36.36% of p
 
 **Tough room!** unchanged (1–4 show exactly those plants plus an honest note; 0 shows the type, character, tips, and “Check back — we're adding plants.”). Unlock tips are light, travel, and space only.
 
-**Peace lily.** Mostly hard filters, correctly: toxic to pets and kids and high water, so excluded on 581,632 of 589,824 v3.1 paths (98.6%). On the 8,192 safe paths it lost on the old smaller-first tie-break. It should show on those safe paths. v4 launch matching shows it on 2,496 of 2,359,296 paths.
+**Peace lily.** Mostly hard filters, correctly: toxic to pets and kids and high water, so excluded on 581,632 of 589,824 v3.1 paths (98.6%). On the 8,192 safe paths it lost on the old smaller-first tie-break. It should show on those safe paths. Yes, on those safe paths, especially for Cozy Homebody and Bloom Chaser. v4 room-size-fit tie-break shows it on 2496 of 2,359,296 paths (current catalog, official launch matching with gated types routed); the tag-audit what-if (flowering, lush) raises that to 3618.
 
 ## Coverage and variety (launch matching, current catalog)
 
-2,359,296 paths (11 questions). **74.65% / 25.35% / 0.0%** get 5 / 1–4 / 0 picks — unchanged from v3.1, because the hard filters did not change. Every catalog plant is shown on at least one path (peace lily included). Weighted overlap among the 6 live types is 0.575 (v3.1 was 0.6). Cross-check: 400 random paths vs the reference `run()`, mismatches 0.
+2,359,296 paths (11 questions). **74.65% / 25.35% / 0.0%** get 5 / 1–4 / 0 picks — unchanged from v3.1, because the hard filters did not change. Every catalog plant is shown on at least one path (peace lily included). Weighted overlap among the 6 live types (`mean_weighted_jaccard_live_pairs`, 15 pairs) is 0.575 (v3.1 was 0.6). The unfiltered `mean_weighted_jaccard_all_pairs` is 0.319 (27 defined of 28 pairs; it includes live-inactive zeros). The activation rule uses frequency-top-5 Jaccard (`signature_top5_jaccard`) vs every other type, not these weighted means. Cross-check: 400 random paths vs the reference `run()`, mismatches 0.
 
 | Type | Launch share | 5 / 1–4 / 0 | Most frequent plant in the top 5 | Distinct plants shown |
 |---|---:|---|---|---:|
