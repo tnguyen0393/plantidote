@@ -183,6 +183,39 @@ test("pet labels read cats_basis and dogs_basis, not a shared basis", () => {
   );
 });
 
+test("v2.2 basis fields use the not-confirmed wording only for fail_closed_default", () => {
+  const plants = JSON.parse(
+    fs.readFileSync(path.join(import.meta.dirname, "../src/data/plants.json"), "utf8"),
+  ) as {
+    id: string;
+    human_safety?: object | null;
+    pet_safety?: object | null;
+  }[];
+  const byId = new Map(plants.map((plant) => [plant.id, plant]));
+  const kidDefaults = [
+    "emerald-ripple-peperomia",
+    "red-edged-peperomia",
+    "watermelon-peperomia",
+    "zebra-haworthia",
+  ];
+  for (const id of kidDefaults) {
+    const plant = byId.get(id);
+    assert.ok(plant, id);
+    assert.equal(safetyLabel("kids", plant.human_safety).text, "Kid safety not confirmed");
+    assert.equal(safetyLabel("pets", plant.pet_safety).text, "Pet-safe");
+  }
+  const prayer = byId.get("prayer-plant");
+  assert.ok(prayer);
+  assert.equal(safetyLabel("pets", prayer.pet_safety).text, "Pet safety not confirmed");
+  assert.equal(safetyLabel("kids", prayer.human_safety).text, "Kid-safe");
+  for (const id of ["florist-kalanchoe", "panda-plant"]) {
+    const plant = byId.get(id);
+    assert.ok(plant, id);
+    assert.equal(safetyLabel("pets", plant.pet_safety).text, "Caution: toxic to pets");
+    assert.equal(safetyLabel("kids", plant.human_safety).text, "Caution: toxic to kids");
+  }
+});
+
 test("catalog records do not get a safe label unless the values are non_toxic", () => {
   const plants = JSON.parse(
     fs.readFileSync(path.join(import.meta.dirname, "../src/data/plants.json"), "utf8"),
