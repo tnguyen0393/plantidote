@@ -3,7 +3,7 @@
     "id": "low_key_legend",
     "name": "The Low-Key Legend",
     "blurb": "You thrive on benign neglect — travel days included — and so will your plants.",
-    "character_description": "A relaxed figure in a worn hoodie, slouched in a chair beside one sturdy plant that has clearly been ignored and is fine anyway. One hand is mid-casual wave, as if already leaving.",
+    "character_description": "A cartoon apricot pot with a smiling face and a black outline, topped with a snake plant that's clearly been ignored and is fine anyway. A folded lavender hoodie sits beside it, as if this pot is already halfway out the door.",
     "palette_hint": "muted olive, warm gray, dusty clay",
     "accent": {
       "name": "Apricot",
@@ -22,7 +22,7 @@
     "id": "jungle_romantic",
     "name": "The Jungle Romantic",
     "blurb": "More leaves, more drama, more humidity. Your home is a rainforest in progress.",
-    "character_description": "A delighted person almost hidden in a cloud of broad leaves, arms open, slightly overdressed for a living room. A vine is making a bid for their shoulder.",
+    "character_description": "A cartoon sky teal pot with a smiling face and a black outline, almost hidden under broad split leaves (monstera-style). A curling vine with a blue bloom is making a bid for its shoulder — more leaves, more drama.",
     "palette_hint": "deep emerald, moss, a flash of magenta",
     "accent": {
       "name": "Sky teal",
@@ -41,7 +41,7 @@
     "id": "sun_worshipper",
     "name": "The Sun Worshipper",
     "blurb": "You chase golden hour at the one bright window, and you want a plant that does too.",
-    "character_description": "A sun-flushed figure in a wide-brim hat, standing at a bright indoor window with chin lifted toward the light, a blooming pot on the sill.",
+    "character_description": "A cartoon lime pot with a smiling face and a black outline, topped with sun-facing daisy-style blooms, rim lifted toward the light. A wide-brim lavender hat sits beside it, ready for golden hour at the one bright window.",
     "palette_hint": "golden yellow, terracotta, sky blue",
     "accent": {
       "name": "Lime",
@@ -60,7 +60,7 @@
     "id": "cozy_homebody",
     "name": "The Cozy Homebody",
     "blurb": "Soft light, soft blankets, soft leaves. Hygge, but make it green.",
-    "character_description": "Someone curled into a deep couch with a mug, socks on, a trailing plant framing the lamp-lit corner like a soft curtain.",
+    "character_description": "A cartoon lavender pot with a smiling face and a black outline, draped in a trailing heart-leaf vine (pothos-style) like a soft curtain. A steaming mug sits beside it: hygge, but make it green.",
     "palette_hint": "oatmeal, blush, soft sage",
     "accent": {
       "name": "Lavender",
@@ -79,7 +79,7 @@
     "id": "tiny_curator",
     "name": "The Tiny Curator",
     "blurb": "Small space, big taste. Every plant is a little sculpture.",
-    "character_description": "A precise figure standing at a narrow shelf, adjusting one small architectural plant by a centimeter, a single object as its companion.",
+    "character_description": "A cartoon periwinkle pot with a smiling face and a black outline, topped with a tidy symmetric rosette (haworthia-style) adjusted to the last centimeter. A lime sphere on a plinth sits beside it — one small sculpture, carefully placed.",
     "palette_hint": "charcoal, cream, a single brass accent",
     "accent": {
       "name": "Periwinkle",
@@ -98,7 +98,7 @@
     "id": "doting_parent",
     "name": "The Helicopter Plant Parent",
     "blurb": "You'll name it, talk to it, and check on it twice a day. It'll love that.",
-    "character_description": "A kneeling caretaker at plant height, offering a pep talk and a mister, a little handwritten name tag tucked into the pot.",
+    "character_description": "A cartoon pink pot with a smiling face and a black outline, topped with a lush leaf mound with lavender blooms and a mister bottle at the ready. It would like a pep talk, a name, and a check-in twice a day.",
     "palette_hint": "leafy green, warm cream, soft coral",
     "accent": {
       "name": "Pink",
@@ -117,7 +117,7 @@
     "id": "bloom_chaser",
     "name": "The Bloom Chaser",
     "blurb": "Leaves are nice. Flowers are the plot twist. You want a plant that throws a party.",
-    "character_description": "A delighted person crouched nose-to-petal with a small flowering pot on a kitchen table, a few fallen petals like confetti, and a wall calendar with one day circled 'BLOOM DAY'.",
+    "character_description": "A cartoon poppy pot with a smiling face and a black outline, topped with two arching spikes of pink blossoms (orchid-style), a few petals like confetti. A tear-off calendar with a circled day sits beside it — bloom day, obviously.",
     "palette_hint": "rose pink, butter yellow, fresh leaf green",
     "accent": {
       "name": "Poppy",
@@ -136,7 +136,7 @@
     "id": "plant_nerd",
     "name": "The Plant Nerd",
     "blurb": "Moisture meter, propagation jars, strong opinions about soil. You want a plant that's a project.",
-    "character_description": "A focused person in reading glasses at a shelf crowded with propagation jars and hand-labeled pots, holding a tiny moisture meter to one leaf like a stethoscope.",
+    "character_description": "A cartoon spring green pot with a smiling face and a black outline, topped with a fan of striped oval leaves (calathea-style). A handheld moisture meter is held to one leaf like a stethoscope, because this pot has opinions about soil.",
     "palette_hint": "lab white, deep teal, amber glass",
     "accent": {
       "name": "Spring green",
