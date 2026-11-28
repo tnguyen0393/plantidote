@@ -63,7 +63,7 @@ Then each link:
 
 `href` is the product URL itself. Do not proxy through `/go/`, `/out/`, or `/redirect/`. Do not hardcode prices. `pending_approval` offers are not rendered.
 
-The footer does not say the site earns a commission. Turn that sentence on with `SHOW_FOOTER_AFFILIATE_NOTICE` in `src/lib/affiliate.ts` only after the first program is approved. The Amazon Associates paragraph on `/disclosure/` stays off until `AMAZON_ASSOCIATES_ACTIVE` in the same file is turned on, and only once an Amazon link is live.
+The footer does not say the site earns a commission. `AFFILIATE_LINKS_LIVE` in `src/lib/affiliate.ts` turns on both that footer sentence and the live wording of the About money paragraph, only after the first program is approved. The Amazon Associates sentence stays off until `AMAZON_ASSOCIATES_ACTIVE` in the same file is turned on, and only once an Amazon link is live.
 
 ## Site URL
 

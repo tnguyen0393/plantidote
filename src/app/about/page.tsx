@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AFFILIATE_LINKS_LIVE, AMAZON_ASSOCIATES_ACTIVE, howPlantidoteMakesMoney } from "@/lib/affiliate";
 import { SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/about/";
 const PAGE_TITLE = "About Plantidote: The Quiz, Catalog, and Sources";
 const PAGE_DESCRIPTION =
   "A plant personality quiz and indoor plant catalog for every level of plant lover. How our picks work, how we source safety data, and who runs the site.";
+
+function MoneyParagraph({ linksLive, amazon }: { linksLive: boolean; amazon: boolean }) {
+  const copy = howPlantidoteMakesMoney(linksLive, amazon);
+  return (
+    <p>
+      <strong>{copy.heading}</strong> {copy.beforeLink} <Link href={copy.href}>{copy.linkLabel}</Link>{copy.afterLink}
+    </p>
+  );
+}
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -69,7 +79,7 @@ export default function AboutPage() {
       </p>
       <h2>Who runs Plantidote</h2>
       <p>Plantidote is run by Tien Nguyen.</p>
-      <p>[AFFILIATE DISCLOSURE: owned by Affiliate & Compliance Ops]</p>
+      <MoneyParagraph linksLive={AFFILIATE_LINKS_LIVE} amazon={AMAZON_ASSOCIATES_ACTIVE} />
     </main>
   );
 }
