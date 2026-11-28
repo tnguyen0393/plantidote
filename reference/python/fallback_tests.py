@@ -173,6 +173,30 @@ class FallbackTests(unittest.TestCase):
             "Only 3 plants are safely pet-friendly for this home, and we're not going to pad the list.",
         )
 
+    def test_unknown_personality_tag_does_not_change_score(self):
+        """collector is a v2.1 catalog tag. v3.1 matching ignores tags outside MATCHING_TAGS."""
+        tags = {"low_maintenance": 3, "collector": 9, "not_a_real_tag": 4}
+        rtype = TYPES[0]["id"]
+        base = {
+            "id": "tag_test",
+            "personality_tags": ["low_maintenance"],
+            "care_level": "moderate",
+            "humidity": "average",
+            "water_need": "low",
+        }
+        extra = {**base, "personality_tags": ["collector", "low_maintenance", "not_a_real_tag"]}
+        self.assertEqual(
+            soft_score(base, tags, rtype, "average", TYPES),
+            soft_score(extra, tags, rtype, "average", TYPES),
+        )
+        # The result page passes catalog plants straight into the scorer.
+        # An unknown tag must not change which plants come back.
+        sunny = run(SUNNY, deepcopy(FIXTURES), "production", AMAP, TYPES)
+        spiked = deepcopy(FIXTURES)
+        for plant in spiked:
+            plant["personality_tags"] = list(plant.get("personality_tags") or []) + ["collector", "not_a_real_tag"]
+        self.assertEqual(run(SUNNY, spiked, "production", AMAP, TYPES), sunny)
+
     def test_humidity_adjust_is_air_not_water_and_asymmetric(self):
         # Build a tiny plant and a never-away doting / steamy-or-dry user.
         # Humidity: plant high vs user low → -2; plant low vs user high → 0; match → +1.
