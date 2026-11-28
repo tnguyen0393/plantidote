@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fallbackNote } from "../src/lib/fallback-copy.ts";
+import { TYPE_SLUGS, answerArt, answerImage } from "../src/lib/site.ts";
 import {
   ELIGIBLE_COUNT_TEMPLATES,
   UNLOCK_TIP_TEMPLATES,
@@ -89,23 +90,11 @@ test("catalog scoring fields match plants.json", () => {
 });
 
 test("answer tiles and characters exist", () => {
-  const qIndex: Record<string, string> = {
-    q_light: "q01",
-    q_time: "q02",
-    q_travel: "q03",
-    q_pets: "q04",
-    q_kids: "q05",
-    q_place: "q06",
-    q_space: "q07",
-    q_air: "q08",
-    q_love: "q09",
-    q_weekend: "q10",
-  };
   for (const question of questions) {
     for (const answer of question.answers) {
-      const slug = answer.id.replace(/^a_/, "").replaceAll("_", "-");
-      const file = path.join(root, "public/art/answers", `answer_${qIndex[question.id]}_${slug}.png`);
-      assert.ok(fs.existsSync(file), file);
+      const src = answerImage(answer.id);
+      assert.equal(src.includes("undefined"), false, answer.id);
+      assert.ok(fs.existsSync(path.join(root, "public", src.slice(1))), src);
     }
   }
   for (const slug of [
@@ -133,28 +122,30 @@ function contrast(a: string, b: string): number {
 
 test("answer alt text matches answers_alt.json", () => {
   const alts = readJson("src/data/answers_alt.json") as Record<string, string>;
-  const qIndex: Record<string, string> = {
-    q_light: "q01",
-    q_time: "q02",
-    q_travel: "q03",
-    q_pets: "q04",
-    q_kids: "q05",
-    q_place: "q06",
-    q_space: "q07",
-    q_air: "q08",
-    q_love: "q09",
-    q_weekend: "q10",
-  };
   const seen = new Set<string>();
   for (const question of questions) {
     for (const answer of question.answers) {
-      const slug = answer.id.replace(/^a_/, "").replaceAll("_", "-");
-      const file = `answer_${qIndex[question.id]}_${slug}.png`;
-      seen.add(file);
-      assert.equal(answer.visual.alt, alts[file], file);
+      const art = answerArt(answer.id);
+      seen.add(art.file);
+      assert.equal(answer.visual.alt, alts[art.file], answer.id);
+      assert.equal(answer.visual.alt, art.alt, answer.id);
+      assert.equal(answerImage(answer.id), `/art/answers/${art.file}`);
     }
   }
-  assert.deepEqual([...seen].sort(), Object.keys(alts).sort());
+  assert.equal(Object.keys(alts).length, 42);
+  const extra = Object.keys(alts).filter((file) => !seen.has(file)).sort();
+  assert.deepEqual(extra, [
+    "answer_q03_exp-fussy.png",
+    "answer_q03_exp-new.png",
+    "answer_q03_exp-propagate.png",
+    "answer_q03_exp-some.png",
+  ]);
+  for (const file of Object.keys(alts)) {
+    assert.ok(fs.existsSync(path.join(root, "public/art/answers", file)), file);
+  }
+  for (const id of ["a_exp_new", "a_exp_some", "a_exp_fussy", "a_exp_propagate"]) {
+    assert.ok(fs.existsSync(path.join(root, "public", answerImage(id).slice(1))), id);
+  }
 });
 
 test("count templates match quiz spec v3.1", () => {
@@ -191,11 +182,62 @@ test("text on type accents and site colors clears WCAG AA", () => {
   ];
   for (const row of Object.values(art)) {
     pairs.push(["#F3F6ED", row.accent.dark, 4.5]);
+    pairs.push([row.accent.dark, "#F3F6ED", 4.5]);
     pairs.push(["#000000", row.accent.tint, 4.5]);
     pairs.push(["#000000", row.accent.fill, 4.5]);
   }
   for (const [fg, bg, min] of pairs) {
     const ratio = contrast(fg, bg);
     assert.ok(ratio >= min, `${fg} on ${bg} = ${ratio.toFixed(2)} < ${min}`);
+  }
+});
+
+test("v4 art is staged outside the v3.1 quiz", () => {
+  assert.equal(TYPE_SLUGS.bloom_chaser, undefined);
+  assert.equal(TYPE_SLUGS.plant_nerd, undefined);
+  assert.equal(types.some((type) => type.id === "bloom_chaser" || type.id === "plant_nerd"), false);
+  const questionsText = fs.readFileSync(path.join(root, "src/data/questions.json"), "utf8");
+  assert.equal(questionsText.includes("q_experience"), false);
+  assert.equal(questionsText.includes("a_exp_"), false);
+
+  const art = readJson("src/data/art-types.json") as Record<
+    string,
+    { art_alt?: string; card_alt?: string; character_alt?: string; spec_source?: string }
+  >;
+  assert.deepEqual(Object.keys(art), [
+    "low-key-legend",
+    "jungle-romantic",
+    "sun-worshipper",
+    "cozy-homebody",
+    "tiny-curator",
+    "helicopter-plant-parent",
+    "bloom-chaser",
+    "plant-nerd",
+  ]);
+  for (const slug of Object.keys(art)) {
+    assert.equal(typeof art[slug].art_alt, "string", slug);
+    assert.equal(typeof art[slug].card_alt, "string", slug);
+    assert.equal(art[slug].character_alt, undefined, slug);
+  }
+  for (const slug of ["bloom-chaser", "plant-nerd"]) {
+    assert.match(art[slug].spec_source ?? "", /v4/);
+    for (const name of [`char_${slug}.png`, `char_${slug}_512.png`, `char_${slug}_256.png`, `char_${slug}.svg`]) {
+      assert.ok(fs.existsSync(path.join(root, "public/art/characters", name)), name);
+    }
+    for (const name of [`card_${slug}_og.png`, `card_${slug}_square.png`]) {
+      assert.ok(fs.existsSync(path.join(root, "public/art/cards", name)), name);
+    }
+  }
+  const quizSrc = fs.readFileSync(path.join(root, "src/components/Quiz.tsx"), "utf8");
+  assert.equal(quizSrc.includes("answerImage(answer.id)"), true);
+  assert.equal(quizSrc.includes("q0"), false);
+  for (const retired of [
+    "answer_q03_travel-never.png",
+    "answer_q03_travel-weekends.png",
+    "answer_q03_travel-weekly.png",
+    "answer_q03_travel-nomad.png",
+    "answer_q10_wk-blanket.png",
+  ]) {
+    assert.equal(fs.existsSync(path.join(root, "public/art/answers", retired)), false, retired);
   }
 });
