@@ -1,0 +1,185 @@
+[
+  {
+    "id": "low_key_legend",
+    "name": "The Low-Key Legend",
+    "emoji": "🗿",
+    "blurb": "You thrive on benign neglect — travel days included — and so will your plants.",
+    "plant_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect"
+    ],
+    "character": {
+      "description": "A relaxed figure in a worn hoodie, slouched in a chair beside one sturdy plant that has clearly been ignored and is fine anyway. One hand is mid-casual wave, as if already leaving.",
+      "alt": "The Low-Key Legend character: a cartoon apricot plant pot with a smiling face and black outline, topped with snake plant, with folded lavender hoodie beside it.",
+      "palette_hint": "muted olive, warm gray, dusty clay"
+    },
+    "new_art_needed": false,
+    "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+    "live": true,
+    "fallback_while_inactive": null,
+    "activation": null
+  },
+  {
+    "id": "jungle_romantic",
+    "name": "The Jungle Romantic",
+    "emoji": "🌴",
+    "blurb": "More leaves, more drama, more humidity. Your home is a rainforest in progress.",
+    "plant_tags": [
+      "humidity_lover",
+      "lush",
+      "statement_size"
+    ],
+    "character": {
+      "description": "A delighted person almost hidden in a cloud of broad leaves, arms open, slightly overdressed for a living room. A vine is making a bid for their shoulder.",
+      "alt": "The Jungle Romantic character: a cartoon sky teal plant pot with a smiling face and black outline, topped with broad split leaves (monstera-style), with curling vine with a blue bloom beside it.",
+      "palette_hint": "deep emerald, moss, a flash of magenta"
+    },
+    "new_art_needed": false,
+    "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+    "live": true,
+    "fallback_while_inactive": null,
+    "activation": null
+  },
+  {
+    "id": "sun_worshipper",
+    "name": "The Sun Worshipper",
+    "emoji": "🌞",
+    "blurb": "You chase golden hour at the one bright window, and you want a plant that does too.",
+    "plant_tags": [
+      "sun_lover"
+    ],
+    "character": {
+      "description": "A sun-flushed figure in a wide-brim hat, standing at a bright indoor window with chin lifted toward the light, a blooming pot on the sill.",
+      "alt": "The Sun Worshipper character: a cartoon lime plant pot with a smiling face and black outline, topped with sun-facing daisy-style blooms, with wide-brim lavender hat beside it.",
+      "palette_hint": "golden yellow, terracotta, sky blue"
+    },
+    "v3_plant_tags": [
+      "sun_lover",
+      "flowering"
+    ],
+    "v4_change": "flowering moves to The Bloom Chaser so the two types stop sharing picks",
+    "new_art_needed": false,
+    "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+    "live": true,
+    "fallback_while_inactive": null,
+    "activation": null
+  },
+  {
+    "id": "cozy_homebody",
+    "name": "The Cozy Homebody",
+    "emoji": "🛋️",
+    "blurb": "Soft light, soft blankets, soft leaves. Hygge, but make it green.",
+    "plant_tags": [
+      "low_light_tolerant",
+      "trailing"
+    ],
+    "character": {
+      "description": "Someone curled into a deep couch with a mug, socks on, a trailing plant framing the lamp-lit corner like a soft curtain.",
+      "alt": "The Cozy Homebody character: a cartoon lavender plant pot with a smiling face and black outline, topped with trailing heart-leaf vine (pothos-style), with steaming mug beside it.",
+      "palette_hint": "oatmeal, blush, soft sage"
+    },
+    "v3_plant_tags": [
+      "low_light_tolerant",
+      "low_maintenance"
+    ],
+    "v4_change": "low_maintenance is on 24/30 plants and made Cozy a copy of Low-Key; trailing matches the character art",
+    "new_art_needed": false,
+    "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+    "live": true,
+    "fallback_while_inactive": null,
+    "activation": null
+  },
+  {
+    "id": "tiny_curator",
+    "name": "The Tiny Curator",
+    "emoji": "🖼️",
+    "blurb": "Small space, big taste. Every plant is a little sculpture.",
+    "plant_tags": [
+      "compact",
+      "sculptural"
+    ],
+    "character": {
+      "description": "A precise figure standing at a narrow shelf, adjusting one small architectural plant by a centimeter, a single object as its companion.",
+      "alt": "The Tiny Curator character: a cartoon periwinkle plant pot with a smiling face and black outline, topped with tidy symmetric rosette (haworthia-style), with lime sphere on a plinth beside it.",
+      "palette_hint": "charcoal, cream, a single brass accent"
+    },
+    "new_art_needed": false,
+    "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+    "live": true,
+    "fallback_while_inactive": null,
+    "activation": null
+  },
+  {
+    "id": "doting_parent",
+    "name": "The Helicopter Plant Parent",
+    "emoji": "🚁",
+    "blurb": "You'll name it, talk to it, and check on it twice a day. It'll love that.",
+    "plant_tags": [
+      "attention_lover",
+      "humidity_lover"
+    ],
+    "character": {
+      "description": "A kneeling caretaker at plant height, offering a pep talk and a mister, a little handwritten name tag tucked into the pot.",
+      "alt": "The Helicopter Plant Parent character: a cartoon pink plant pot with a smiling face and black outline, topped with lush leaf mound with lavender blooms, with mister bottle beside it.",
+      "palette_hint": "leafy green, warm cream, soft coral"
+    },
+    "v3_plant_tags": [
+      "attention_lover",
+      "flowering",
+      "lush"
+    ],
+    "v4_change": "flowering moves to Bloom Chaser, lush stays with Jungle Romantic; misting-happy humidity lovers fit the mister in the art",
+    "new_art_needed": false,
+    "art_ruling": "Keep existing character art; name, one-liner and character are unchanged.",
+    "live": true,
+    "fallback_while_inactive": null,
+    "activation": null
+  },
+  {
+    "id": "bloom_chaser",
+    "name": "The Bloom Chaser",
+    "emoji": "🌸",
+    "blurb": "Leaves are nice. Flowers are the plot twist. You want a plant that throws a party.",
+    "plant_tags": [
+      "flowering"
+    ],
+    "character": {
+      "description": "A delighted person crouched nose-to-petal with a small flowering pot on a kitchen table, a few fallen petals like confetti, and a wall calendar with one day circled 'BLOOM DAY'.",
+      "alt": "The Bloom Chaser character: a cartoon poppy plant pot with a smiling face and black outline, topped with two arching spikes of pink blossoms (orchid-style), with tear-off calendar with a circled day beside it.",
+      "palette_hint": "rose pink, butter yellow, fresh leaf green"
+    },
+    "new_art_needed": true,
+    "art_ruling": "New character art needed (new type). Same style brief as the six existing characters.",
+    "live": false,
+    "fallback_while_inactive": "sun_worshipper",
+    "activation": {
+      "metric": "signature_top5_jaccard",
+      "threshold": 0.75,
+      "rule": "Goes live only when its frequency-top-5 plant set has Jaccard ≤ 0.75 with every other type in the 8-type set, measured on a diagnostic enumeration that treats all 8 as active."
+    }
+  },
+  {
+    "id": "plant_nerd",
+    "name": "The Plant Nerd",
+    "emoji": "🔬",
+    "blurb": "Moisture meter, propagation jars, strong opinions about soil. You want a plant that's a project.",
+    "plant_tags": [
+      "collector",
+      "attention_lover"
+    ],
+    "character": {
+      "description": "A focused person in reading glasses at a shelf crowded with propagation jars and hand-labeled pots, holding a tiny moisture meter to one leaf like a stethoscope.",
+      "alt": "The Plant Nerd character: a cartoon spring green plant pot with a smiling face and black outline, topped with fan of striped oval leaves (calathea-style), with handheld moisture meter beside it.",
+      "palette_hint": "lab white, deep teal, amber glass"
+    },
+    "new_art_needed": true,
+    "art_ruling": "New character art needed (new type). Same style brief as the six existing characters.",
+    "live": false,
+    "fallback_while_inactive": "doting_parent",
+    "activation": {
+      "metric": "signature_top5_jaccard",
+      "threshold": 0.75,
+      "rule": "Goes live only when its frequency-top-5 plant set has Jaccard ≤ 0.75 with every other type in the 8-type set, measured on a diagnostic enumeration that treats all 8 as active."
+    }
+  }
+]

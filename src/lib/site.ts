@@ -7,7 +7,7 @@ export const SITE_NAME = "Plantidote";
 
 /** Spec hook. Not rewritten marketing copy. */
 export const SITE_HOOK =
-  "A fun 'which plant are you' personality result plus practical, easy-care indoor plant picks.";
+  "A fun 'which plant are you' personality result plus practical indoor plant picks, each labeled easy, moderate or challenging.";
 
 export const TYPE_SLUGS: Record<string, string> = {
   low_key_legend: "low-key-legend",
@@ -32,21 +32,6 @@ export function characterSrc(slug: string): string {
   return `/art/characters/char_${slug}.png`;
 }
 
-const QUESTION_FILE: Record<string, string> = {
-  q_light: "q01",
-  q_time: "q02",
-  q_travel: "q03",
-  q_pets: "q04",
-  q_kids: "q05",
-  q_place: "q06",
-  q_space: "q07",
-  q_air: "q08",
-  q_love: "q09",
-  q_weekend: "q10",
-};
-
-export function answerImage(questionId: string, answerId: string): string {
-  const qn = QUESTION_FILE[questionId];
-  const slug = answerId.replace(/^a_/, "").replaceAll("_", "-");
-  return `/art/answers/answer_${qn}_${slug}.png`;
+export function isLiveType(type: { id: string; live?: boolean }): boolean {
+  return type.live !== false && Object.prototype.hasOwnProperty.call(TYPE_SLUGS, type.id);
 }

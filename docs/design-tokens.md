@@ -55,4 +55,4 @@ Pick names on the share card sit in black on off-white chips (19.22:1). The acce
 - Body and UI: Nunito Sans (`public/fonts/NunitoSans.ttf`, SIL OFL 1.1).
 - Body size is 17px.
 
-Answer-tile alt text matches `src/data/answers_alt.json`. Character alt text matches the quiz `types.json` character alts, which match `art-types.json`.
+Answer-tile alt text for a file that exists matches `src/data/answers_alt.json`. Character alt text is `art_alt` on the art-types row for that type id when present, and the spec `character.alt` until then. The older `character_alt` person-scene lines are not used.

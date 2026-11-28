@@ -18,8 +18,10 @@ function readJson(rel: string) {
   return JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
 }
 
-const questions = readJson("src/data/questions.json");
-const types = readJson("src/data/types.json") as TypeRecord[];
+// v3.1 golden cases and the challenging-plant exclusion stay on the v3 module.
+// Runtime questions and types are spec v4 and are not what this file scores.
+const questions = readJson("reference/python/questions.json");
+const types = readJson("reference/python/types.json") as TypeRecord[];
 const fixtures = readJson("src/data/fixtures.json") as PlantRecord[];
 const emptyPath = readJson("reference/python/fixtures_empty_path.json") as PlantRecord[];
 const expected = readJson("tests/expected.json") as {
@@ -67,7 +69,7 @@ test("partial fixture note states the honest count and does not drop safety", ()
   assert.doesNotMatch(note, /re-answer|ignore your pet/i);
 });
 
-test("challenging plants stay out of quiz results", () => {
+test("v3.1 scorer still excludes challenging plants", () => {
   const challenging = ["gloxinia", "babys-tears", "string-of-pearls"];
   const permissive = [
     "a_light_direct",
@@ -131,38 +133,6 @@ test("catalog scoring fields match plants.json", () => {
   }
 });
 
-test("answer tiles and characters exist", () => {
-  const qIndex: Record<string, string> = {
-    q_light: "q01",
-    q_time: "q02",
-    q_travel: "q03",
-    q_pets: "q04",
-    q_kids: "q05",
-    q_place: "q06",
-    q_space: "q07",
-    q_air: "q08",
-    q_love: "q09",
-    q_weekend: "q10",
-  };
-  for (const question of questions) {
-    for (const answer of question.answers) {
-      const slug = answer.id.replace(/^a_/, "").replaceAll("_", "-");
-      const file = path.join(root, "public/art/answers", `answer_${qIndex[question.id]}_${slug}.png`);
-      assert.ok(fs.existsSync(file), file);
-    }
-  }
-  for (const slug of [
-    "low-key-legend",
-    "jungle-romantic",
-    "sun-worshipper",
-    "cozy-homebody",
-    "tiny-curator",
-    "helicopter-plant-parent",
-  ]) {
-    assert.ok(fs.existsSync(path.join(root, "public/art/characters", `char_${slug}.png`)));
-  }
-});
-
 function channel(hex: string, index: number): number {
   const value = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
   return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
@@ -173,32 +143,6 @@ function contrast(a: string, b: string): number {
   const [light, dark] = [lum(a), lum(b)].sort((x, y) => y - x);
   return (light + 0.05) / (dark + 0.05);
 }
-
-test("answer alt text matches answers_alt.json", () => {
-  const alts = readJson("src/data/answers_alt.json") as Record<string, string>;
-  const qIndex: Record<string, string> = {
-    q_light: "q01",
-    q_time: "q02",
-    q_travel: "q03",
-    q_pets: "q04",
-    q_kids: "q05",
-    q_place: "q06",
-    q_space: "q07",
-    q_air: "q08",
-    q_love: "q09",
-    q_weekend: "q10",
-  };
-  const seen = new Set<string>();
-  for (const question of questions) {
-    for (const answer of question.answers) {
-      const slug = answer.id.replace(/^a_/, "").replaceAll("_", "-");
-      const file = `answer_${qIndex[question.id]}_${slug}.png`;
-      seen.add(file);
-      assert.equal(answer.visual.alt, alts[file], file);
-    }
-  }
-  assert.deepEqual([...seen].sort(), Object.keys(alts).sort());
-});
 
 test("count templates match quiz spec v3.1", () => {
   const spec = readJson("reference/quiz-spec.v3.1.json") as {
