@@ -17,6 +17,12 @@ export function generateStaticParams(): Params[] {
   return plants.map((plant) => ({ id: plant.id }));
 }
 
+function sentence(value: string | null | undefined): string {
+  if (!value) return "";
+  const trimmed = value.trim();
+  return /[.!?]$/.test(trimmed) ? ` ${trimmed}` : ` ${trimmed}.`;
+}
+
 function plantDescription(plant: Plant): string {
   return `${plant.common_name} (${plant.scientific_name}). Care level: ${careLabel(plant.care_level)}. Light: ${plant.light.map(lightLabel).join(", ")}. Water need: ${waterLabel(plant.water_need)}.`;
 }
@@ -105,8 +111,8 @@ export default async function PlantPage({ params }: { params: Promise<Params> })
         <dt>Pet safety</dt>
         <dd>
           Cats {toxLabel(plant.pet_safety?.cats)}. Dogs {toxLabel(plant.pet_safety?.dogs)}.
-          {plant.pet_safety?.toxic_principles ? ` ${plant.pet_safety.toxic_principles}.` : ""}
-          {plant.pet_safety?.clinical_signs ? ` ${plant.pet_safety.clinical_signs}.` : ""}
+          {sentence(plant.pet_safety?.toxic_principles)}
+          {sentence(plant.pet_safety?.clinical_signs)}
         </dd>
         <dt>Human safety</dt>
         <dd>

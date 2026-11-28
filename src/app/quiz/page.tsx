@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   title: "Quiz",
   description: "Ten picture questions, one at a time.",
   alternates: { canonical: `${SITE_URL}/quiz/` },
+  openGraph: {
+    title: "Quiz",
+    description: "Ten picture questions, one at a time.",
+    url: `${SITE_URL}/quiz/`,
+  },
 };
 
 export default function QuizPage() {

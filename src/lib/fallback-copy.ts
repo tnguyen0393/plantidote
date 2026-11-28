@@ -18,16 +18,17 @@ const PLAIN: Record<string, string> = {
   indoor_only: "we're matching indoor houseplants only",
 };
 
-const UNLOCK: Record<string, string> = {
-  light:
-    "A grow light or a brighter spot would open up {would_unlock} plants that already meet your other must-haves.",
-  care_level:
-    "A little more weekly care time would open up {would_unlock} plants that already meet your other must-haves.",
-  travel:
-    "A self-watering pot would open up {would_unlock} plants that already meet your other must-haves.",
-  space:
-    "A bit more room would open up {would_unlock} plants that already meet your other must-haves.",
+const UNLOCK_LEAD: Record<string, string> = {
+  light: "A grow light or a brighter spot",
+  care_level: "A little more weekly care time",
+  travel: "A self-watering pot",
+  space: "A bit more room",
 };
+
+function unlockTip(filter: string, count: number): string {
+  const noun = count === 1 ? "plant" : "plants";
+  return `${UNLOCK_LEAD[filter]} would open up ${count} ${noun} that already meet your other must-haves.`;
+}
 
 const CHECK_BACK = "Check back — we're adding plants.";
 
@@ -78,7 +79,7 @@ export function specUnlockHints(
     hints.push({
       filter,
       would_unlock: wouldUnlock,
-      tip_plain_words: UNLOCK[filter].replace("{would_unlock}", String(wouldUnlock)),
+      tip_plain_words: unlockTip(filter, wouldUnlock),
     });
   }
   return hints
