@@ -51,9 +51,17 @@
     "width": 1067,
     "height": 1600
   },
+  "cissus-rhombifolia": {
+    "width": 1200,
+    "height": 900
+  },
   "emerald-ripple-peperomia": {
     "width": 1600,
     "height": 1063
+  },
+  "exacum-affine": {
+    "width": 1200,
+    "height": 800
   },
   "fiddle-leaf-fig": {
     "width": 1064,
@@ -82,6 +90,10 @@
   "holly-fern": {
     "width": 1600,
     "height": 1043
+  },
+  "hoya-carnosa": {
+    "width": 750,
+    "height": 1000
   },
   "jade-plant": {
     "width": 1200,

@@ -51,7 +51,12 @@ test("resized is added once, and skipped when the record already says so", () =>
   assert.equal(creditAddsResized(true, "Photo by A / Wikimedia Commons / CC BY 4.0, resized", undefined), false);
   assert.equal(creditAddsResized(true, "Photo by A / Wikimedia Commons / CC BY 4.0", ["cropped"]), true);
   const noted = plants.filter((plant) => plant.images[0].modifications?.includes("resized"));
-  assert.deepEqual(noted.map((plant) => plant.id), ["gloxinia"]);
+  assert.deepEqual(noted.map((plant) => plant.id), [
+    "gloxinia",
+    "hoya-carnosa",
+    "cissus-rhombifolia",
+    "exacum-affine",
+  ]);
   for (const plant of plants) {
     const image = plant.images[0];
     const adds = creditAddsResized(derivatives[plant.id].resized, image.attribution_text, image.modifications);

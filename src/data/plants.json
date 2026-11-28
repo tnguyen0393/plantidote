@@ -124,13 +124,25 @@
         "field": "water_need",
         "code": "conflict_resolved_to_wetter_level_for_travel",
         "note": "Conflicting source language on the same NCSU page; assigned the wetter level (high). NCSU: 'Prefers moist soil' (high per the mapping table when that is watering language). NCSU: 'allow the surface to dry before watering again' (medium; cadence let_top_inch_dry). NCSU: https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "flowering: NCSU Flower Value To Gardener: Showy; NCSU Play Value: Attractive Flowers ; Colorful; NCSU Flower Bloom Time: Fall ; Spring ; Summer ; Winter https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/ (verified 2026-11-27)."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "attention_lover: NCSU: \"requires a highly fertile medium for continued rebloom\"; NCSU: \"It thrives in high humidity\"; NCSU: \"Remove dead or yellowed leaves\" https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_light_tolerant",
       "humidity_lover",
       "pet_friendly",
-      "compact"
+      "compact",
+      "flowering",
+      "attention_lover"
     ],
     "images": [
       {
@@ -270,12 +282,18 @@
         "field": "pet_safety",
         "code": "mapping_note",
         "note": "ASPCA notes 'The gel is considered edible' on the same toxic-plant page; toxicity still applies to the plant as listed."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "sculptural: NCSU: \"The leaves grow in a rosette\"; NCSU Design Feature: Accent ; Specimen https://plants.ces.ncsu.edu/plants/aloe-vera/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
-      "sun_lover"
+      "sun_lover",
+      "sculptural"
     ],
     "images": [
       {
@@ -408,13 +426,19 @@
         "field": "light",
         "code": "mapping_note",
         "note": "NCSU: thrives in bright, indirect light; direct sunlight can scorch its leaves. No low-light tolerance quote."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "lush: NCSU: \"#dense growth\"; NCSU Habit/Form: Creeping ; Dense ; Spreading https://plants.ces.ncsu.edu/plants/pilea-microphylla/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "humidity_lover",
       "pet_friendly",
-      "compact"
+      "compact",
+      "lush"
     ],
     "images": [
       {
@@ -520,9 +544,9 @@
         "note": "Conflicting signals resolved to the wetter of low vs medium (medium). Cadence let_top_inch_dry. MoBot: allowing the soil to almost dry on top before rewatering (medium). NCSU: prefers dry soil (low)."
       },
       "human_safety": {
-        "source_url": "https://lee.ces.ncsu.edu/news/houseplants-are-they-safe-or-not/",
+        "source_url": "https://maripoisoncenter.com/wp-content/uploads/2025/06/Safe-Plants.pdf.pdf",
         "last_verified_date": "2026-11-27",
-        "note": "Checked 2026-11-27; only genus-level human wording exists (Lee County lists Baby Rubber Plant / Peperomia (Peperomia spp.); UConn and Utah list Peperomia / Peperomia spp.). Not used as a species-level non_toxic citation. Also checked: https://homegarden.cahnr.uconn.edu/factsheets/houseplants-safe-and-toxic-varieties/ and https://poisoncontrol.utah.edu/sites/g/files/zrelqx281/files/media/documents/2021/PlantGuide.pdf. human_safety.humans=toxic is a fail-closed default, not a positive toxicity citation."
+        "note": "Exact-species listing: common name 'Peperomia', botanical name 'Peperomia obtusifolia' (poison-center list of safe plants for households with young children). Checked 2026-11-27. Replaces the 2026-11-27 fail-closed default."
       },
       "space_class": {
         "source_url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285088",
@@ -564,15 +588,21 @@
       },
       {
         "field": "human_safety",
-        "code": "fail_closed_unsourced",
-        "note": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27."
+        "code": "sourced_exact_species",
+        "note": "Resolved by a poison-center exact-species source: the Massachusetts and Rhode Island Poison Center Safe Plants list gives botanical name Peperomia obtusifolia. Replaces the genus-only fail-closed default in plants.patch-batch3.json."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "lush: NCSU: \"is erect and bushy and grows up to 2 feet tall\" https://plants.ces.ncsu.edu/plants/peperomia-obtusifolia/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "low_light_tolerant",
       "pet_friendly",
-      "compact"
+      "compact",
+      "lush"
     ],
     "images": [
       {
@@ -590,8 +620,8 @@
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
-      "humans": "toxic",
-      "notes": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27. Lee County lists Baby Rubber Plant / Peperomia (Peperomia spp.); UConn and Utah list Peperomia / Peperomia spp."
+      "humans": "non_toxic",
+      "notes": "Massachusetts and Rhode Island Poison Center 'Safe Plants' list (indoor plants safe around young children) names Peperomia obtusifolia. 'Non-toxic' means a nibble is unlikely to cause symptoms, not that the plant is food; keep all plants out of reach of very young children."
     }
   },
   {
@@ -711,12 +741,18 @@
         "field": "images",
         "code": "image_note",
         "note": "Dual-licensed GFDL and CC BY-SA 3.0; CC BY-SA 3.0 is recorded. Author is given on the file page as User:BotBln."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU Habit/Form: Cascading ; Creeping ; Weeping; NCSU: \"Boston fern shows its form well in a hanging basket\" https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "humidity_lover",
-      "pet_friendly"
+      "pet_friendly",
+      "trailing"
     ],
     "images": [
       {
@@ -768,8 +804,8 @@
     },
     "indoor_outdoor": "indoor",
     "pet_safety": {
-      "cats": "toxic",
-      "dogs": "toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
       "toxic_principles": null,
       "clinical_signs": null
     },
@@ -815,9 +851,9 @@
         "note": "NCSU describes high-light interior culture and, in North Carolina, use in a container or hanging basket."
       },
       "pet_safety": {
-        "source_url": "https://poisoncontrol.utah.edu/sites/g/files/zrelqx281/files/media/documents/2021/PlantGuide.pdf",
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/burros-tail",
         "last_verified_date": "2026-11-27",
-        "note": "Ivy 2026-11-27: treat as not pet-safe until the conflict resolves; cite Utah Poison Control and UConn. Utah PlantGuide lists 'Donkey's Tail' with no scientific name on the toxic-plants list. UConn lists Donkey's tail (Sedum morganianum) as considered safe and not toxic (a human list): https://homegarden.cahnr.uconn.edu/factsheets/houseplants-safe-and-toxic-varieties/. ASPCA Burro's Tail (Sedum morganianum) remains Non-Toxic to dogs, cats, and horses (https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/burros-tail); NCSU has matching non-toxic-for-cats/dogs badges. Those pet sources were not discarded; they are overridden by the fail-closed ruling. cats/dogs=toxic is a conservative default, not a positive ASPCA or NCSU toxicity citation. toxic_principles left null (none sourced for this conflict)."
+        "note": "ASPCA Burro's Tail (Sedum morganianum): Non-Toxic to Dogs, Cats, and Horses. NCSU species badges agree. Ivy approved restoring cats/dogs=non_toxic (2026-11-27). If Tien vetoes, revert with human_safety and pet_friendly."
       },
       "water_need": {
         "source_url": "https://plants.ces.ncsu.edu/plants/sedum-morganianum/",
@@ -825,9 +861,9 @@
         "note": "Cadence let_soil_dry_out. NCSU: allow the soil to dry out between watering; prefers dry soil; drought and dry soil tolerant. Mapped low."
       },
       "human_safety": {
-        "source_url": "https://poisoncontrol.utah.edu/sites/g/files/zrelqx281/files/media/documents/2021/PlantGuide.pdf",
+        "source_url": "https://homegarden.cahnr.uconn.edu/factsheets/houseplants-safe-and-toxic-varieties/",
         "last_verified_date": "2026-11-27",
-        "note": "Same conflict as pet_safety, on human-safety authorities. Utah: 'Donkey's Tail' on the toxic list (no scientific name). UConn: Sedum morganianum listed as safe (https://homegarden.cahnr.uconn.edu/factsheets/houseplants-safe-and-toxic-varieties/). NCSU edibility wording was the previous source and is now withdrawn as the sole basis. humans=toxic is fail-closed, not a positive toxicity citation."
+        "note": "Primary exact-species source: UConn (Donkey's tail, Sedum morganianum). Corroborated by UNL Extension 'Donkey Tail—(Sedum morganianum) non-toxic' (UNL may corroborate but cannot be the sole source for a safe claim; Ivy, 2026-11-27). DocsLib copy of the UNL sheet: https://docslib.org/doc/3275464/toxicity-of-common-houseplants ; scanned PDF mirror: https://huntersgardencentre.com/wp-content/uploads/2022/03/Toxicity-of-Common-Houseplants-University-of-Nebraska.pdf. Utah PlantGuide 'Donkey's Tail' (common name only, not used): https://poisoncontrol.utah.edu/sites/g/files/zrelqx281/files/media/documents/2021/PlantGuide.pdf. Checked 2026-11-27."
       },
       "space_class": {
         "source_url": "https://plants.ces.ncsu.edu/plants/sedum-morganianum/",
@@ -843,6 +879,11 @@
         "note": "NCSU Dimensions are height 1–4 ft and width 1–3 ft. The species description says trailing stems up to 24 inches. Indoor size and space_class follow the Dimensions field (medium, not small), so this plant does not enter the shoebox/bucket-1 pool."
       },
       {
+        "field": "human_safety",
+        "code": "mapping_note",
+        "note": "Previously assigned from NCSU edibility; now backed by exact-species UConn (primary) and UNL (corroboration). See ivy_approved_tien_may_veto."
+      },
+      {
         "field": "care_level",
         "code": "mapping_note",
         "note": "Mapped from NCSU Maintenance: Low -> easy. The page has #easy to propagate but not a separate #easy to grow badge."
@@ -853,25 +894,21 @@
         "note": "High-light interior / windowsill with at least partial sun. Not low-light tolerant."
       },
       {
-        "field": "pet_safety",
-        "code": "fail_closed_source_conflict",
-        "note": "Ivy 2026-11-27: not pet-safe until the Utah ('Donkey's Tail', toxic, no scientific name) vs UConn (Sedum morganianum, safe) conflict is resolved. ASPCA and NCSU still list the species as non-toxic to pets; those are cited in sources.pet_safety.note and were not used to keep non_toxic."
-      },
-      {
         "field": "human_safety",
-        "code": "fail_closed_source_conflict",
-        "note": "The same Utah vs UConn disagreement is a human-safety conflict (Utah is a poison-control plant guide for people). humans also fail-closed. Utah lists 'Donkey's Tail' as toxic by common name; UConn lists Sedum morganianum as safe. ASPCA and NCSU list the species as non-toxic to pets and are cited in notes; they were not used to keep non_toxic."
+        "code": "ivy_approved_tien_may_veto",
+        "note": "Ivy approved non_toxic for humans (2026-11-27): Utah names only the common name 'Donkey's Tail', so it cannot outweigh the exact-species sources (UConn, UNL, and NCSU edibility). UNL is a corroborating source, not the sole one (UConn is primary). Tien may veto. If he does, revert human_safety, pet_safety, and the pet_friendly tag together to the plants.patch-batch3.json record."
       },
       {
-        "field": "personality_tags",
-        "code": "mapping_note",
-        "note": "Removed pet_friendly after the fail-closed pet_safety change so display tags do not contradict the safety fields."
+        "field": "pet_safety",
+        "code": "ivy_approved_tien_may_veto",
+        "note": "Ivy approved non_toxic for pets (2026-11-27) from the exact-species ASPCA page and NCSU badges. Revert together with human_safety and pet_friendly if Tien vetoes."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
       "sun_lover",
+      "pet_friendly",
       "trailing"
     ],
     "images": [
@@ -890,8 +927,8 @@
     "water_interval_days": null,
     "space_class": "medium",
     "human_safety": {
-      "humans": "toxic",
-      "notes": "Utah Poison Control lists 'Donkey's Tail' as toxic by common name (no scientific name) (https://poisoncontrol.utah.edu/sites/g/files/zrelqx281/files/media/documents/2021/PlantGuide.pdf). UConn lists Sedum morganianum as safe (https://homegarden.cahnr.uconn.edu/factsheets/houseplants-safe-and-toxic-varieties/). ASPCA and NCSU list Sedum morganianum as non-toxic to pets. The record fails closed until the conflict resolves, so humans, cats, and dogs remain toxic."
+      "humans": "non_toxic",
+      "notes": "Approved as non_toxic (Ivy, 2026-11-27). Tien may veto; if he does, revert human_safety, pet_safety, and the pet_friendly tag together to the plants.patch-batch3.json burros-tail record. Exact-species sources list Sedum morganianum as non-toxic to people: UConn 'Houseplants: Safe and Toxic Varieties' (Donkey's tail, Sedum morganianum) and UNL Extension (Lancaster County) 'Toxicity of Common Houseplants' (Donkey Tail, Sedum morganianum, non-toxic). NCSU also says stems and leaves can be eaten, with stomach upset possible in large quantities. Utah Poison Control's PlantGuide lists 'Donkey's Tail' as toxic but names only that common name, so under the project rule it cannot outweigh the exact-species sources. 'Donkey's tail' is also a common name of Euphorbia myrsinites (a toxic spurge). Not a food; keep out of reach of very young children."
     }
   },
   {
@@ -1184,12 +1221,18 @@
         "field": "water_need",
         "code": "conflict_resolved_to_wetter_level_for_travel",
         "note": "Conflicting source language; assigned the wetter level (high). MoBot: 'do not allow soils to dry out' and consistent moisture (high; not parsed as a low 'allow soils to dry out' signal). NCSU: 'keep the potting mix moist' (high) and 'allow the medium to dry between waterings' (low). NCSU: https://plants.ces.ncsu.edu/plants/aglaonema/."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "lush: NCSU: \"is erect and bushy\"; NCSU Habit/Form: Clumping ; Dense ; Erect ; Multi-stemmed https://plants.ces.ncsu.edu/plants/aglaonema/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "low_light_tolerant",
-      "humidity_lover"
+      "humidity_lover",
+      "lush"
     ],
     "images": [
       {
@@ -1331,12 +1374,24 @@
         "field": "pet_safety",
         "code": "mapping_note",
         "note": "Pets and kids rest on the NCSU species sentence 'safe for pets and children,' not an ASPCA list page."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "weaker_call. sculptural: NCSU: \"The leaves are round, peltate, fleshy, dark green, and measure 4 inches in diameter.\"; NCSU common names include Coin Plant, Pancake Plant, and UFO Plant. https://plants.ces.ncsu.edu/plants/pilea-peperomioides/ (verified 2026-11-27)."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "collector: NCSU: \"The Chinese Money Plant is a popular evergreen perennial houseplant\"; NCSU: \"The leaves are round, peltate, fleshy, dark green, and measure 4 inches in diameter.\"; NCSU: \"The plant can be propagated by offsets or pups\"; NCSU common names include Coin Plant, Pancake Plant, Friendship Plant, and UFO Plant.; NCSU badge: #interesting-leaves https://plants.ces.ncsu.edu/plants/pilea-peperomioides/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural",
+      "collector"
     ],
     "images": [
       {
@@ -1503,13 +1558,19 @@
         "field": "personality_tags",
         "code": "v1_vocabulary_added",
         "note": "Added flowering (NCSU/MoBot describe showy winter blooms) and compact (sourced indoor size ≤24 in). Derivation remains mechanical from sourced facts."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU: \"has a pendulous habit\"; NCSU Habit/Form: Arching ; Rounded ; Weeping https://plants.ces.ncsu.edu/plants/schlumbergera-x-buckleyi/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "humidity_lover",
       "pet_friendly",
       "flowering",
-      "compact"
+      "compact",
+      "trailing"
     ],
     "water_interval_days": 14,
     "space_class": "small",
@@ -1625,7 +1686,7 @@
       "human_safety": {
         "source_url": "https://homegarden.cahnr.uconn.edu/factsheets/houseplants-safe-and-toxic-varieties/",
         "last_verified_date": "2026-11-27",
-        "note": "Checked 2026-11-27; only genus-level human wording exists (UConn and Utah list Peperomia / Peperomia spp.). Not used as a species-level non_toxic citation. Also checked: https://poisoncontrol.utah.edu/sites/g/files/zrelqx281/files/media/documents/2021/PlantGuide.pdf. human_safety.humans=toxic is a fail-closed default, not a positive toxicity citation."
+        "note": "Fail-closed (Ivy, 2026-11-27): UNL has an exact-species non-toxic line but cannot be the sole source. Checked and not used as a species-level non_toxic citation: UNL (https://docslib.org/doc/3275464/toxicity-of-common-houseplants); DocsLib UC Davis Medical Center spreadsheet (https://docslib.org/doc/5772734/toxic-plants-xlsx); Filmer 2012 Peperomia spp. only (https://www.smgrowers.com/info/FilmerPoisonousPlants.pdf); UConn and Utah genus-level Peperomia / Peperomia spp. lines. Checked 2026-11-27."
       },
       "space_class": {
         "source_url": "https://plants.ces.ncsu.edu/plants/peperomia-caperata/",
@@ -1657,8 +1718,8 @@
       },
       {
         "field": "human_safety",
-        "code": "fail_closed_unsourced",
-        "note": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27."
+        "code": "fail_closed_unl_not_sole_source",
+        "note": "Ivy (2026-11-27): UNL cannot be the sole source for a safe claim. A quick search did not produce an accepted second exact-species source (the DocsLib UC Davis Medical Center spreadsheet was not used: no official URL, and it rates Dracaena Species as non-toxic). Replaces the earlier safety2 non_toxic label. The plant stays in the catalog."
       }
     ],
     "personality_tags": [
@@ -1684,7 +1745,7 @@
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27. UConn and Utah list Peperomia / Peperomia spp."
+      "notes": "No second exact-species human-safety source was accepted, so humans stay fail-closed (toxic). UNL Extension lists 'Emerald Ripple—(Peperomia caperata) non-toxic', but Ivy ruled (2026-11-27) that UNL cannot be the sole source for a safe claim, because that list rates some known-toxic plants (for example Dracaena fragrans and Sansevieria trifasciata) as non-toxic. A quick targeted search found a DocsLib copy of a 'University of California, Davis, Medical Center, Regional Poison Control Center' spreadsheet with the exact-species line 'Emerald Ripple Peperomia caperata' rated 1 (Non-toxic) (https://docslib.org/doc/5772734/toxic-plants-xlsx), but no official URL was found, and the same list rates 'Dracaena Species' as non-toxic, so it was not used. The UC Davis / Filmer 2012 brochure lists only Peperomia spp. (genus). UConn and Utah likewise list Peperomia / Peperomia spp. only. human_safety.humans is toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous. The plant stays in the catalog."
     }
   },
   {
@@ -1813,11 +1874,17 @@
         "field": "human_safety",
         "code": "source_conflict",
         "note": "NCSU species page: poisonous if ingested / toxic to humans. UConn lists Figs; Weeping & Fiddleleaf (Ficus spp.) as safe, with 'sap may be irritating.' NCSU species-level statement used; UConn conflict flagged."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "weaker_call. lush: NCSU: \"It has large, broad, lyre-shaped\" leaves; NCSU: \"large, leathery, coarse, and fiddle-shaped leaves, up to 18 inches long and 12 inches wide\"; NCSU Design Feature: Specimen https://plants.ces.ncsu.edu/plants/ficus-lyrata/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
-      "statement_size"
+      "statement_size",
+      "lush"
     ],
     "images": [
       {
@@ -1962,13 +2029,19 @@
         "field": "family",
         "code": "taxonomy_note",
         "note": "NCSU family is Asphodelaceae. This species remains in Haworthia (it was not moved to Haworthiopsis)."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "sculptural: NCSU: \"star-shaped rosette\"; NCSU Design Feature: Accent https://plants.ces.ncsu.edu/plants/haworthia-retusa/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural"
     ],
     "images": [
       {
@@ -2113,6 +2186,11 @@
         "field": "family",
         "code": "taxonomy_note",
         "note": "NCSU family is Asphodelaceae. No ASPCA species page for H. attenuata was used."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "sculptural: NCSU: \"compact star-shaped rosettes\"; NCSU Design Feature: Accent https://plants.ces.ncsu.edu/plants/haworthiopsis-attenuata/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
@@ -2120,7 +2198,8 @@
       "forgiving_of_neglect",
       "low_light_tolerant",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural"
     ],
     "images": [
       {
@@ -2259,12 +2338,18 @@
         "field": "scientific_name",
         "code": "taxonomy_note",
         "note": "MoBot lists synonym Philodendron scandens and common name vilevine for this taxon."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU: \"tropical evergreen trailing or climbing member of the Arum family\"; NCSU: \"glossy, green leaves on cascading stems\"; NCSU Habit/Form: Cascading ; Climbing ; Spreading https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "low_light_tolerant",
-      "statement_size"
+      "statement_size",
+      "trailing"
     ],
     "images": [
       {
@@ -2418,13 +2503,19 @@
         "field": "images",
         "code": "image_note",
         "note": "File is in both Category:Crassula ovata (potted) and Category:Unidentified Crassula; the description and the plant in the photo are Crassula ovata."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "weaker_call. sculptural: NCSU Design Feature: Specimen; NCSU: \"Jade plant is a subtropical, broadleaf evergreen, flowering, succulent shrub\"; NCSU: \"Branched, fleshy, and thick with distinct rings around the stem.\" https://plants.ces.ncsu.edu/plants/crassula-ovata/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
       "sun_lover",
-      "statement_size"
+      "statement_size",
+      "sculptural"
     ],
     "images": [
       {
@@ -2747,13 +2838,19 @@
         "field": "overwintering",
         "code": "deferred_indoor_scope",
         "note": "Launch is indoor-only. indoor_outdoor remains 'both' as previously sourced. overwintering was not filled, per the indoor-only scope change."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "weaker_call. lush: NCSU: \"The leaves are shiny, green, palmately compound with 5 to 9 leaflets\"; NCSU Habit/Form: Erect ; Rounded ; Spreading https://plants.ces.ncsu.edu/plants/pachira-aquatica/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "humidity_lover",
       "pet_friendly",
       "statement_size",
-      "attention_lover"
+      "attention_lover",
+      "lush"
     ],
     "water_interval_days": 21,
     "space_class": "large",
@@ -2899,11 +2996,17 @@
         "field": "water_need",
         "code": "conflict_resolved_to_wetter_level_for_travel",
         "note": "Conflicting signals resolved to the wetter of low vs medium (medium). NCSU: water thoroughly, then allow the top quarter to one-third of the soil to dry between waterings (medium; cadence let_top_inch_dry). MoBot: allowing soils to dry some between waterings (medium). The phrase 'soil to dry between' also matches a low pattern; medium is the wetter assignment."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "weaker_call. lush: NCSU: \"Leaves are gigantic, up to 1 foot or more, dark green, glossy\"; NCSU Design Feature: Specimen https://plants.ces.ncsu.edu/plants/monstera-deliciosa/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "humidity_lover",
-      "statement_size"
+      "statement_size",
+      "lush"
     ],
     "images": [
       {
@@ -3060,13 +3163,19 @@
         "field": "water_need",
         "code": "conflict_resolved_to_wetter_level_for_travel",
         "note": "Conflicting signals resolved to the wetter of low vs medium (medium). Cadence let_top_inch_dry. NCSU: let the soil dry slightly between waterings (medium). The phrase 'let the soil dry' also matches a low pattern. 'Grows more lushly in moist soil' and MoBot 'best growth occurs in moist shady locations' are preference notes and were not mapped as high."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "lush: NCSU: \"it grows more lushly in moist soil\"; NCSU: \"give a more lush finished product\" https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "low_light_tolerant",
       "pet_friendly",
-      "statement_size"
+      "statement_size",
+      "lush"
     ],
     "images": [
       {
@@ -3218,11 +3327,23 @@
         "field": "water_need",
         "code": "conflict_resolved_to_wetter_level_for_travel",
         "note": "Conflicting source language; assigned the wetter level (high). MoBot: 'Best grown in evenly moist but not soggy soil. Let the soil dry between waterings, but do not allow to wilt.' NCSU: 'keep the soil moist, but not soggy; allow it to dry between waterings.' Evenly moist / keep the soil moist = high; let the soil dry between waterings = low; recorded cadence let_top_inch_dry = medium. MoBot: https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=264610. NCSU: https://plants.ces.ncsu.edu/plants/spathiphyllum/."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "flowering: NCSU: \"showy, white blooms that change to pale green after 10 days\"; NCSU Flower Value To Gardener: Long Bloom Season ; Showy https://plants.ces.ncsu.edu/plants/spathiphyllum/ (verified 2026-11-27)."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "weaker_call. lush: NCSU: \"popular as specimens or accents in interior groupings for their deep-green glossy foliage and showy, white blooms\"; NCSU: \"wide foliage\"; NCSU: leaves \"4 to 25 inches long and 1 to 10 inches wide\"; NCSU Design Feature: Accent ; Specimen https://plants.ces.ncsu.edu/plants/spathiphyllum/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
-      "low_light_tolerant"
+      "low_light_tolerant",
+      "flowering",
+      "lush"
     ],
     "images": [
       {
@@ -3319,8 +3440,9 @@
         "note": "Former indoor_outdoor value recoded to indoor for the indoor-only launch catalog."
       },
       "pet_safety": {
-        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calathea",
-        "last_verified_date": "2026-11-27"
+        "source_url": "https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Goeppertia makoyana species page carries #non-toxic-for-cats, #non-toxic-for-dogs, and #non-toxic-for-horses badges (exact species). The ASPCA 'Calathea' page is genus-only (Calathea spp.) and is not used as the safe-claim source under the exact-species rule."
       },
       "water_need": {
         "source_url": "https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/",
@@ -3328,9 +3450,9 @@
         "note": "Cadence keep_evenly_moist. NCSU: keep the soil moist but not wet or soggy. MoBot: water regularly to keep soils moist. Mapped high."
       },
       "human_safety": {
-        "source_url": "https://lee.ces.ncsu.edu/news/houseplants-are-they-safe-or-not/",
+        "source_url": "https://www.kansaspoisoncenter.com/poisons/plants-and-mushrooms/peacock-plant",
         "last_verified_date": "2026-11-27",
-        "note": "Checked 2026-11-27; only genus-level (Goeppertia spp. / Calathea spp.) human wording exists. Not used as a species-level non_toxic citation. human_safety.humans=toxic is a fail-closed default, not a positive toxicity citation."
+        "note": "Exact-species page by synonym: 'Also Known As: Calathea makoyana'; Toxicity: Non-Toxic. Calathea makoyana is the basionym of Goeppertia makoyana (NCSU and MoBot already cited in this record for the name change). Checked 2026-11-27."
       },
       "space_class": {
         "source_url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=244440",
@@ -3344,11 +3466,6 @@
         "field": "scientific_name",
         "code": "taxonomy_note",
         "note": "NCSU uses the current name Goeppertia makoyana; MoBot still lists Calathea makoyana. This record uses Goeppertia makoyana as a commonly sold 'calathea'."
-      },
-      {
-        "field": "pet_safety",
-        "code": "taxonomy_note",
-        "note": "ASPCA list page is for Calathea spp. (non-toxic to dogs, cats, and horses). Applied here because MoBot still treats this species as Calathea makoyana (synonym of G. makoyana). Not a species-specific ASPCA page."
       },
       {
         "field": "care_level",
@@ -3367,13 +3484,30 @@
       },
       {
         "field": "human_safety",
-        "code": "fail_closed_unsourced",
-        "note": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27."
+        "code": "sourced_exact_species",
+        "note": "Resolved by a poison-center exact-species source: Kansas Poison Center page for Peacock Plant, Also Known As Calathea makoyana, Non-Toxic. The synonym is unambiguous (same species, renamed). Replaces the genus-only fail-closed default."
+      },
+      {
+        "field": "pet_safety",
+        "code": "taxonomy_note",
+        "note": "Pet safe-claim is the NCSU exact-species badges on Goeppertia makoyana. ASPCA's Calathea spp. page is genus-only and was not used, even though MoBot still treats this species as Calathea makoyana (the basionym)."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "attention_lover: NCSU: \"Intolerant of low humidity, wet soil, dry soil, low or inconsistent temperatures, cold drafts, direct sun, and low light\"; NCSU: \"Be sure that the specific conditions light, temperature, and humidity are met in order for this plant to thrive\" https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/ (verified 2026-11-27)."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "collector: NCSU: \"Desired for its colorful, papery thin, erect leaves that look like peacock feathers\"; NCSU badges: #interesting-leaves, #showy-leaves https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "humidity_lover",
-      "pet_friendly"
+      "pet_friendly",
+      "attention_lover",
+      "collector"
     ],
     "images": [
       {
@@ -3391,8 +3525,8 @@
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
-      "humans": "toxic",
-      "notes": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27. Lee County lists Prayer Plant / Calathea (Maranta and Goeppertia spp.); the UC Davis list has Calathea spp. No monotypic sentence for Goeppertia makoyana / Calathea makoyana was found."
+      "humans": "non_toxic",
+      "notes": "Kansas Poison Center (The University of Kansas Health System) plant page 'Peacock Plant', Also Known As: Calathea makoyana, Toxicity: Non-Toxic ('not poisonous or there is no known record of toxicity'); toxic parts: none. Calathea makoyana is the former name of Goeppertia makoyana. Keep all plants out of reach of very young children."
     }
   },
   {
@@ -3511,12 +3645,18 @@
         "field": "light",
         "code": "mapping_note",
         "note": "Prefers partial shade and will tolerate full sun; no indoor low-light quote, so low is not included."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "sculptural: NCSU: \"forms a rosette of thick, fleshy, olive-green to dark brownish-green leaves that are covered in white tubercles\" https://plants.ces.ncsu.edu/plants/tulista-pumila/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural"
     ],
     "images": [
       {
@@ -3663,13 +3803,19 @@
         "field": "water_need",
         "code": "conflict_resolved_to_wetter_level_for_travel",
         "note": "Conflicting source language; assigned the wetter level (high) so the travel filter stays conservative. NCSU: 'Let the well-drained potting medium dry out between waterings' (low; cadence let_soil_dry_out). MoBot: keep soil consistently moist during the growing season and reduce watering from fall to late winter (high). NCSU: https://plants.ces.ncsu.edu/plants/epipremnum-aureum/. MoBot: https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=276360."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU: \"grown for its glossy, green or variegated leaves on cascading stems\"; NCSU: \"the trailing and climbing vines can grow as long as 40 feet\"; NCSU: \"This feature makes it well-suited for hanging baskets\" https://plants.ces.ncsu.edu/plants/epipremnum-aureum/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
       "low_light_tolerant",
-      "statement_size"
+      "statement_size",
+      "trailing"
     ],
     "images": [
       {
@@ -3815,13 +3961,19 @@
         "field": "water_need",
         "code": "conflict_resolved_to_wetter_level_for_travel",
         "note": "Conflicting source language; assigned the wetter level (high). NCSU: 'Keep potting soil evenly moist throughout the growing season, but hold back on watering to allow the soil to dry out in winter.' MoBot: keep soils consistently moist (houseplant culture). Growing-season evenly/consistently moist = high; winter 'allow the soil to dry out' is a seasonal reduction that also matches a low pattern. Wetter assignment is high. NCSU: https://plants.ces.ncsu.edu/plants/maranta-leuconeura/. MoBot: https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=292048."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "collector: NCSU: \"This plant is desired for its interesting, patterned foliage.\"; NCSU: leaves \"fold at night to resemble praying hands\"; NCSU: \"prominent red fishbone-patterned veins\" https://plants.ces.ncsu.edu/plants/maranta-leuconeura/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "low_light_tolerant",
       "humidity_lover",
-      "compact"
+      "compact",
+      "collector"
     ],
     "images": [
       {
@@ -4130,12 +4282,18 @@
         "field": "overwintering",
         "code": "deferred_indoor_scope",
         "note": "Launch is indoor-only. indoor_outdoor remains 'both' as previously sourced. overwintering was not filled, per the indoor-only scope change."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "sculptural: NCSU: \"Stiff, upright, succulent leaves grow in rosettes or clusters\"; NCSU Design Feature: Accent ; Specimen https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
-      "low_light_tolerant"
+      "low_light_tolerant",
+      "sculptural"
     ],
     "water_interval_days": 28,
     "space_class": "medium",
@@ -4261,7 +4419,7 @@
       {
         "field": "care_level",
         "code": "source_conflict",
-        "note": "NCSU lists Maintenance: Medium (would map to moderate); MoBot lists Maintenance: Low (would map to easy). care_level left null."
+        "note": "NCSU lists Maintenance: Medium (would map to moderate); MoBot lists Maintenance: Low (would map to easy). care_level is easy, mapped from MoBot Maintenance: Low and supported by UF/IFAS ('This tough plant thrives on neglect, making it an ideal houseplant'). This flag records the conflict only; it does not leave care_level null. (The previous wording of this flag said 'care_level left null' and was stale; corrected 2026-11-27.)"
       },
       {
         "field": "pet_safety",
@@ -4292,11 +4450,17 @@
         "field": "water_need",
         "code": "conflict_resolved_to_wetter_level_for_travel",
         "note": "Conflicting source language; assigned the wetter level (high). NCSU: 'Grows best in moist soil' (high per the mapping table when that is watering language). MoBot: keep moderately moist (high). Clemson HGIC beginners: 'Water your spider plant when the top 1 to 2 inches of soil feel dry to the touch' (medium). NCSU: https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/. Clemson: https://hgic.clemson.edu/exciting-houseplant-selections-for-beginners/."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU Habit/Form: Arching ; Cascading; NCSU: \"Spider plant does particularly well in hanging baskets or other containers where the leaves and stems can cascade down the side.\"; NCSU: \"Stolons are long and green, producing flowers and plantlets.\" https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_light_tolerant",
-      "pet_friendly"
+      "pet_friendly",
+      "trailing"
     ],
     "images": [
       {
@@ -4443,12 +4607,18 @@
         "field": "human_safety",
         "code": "fail_closed_unsourced",
         "note": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "collector: NCSU: \"The decorative, watermelon-striped, waxy leaves\"; NCSU: \"showy mixture of silver and white stripes\"; NCSU Design Feature: Accent ; Specimen https://plants.ces.ncsu.edu/plants/peperomia-argyraea/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
       "low_maintenance",
       "pet_friendly",
-      "compact"
+      "compact",
+      "collector"
     ],
     "images": [
       {
@@ -5121,7 +5291,8 @@
     "personality_tags": [
       "low_light_tolerant",
       "compact",
-      "pet_friendly"
+      "pet_friendly",
+      "lush"
     ],
     "sources": {
       "common_name": {
@@ -5214,6 +5385,11 @@
         "field": "human_safety",
         "code": "archived_source",
         "note": "Human safety cites the archived UC Davis safe list (capture 2010-01-25). Ivy accepted this source on 2026-11-27, provided the archive URL and capture date are cited and the original URL is kept in notes."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "lush: NCSU Habit/Form: Clumping ; Dense ; Erect ; Mounding ; Rounded; NCSU: \"lustrous, pinnately compound fronds\" https://plants.ces.ncsu.edu/plants/cyrtomium-falcatum/ (verified 2026-11-27)."
       }
     ],
     "images": [
@@ -5574,7 +5750,8 @@
       "humidity_lover",
       "lush",
       "attention_lover",
-      "pet_friendly"
+      "pet_friendly",
+      "trailing"
     ],
     "sources": {
       "common_name": {
@@ -5667,6 +5844,11 @@
         "field": "common_name",
         "code": "name_collision",
         "note": "NCSU also lists 'Baby's Tears' as a common name for Hypoestes phyllostachya. Match by scientific name."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU Habit/Form: Cascading ; Climbing ; Creeping ; Dense ; Horizontal ; Prostrate ; Spreading https://plants.ces.ncsu.edu/plants/soleirolia-soleirolii/ (verified 2026-11-27)."
       }
     ],
     "images": [
@@ -5874,7 +6056,8 @@
       "low_maintenance",
       "forgiving_of_neglect",
       "sculptural",
-      "compact"
+      "compact",
+      "trailing"
     ],
     "sources": {
       "common_name": {
@@ -5956,6 +6139,11 @@
         "field": "pet_safety",
         "code": "mapping_note",
         "note": "No ASPCA species page found (string-buttons slug 404); NCSU exact-species poison block and #problem for cats/dogs badges used."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU: \"the stems hang downward making the plant ideal for hanging baskets\" https://plants.ces.ncsu.edu/plants/crassula-perforata/ (verified 2026-11-27)."
       }
     ],
     "images": [
@@ -6148,7 +6336,8 @@
       "sculptural",
       "sun_lover",
       "low_maintenance",
-      "forgiving_of_neglect"
+      "forgiving_of_neglect",
+      "collector"
     ],
     "sources": {
       "common_name": {
@@ -6225,6 +6414,11 @@
         "field": "care_level",
         "code": "mapping_note",
         "note": "NCSU Maintenance: Low -> easy."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "collector: NCSU: \"Its unique leaves will attract attention and would make an excellent addition to your indoor succulent collection.\" https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/ (verified 2026-11-27). Added because NCSU meets the collector definition (unique leaves + 'succulent collection'). Not one of the 22 requested rows."
       }
     ],
     "images": [
@@ -6365,6 +6559,11 @@
         "field": "human_safety",
         "code": "archived_source",
         "note": "Human safety cites the archived UC Davis safe list (capture 2010-01-25). Ivy accepted this source on 2026-11-27, provided the archive URL and capture date are cited and the original URL is kept in notes."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "sculptural: NCSU: \"it has a thick swollen stem (caudex) that stores water and narrow dark green strappy leaves that gently curl toward the ends\"; NCSU Design Feature: Specimen https://plants.ces.ncsu.edu/plants/beaucarnea-recurvata/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
@@ -6372,7 +6571,8 @@
       "forgiving_of_neglect",
       "sun_lover",
       "pet_friendly",
-      "statement_size"
+      "statement_size",
+      "sculptural"
     ],
     "images": [
       {
@@ -6541,6 +6741,11 @@
         "field": "human_safety",
         "code": "fail_closed_unsourced",
         "note": "Ivy 2026-11-27: a genuinely new entry may be added with human_safety=toxic and no source, clearly labeled as a conservative fail-closed default. Distinct from the live catalog's haworthiopsis-attenuata (Zebra haworthia, Haworthiopsis attenuata), which has an exact-species NCSU human-safety sentence and is unchanged."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "sculptural: NCSU: \"forms a tight rosette of stiff, thick, fleshy\"; NCSU Design Feature: Accent https://plants.ces.ncsu.edu/plants/haworthiopsis-fasciata/ (verified 2026-11-27)."
       }
     ],
     "personality_tags": [
@@ -6548,7 +6753,8 @@
       "forgiving_of_neglect",
       "low_light_tolerant",
       "pet_friendly",
-      "compact"
+      "compact",
+      "sculptural"
     ],
     "images": [
       {
@@ -6712,10 +6918,22 @@
         "field": "water_need",
         "code": "hold_lifted",
         "note": "Ivy lifted the launch hold on 2026-11-27 on the condition that every source maps to low under the v2 table. MoBot maps low (dry out between waterings / infrequent watering / extended drought). NCSU maps low (infrequent watering plus a desiccation caveat, not keep-evenly-moist). No source maps to medium or high. The dryness-wording conflict is recorded, not used to raise water_need. No day count is stored (water_interval_days remains null)."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "attention_lover: NCSU: \"This plant is very particular about its growing conditions\"; NCSU: \"Never allow your plant to completely dry out between watering\" https://plants.ces.ncsu.edu/plants/curio-rowleyanus/ (verified 2026-11-27). Added because NCSU calls it a unique ornamental succulent (spherical leaves on trailing stems). Not one of the 22 requested rows."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "collector: NCSU: \"Consider this unique ornamental succulent for a houseplant or hanging basket to add interest to your indoor garden or patio.\" https://plants.ces.ncsu.edu/plants/curio-rowleyanus/ (verified 2026-11-27). Added because NCSU calls it a unique ornamental succulent (spherical leaves on trailing stems). Not one of the 22 requested rows."
       }
     ],
     "personality_tags": [
-      "trailing"
+      "trailing",
+      "attention_lover",
+      "collector"
     ],
     "images": [
       {
@@ -6736,5 +6954,497 @@
       "humans": "toxic",
       "notes": "NCSU: ingestion of the leaves can cause vomiting and diarrhea; sap can cause skin irritation and rash; poison severity low; #problem for children; also described as toxic to both humans and pets."
     }
+  },
+  {
+    "id": "hoya-carnosa",
+    "common_name": "Wax plant",
+    "other_common_names": [
+      "Honey plant",
+      "Porcelain flower",
+      "Porcelainflower"
+    ],
+    "scientific_name": "Hoya carnosa",
+    "family": "Asclepiadaceae",
+    "care_level": "moderate",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "water_cadence": {
+      "description": "Allow the soil to dry out between waterings; too wet or too dry soil can cause leaf drop (NCSU). Allow the soil to dry out completely between waterings (Clemson HGIC).",
+      "cadence": "let_soil_dry_out"
+    },
+    "humidity": "high",
+    "mature_size": {
+      "height_in_min": null,
+      "height_in_max": null,
+      "spread_in_min": null,
+      "spread_in_max": null,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "water_need": "low",
+    "water_interval_days": null,
+    "space_class": "large",
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "Three poison-center safe-plant lists name Hoya carnosa: Kansas Poison Center (Wax Plant or Wax Flower, Also Known As Hoya carnosa, Non-Toxic), Massachusetts and Rhode Island Poison Center Safe Plants list (Wax Plant, Hoya carnosa), and Tennessee Poison Center Nontoxic Plants (Honey Plant, Hoya carnosa). Keep all plants out of reach of very young children."
+    },
+    "personality_tags": [
+      "trailing",
+      "flowering",
+      "forgiving_of_neglect",
+      "humidity_lover",
+      "pet_friendly"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names: Honey Plant, Porcelainflower, Porcelain Flower, Wax Plant. ASPCA also uses Wax Plant and Honey Plant."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+        "last_verified_date": "2026-11-27"
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+        "last_verified_date": "2026-11-27"
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Family: Asclepiadaceae (ASPCA agrees). Current botanical placement is Apocynaceae (RHS); NCSU wording kept."
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: Medium -> moderate."
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+        "last_verified_date": "2026-11-27",
+        "note": "Structured Light: Partial Shade. 'Bright indirect light year-round is ideal.' Clemson: prefers a spot close to a west, east or south window; lower light inhibits blooming."
+      },
+      "water_cadence": {
+        "source_url": "https://hgic.clemson.edu/factsheet/indoor-plants-waxflowers-hoya/",
+        "last_verified_date": "2026-11-27",
+        "note": "Clemson HGIC 1460: 'Allow soil to dry out completely between waterings.' NCSU: 'Allow the soil to dry out between watering.' Cadence let_soil_dry_out."
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'This plant loves high humidity' -> high. (Humidity is a soft score only.)"
+      },
+      "mature_size": {
+        "source_url": "https://www.rhs.org.uk/plants/8852/hoya-carnosa/details",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU gives no dimensions. RHS gives Max Height 4-8 m and Max Spread 1-1.5 m for the unrestricted climber (not indoor-pot sizes), so no inches are recorded."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/hoya-carnosa/",
+        "last_verified_date": "2026-11-27",
+        "note": "Plant Type includes Houseplant; Landscape Location: Hanging Baskets, Houseplants."
+      },
+      "pet_safety": {
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/honey-plant",
+        "last_verified_date": "2026-11-27",
+        "note": "ASPCA Honey Plant (Hoya carnosa): Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses. NCSU species page carries matching non-toxic-for-cats/dogs/horses badges. (The ASPCA 'Wax Plant' page is the cultivar Hoya carnosa 'Krinkle Kurl' and was not used.)"
+      },
+      "water_need": {
+        "source_url": "https://hgic.clemson.edu/factsheet/indoor-plants-waxflowers-hoya/",
+        "last_verified_date": "2026-11-27",
+        "note": "Both sources say let the soil dry out between waterings (Clemson: completely) and NCSU lists Drought as a resistance -> low. 'Too wet or too dry soil can cause the leaves to drop' is a caveat, not keep-moist."
+      },
+      "human_safety": {
+        "source_url": "https://www.kansaspoisoncenter.com/poisons/plants-and-mushrooms/wax-plant-or-wax-flower",
+        "last_verified_date": "2026-11-27",
+        "note": "Kansas Poison Center page 'Wax Plant or Wax Flower': Also Known As Hoya carnosa; Toxicity Non-Toxic ('not poisonous or there is no known record of toxicity'); toxic parts none. Corroborated by Massachusetts and Rhode Island Poison Center Safe Plants list (https://maripoisoncenter.com/wp-content/uploads/2025/06/Safe-Plants.pdf.pdf) and Tennessee Poison Center Nontoxic Plants list (https://www.vumc.org/poison-control/sites/default/files/PP%20Resource%20Library/2008%20PLANT%20FLYER.pdf). All three give the species name Hoya carnosa."
+      },
+      "space_class": {
+        "source_url": "https://www.rhs.org.uk/plants/8852/hoya-carnosa/details",
+        "last_verified_date": "2026-11-27",
+        "note": "Conservative default, see flag: no indoor size is sourced, so large is used (large is the safe direction for the space filter). Clemson says most hoyas stay compact with pruning, but gives no size."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "space_class",
+        "code": "unsourced_size_conservative",
+        "note": "No indoor mature size is sourced (NCSU gives none; RHS gives only the unrestricted climber's 4-8 m height). space_class=large is a conservative default so the plant is not offered to small-space users on a guess. Ivy accepted this default (2026-11-27). If a sourced indoor size appears, this may drop to small or medium."
+      },
+      {
+        "field": "mature_size",
+        "code": "unsourced",
+        "note": "All four inch values are null: no indoor-pot dimensions in NCSU or Clemson; RHS values describe an unrestricted climber."
+      },
+      {
+        "field": "human_safety",
+        "code": "multi_source",
+        "note": "Exact species in three poison-center lists. The Kansas page is cited as the primary source."
+      },
+      {
+        "field": "care_level",
+        "code": "mapping_note",
+        "note": "NCSU Maintenance: Medium -> moderate. It also carries #easy to grow houseplant on the genus page, which was not used to override."
+      },
+      {
+        "field": "pet_safety",
+        "code": "name_collision",
+        "note": "ASPCA 'Wax Plant' is the cultivar Hoya carnosa 'Krinkle Kurl'; the 'Honey Plant' page (species Hoya carnosa) is the one cited."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Foliage close-up (the leaves are the identifying part). Resized from the 3000x4000 original to 750x1000; no crop beyond EXIF rotation."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/hoya-carnosa/hero.jpg",
+        "alt": "Glossy, thick, oval green leaves of a wax plant (Hoya carnosa) on a climbing stem, beaded with water droplets.",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3AHoya_carnosa_leaves_in_Tropical_Dream_Center%2C_Okinawa.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "author": "M108t",
+        "attribution_text": "Photo by M108t / Wikimedia Commons / CC BY 4.0, resized",
+        "modifications": [
+          "resized"
+        ],
+        "role": "hero"
+      }
+    ]
+  },
+  {
+    "id": "cissus-rhombifolia",
+    "common_name": "Grape ivy",
+    "other_common_names": [
+      "Oak leaf ivy",
+      "Grape leaf ivy",
+      "Venezuela treebine"
+    ],
+    "scientific_name": "Cissus rhombifolia",
+    "family": "Vitaceae",
+    "care_level": "easy",
+    "light": [
+      "bright_indirect",
+      "low",
+      "partial_shade"
+    ],
+    "water_cadence": {
+      "description": "Apply consistent moisture from spring to fall, but reduce watering in winter; prefers moist soil (NCSU).",
+      "cadence": "keep_evenly_moist"
+    },
+    "humidity": "average",
+    "mature_size": {
+      "height_in_min": 48,
+      "height_in_max": 120,
+      "spread_in_min": 36,
+      "spread_in_max": 72,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "water_need": "high",
+    "water_interval_days": null,
+    "space_class": "large",
+    "human_safety": {
+      "humans": "toxic",
+      "notes": "No accepted exact-species source supports a safe claim. The only 'non-toxic' line is UNL Extension ('Grape Ivy—(Cissus rhombifolia) non-toxic'), and Ivy ruled (2026-11-27) that UNL cannot be the sole source for a safe claim. The UC Davis / Filmer 'Safe and Poisonous Garden Plants' brochure (October 2012) lists Grape ivy (Cissus rhombifolia) on the Toxic Plants list as Toxicity class 4, Dermatitis ('The juice, sap, or thorns of these plants may cause a skin rash or irritation') — not major ingestion toxicity (Filmer class 1), but it is an exact-species toxic listing from a source Ivy has accepted. human_safety.humans is toxic (fail closed). The plant stays in the catalog. pet_safety is unchanged (ASPCA Grape Ivy / Cissus rhombifolia and NCSU species badges, non-toxic). Keep out of reach of very young children."
+    },
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "trailing",
+      "pet_friendly"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names: Grape Ivy, Grape Leaf Ivy, Oak Leaf Ivy, Venezuela treebine. ASPCA lists Grape Ivy (Cissus rhombifolia)."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27"
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU titles the page Cissus alata (page URL is cissus-rhombifolia). The trade and safety-list name Cissus rhombifolia is kept (ASPCA and the UNL list use it). The Commons photo is labeled 'Cissus alata, syn. Cissus rhombifolia'."
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27"
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: Low -> easy."
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "Structured Light: Dappled Sunlight; Partial Shade. 'Site it in bright, but indirect, light. However, Grape Ivy will tolerate a variety of lighting conditions.' Badges: #partial shade tolerant; prose: tolerant of heavy shade and poor growth conditions -> low, bright_indirect, partial_shade."
+      },
+      "water_cadence": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "'Apply consistent moisture from spring to fall, but reduce watering in winter.' 'prefers moist soil.'"
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "'Grape Ivy is tolerant of low relative humidity.' A tolerance, not a preference, mapped to average."
+      },
+      "mature_size": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Dimensions: height 4-10 ft, width 3-6 ft."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "Plant Type: Houseplant; Vine. Landscape Location: Container, Hanging Baskets, Houseplants."
+      },
+      "pet_safety": {
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/grape-ivy",
+        "last_verified_date": "2026-11-27",
+        "note": "ASPCA Grape Ivy (Cissus rhombifolia): Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses. NCSU species badges agree."
+      },
+      "water_need": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "'Consistent moisture' + 'prefers moist soil' (a watering instruction) -> keep_evenly_moist -> high."
+      },
+      "human_safety": {
+        "source_url": "https://www.smgrowers.com/info/FilmerPoisonousPlants.pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "Fail-closed. Filmer, University of California, Davis, 'Safe and Poisonous Garden Plants' (October 2012): 'Grape ivy / Ivy, Grape — Cissus rhombifolia' Toxicity class 4 (Dermatitis), on the Toxic Plants list. This is a still-live hosted copy of that brochure; the original UC ANR poisonous_safe_plants pages return 404. A local copy is research/batch4/other/uc154528.pdf. UNL has an exact-species non-toxic line but cannot be the sole (or, here, conflicting) source for a safe claim. Checked 2026-11-27."
+      },
+      "space_class": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/cissus-rhombifolia/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU height 4-10 ft -> large. Trained on a trellis or hung in a basket it takes less floor space, but no sourced indoor size supports a smaller class."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "scientific_name",
+        "code": "taxonomy_note",
+        "note": "NCSU current name Cissus alata; the record keeps Cissus rhombifolia (the name on ASPCA and UNL lists)."
+      },
+      {
+        "field": "space_class",
+        "code": "mapping_note",
+        "note": "NCSU 4-10 ft -> large, so it is not offered to small-space users."
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "'Tolerant of low relative humidity' mapped to average, not low."
+      },
+      {
+        "field": "light",
+        "code": "mapping_note",
+        "note": "low from heavy-shade tolerance; bright indirect is the stated ideal."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Foliage of Cissus alata (syn. C. rhombifolia) in a palm house. Resized from 4455x3341 to 1200x900; no crop."
+      },
+      {
+        "field": "human_safety",
+        "code": "fail_closed_unl_not_sole_source",
+        "note": "Ivy (2026-11-27): UNL cannot be the sole source for a safe claim. Independently, Filmer 2012 lists Cissus rhombifolia as Toxicity class 4 (Dermatitis). humans=toxic, fail closed. The plant remains in batch 4; pet_safety stays non_toxic from ASPCA + NCSU."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/cissus-rhombifolia/hero.jpg",
+        "alt": "A dense mass of grape ivy (Cissus alata, syn. Cissus rhombifolia) with glossy, toothed, diamond-shaped green leaflets in threes and thin tendrils.",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3ACissus_alata_Cissus_rombolistny_2023-10-31_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Agnieszka Kwiecień, Nova",
+        "attribution_text": "Photo by Agnieszka Kwiecień, Nova / Wikimedia Commons / CC BY-SA 4.0, resized",
+        "modifications": [
+          "resized"
+        ],
+        "role": "hero"
+      }
+    ]
+  },
+  {
+    "id": "exacum-affine",
+    "common_name": "Persian violet",
+    "other_common_names": [
+      "Arabian gentian",
+      "German violet"
+    ],
+    "scientific_name": "Exacum affine",
+    "family": "Gentianaceae",
+    "care_level": "easy",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "water_cadence": {
+      "description": "Well-drained but moist potting mix (NCSU; Missouri Botanical Garden).",
+      "cadence": "keep_evenly_moist"
+    },
+    "humidity": null,
+    "mature_size": {
+      "height_in_min": 6,
+      "height_in_max": 18,
+      "spread_in_min": 6,
+      "spread_in_max": 12,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "water_need": "high",
+    "water_interval_days": null,
+    "space_class": "small",
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "University of California Cooperative Extension (UC Davis, Ann King Filmer; California Poison Control System review) 'Safe Plants (by scientific name)' lists Exacum affine (Persian violet) as safe. The archived page (capture 2010-01-25) has the exact-species lines 'Exacum affine — Exacum; Persian violet' and, by common name, 'Persian violet — Exacum affine'. The live UC ANR pages now return 404. This is not a UNL listing. Ivy accepted this source for a single-source safe claim (2026-11-27). Keep all plants out of reach of very young children."
+    },
+    "personality_tags": [
+      "flowering",
+      "compact",
+      "pet_friendly"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names: Arabian Gentian, German Violet, Persian Violet. ASPCA lists the same names."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27"
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27"
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27"
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: Low -> easy. Missouri Botanical Garden also lists Maintenance: Low. See flag: the same pages say the plant is short-lived and hard to keep after flowering."
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "Structured Light: Partial Shade (direct sun only part of the day, 2-6 hours); 'does not tolerate direct sun'. MoBot: 'will tolerate good light but not direct sun' -> bright_indirect, partial_shade."
+      },
+      "water_cadence": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'well-drained, but moist, soil'; 'well-drained, moist potting soil'; Soil Drainage: Moist. MoBot: 'requires a well-drained, but moist potting mix'; Water: Medium."
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "No humidity statement in NCSU or MoBot; left null."
+      },
+      "mature_size": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Dimensions: height 0.5-1.5 ft, width 0.5-1 ft (MoBot: 0.5-1.5 ft tall, 0.5-1 ft wide; 'a 6 to 12 inch tall annual'). Context is the potted plant."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'more commonly grown as a potted plant'; Landscape Location: Container, Hanging Baskets; MoBot: grown as a florist's potted plant."
+      },
+      "pet_safety": {
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/persian-violet",
+        "last_verified_date": "2026-11-27",
+        "note": "ASPCA Persian Violet (Exacum affine): Non-Toxic to Dogs, Non-Toxic to Cats; the ASPCA 'Arabian Gentian' page for the same species adds Non-Toxic to Horses. NCSU species badges agree."
+      },
+      "water_need": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "'Well-drained, but moist' potting soil (a watering instruction, MoBot: 'requires a ... moist potting mix') -> keep_evenly_moist -> high. MoBot Water: Medium is the wetter-level conflict rule's other side, so the wetter level (high) is used per the schema."
+      },
+      "human_safety": {
+        "source_url": "https://web.archive.org/web/20100125185847/www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm",
+        "last_verified_date": "2026-11-27",
+        "note": "Confirmed exact-species, not UNL. Archived UC Davis / UC Cooperative Extension 'Safe Plants (by scientific name)' list (Ann King Filmer; CPCS review), capture 2010-01-25: 'Exacum affine - Exacum; Persian violet' and 'Persian violet  Exacum affine'. Original live URL is 404. Ivy accepted this condition (2026-11-27)."
+      },
+      "space_class": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/exacum-affine/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU height up to 1.5 ft (18 in) -> small (<= 24 in)."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "care_level",
+        "code": "source_tension",
+        "note": "NCSU/MoBot Maintenance: Low -> easy, but both pages say Persian violet is 'very difficult to keep growing after flowering' (a short-lived florist plant, MoBot: Type Annual). The mapping is kept per the schema table; the Quiz Designer may prefer to treat it as a gift plant."
+      },
+      {
+        "field": "water_need",
+        "code": "mapping_note",
+        "note": "NCSU: well-drained but moist -> high. MoBot says Water: Medium. The schema's wetter-level rule gives high."
+      },
+      {
+        "field": "humidity",
+        "code": "unsourced",
+        "note": "No humidity statement in the sources; left null."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Flower and foliage close-up of a potted plant at a garden center. Resized from 3504x2336 to 1200x800; no crop."
+      },
+      {
+        "field": "human_safety",
+        "code": "ivy_accepted_single_source_uc_archive",
+        "note": "Single exact-species human source: the archived UC Davis safe-plant list (2010-01-25 capture), which names Exacum affine. Not UNL. Ivy accepted this (2026-11-27)."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/exacum-affine/hero.jpg",
+        "alt": "A pale violet-blue Persian violet flower with a bright yellow center among small glossy green leaves and buds.",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3AExacum_affine_4zz.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "David J. Stang",
+        "attribution_text": "Photo by David J. Stang / Wikimedia Commons / CC BY-SA 4.0, resized",
+        "modifications": [
+          "resized"
+        ],
+        "role": "hero"
+      }
+    ]
   }
 ]
