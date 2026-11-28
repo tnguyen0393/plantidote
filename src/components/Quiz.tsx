@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import questions from "@/data/questions.json";
+import { score, type AnswerRecord, type TypeRecordV4 } from "@/lib/scorer-v4";
 import { answerImage, slugForType } from "@/lib/site";
-import { score, type AnswerRecord, type TypeRecord } from "@/lib/scorer";
 import types from "@/data/types.json";
 
-type Question = (typeof questions)[number];
-type Answer = Question["answers"][number];
+type Answer = (typeof questions)[number]["answers"][number];
 
 const answerById: Record<string, AnswerRecord> = {};
 for (const question of questions) {
@@ -77,7 +76,7 @@ export default function Quiz() {
       [],
       "production",
       answerById,
-      types as TypeRecord[],
+      types as TypeRecordV4[],
     );
     const slug = slugForType(result.result_type);
     router.push(`/result/${slug}/?a=${ids.join(",")}`);
@@ -133,6 +132,7 @@ export default function Quiz() {
           <Choice
             key={answer.id}
             answer={answer}
+            image={answerImage(answer.id)}
             pressed={choice === answer.id}
             tabIndex={answerIndex === roving ? 0 : -1}
             onChoose={() => choose(answer.id)}
@@ -168,11 +168,13 @@ export default function Quiz() {
 
 function Choice({
   answer,
+  image,
   pressed,
   tabIndex,
   onChoose,
 }: {
   answer: Answer;
+  image: string;
   pressed: boolean;
   tabIndex: number;
   onChoose: () => void;
@@ -180,19 +182,16 @@ function Choice({
   return (
     <button
       type="button"
-      className="choice"
+      className={image ? "choice" : "choice choice-plain"}
       role="radio"
       data-answer={answer.id}
       aria-checked={pressed}
       tabIndex={tabIndex}
       onClick={onChoose}
     >
-      <img
-        src={answerImage(answer.id)}
-        alt={answer.visual.alt}
-        width={512}
-        height={512}
-      />
+      {image ? (
+        <img src={image} alt={answer.visual.alt} width={512} height={512} />
+      ) : null}
       <span>{answer.label}</span>
     </button>
   );

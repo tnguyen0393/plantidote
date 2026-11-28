@@ -1,0 +1,2281 @@
+{
+  "spec_version": "4.0.0",
+  "status": "final",
+  "approved_on": "2026-11-27",
+  "supersedes": "3.1.0",
+  "v3_1_files_kept_intact": true,
+  "proposal_files_kept_intact": [
+    "quiz-spec.v4-proposal.json",
+    "quiz-spec.v4-proposal.md"
+  ],
+  "owner": "Quiz Designer",
+  "consumer": "Quiz Site Engineer; plant-trait requests also consumed by Plant Data Curator",
+  "product": {
+    "name": "Plantidote",
+    "hook": "A fun 'which plant are you' personality result plus practical indoor plant picks, each labeled easy, moderate or challenging.",
+    "audience": "Anyone with an indoor spot, from zero-plant newcomers to propagation-jar people. Easy, moderate and challenging plants share one pool; every pick shows its care level.",
+    "catalog": "Indoor houseplants only. Outdoor plants are out of scope.",
+    "stack_note": "Next.js on Cloudflare Pages, personal repo under tnguyen0393. Nothing in the Pathstream GitHub org."
+  },
+  "locked_decisions": {
+    "type_count": 8,
+    "type_names": [
+      "The Low-Key Legend",
+      "The Jungle Romantic",
+      "The Sun Worshipper",
+      "The Cozy Homebody",
+      "The Tiny Curator",
+      "The Helicopter Plant Parent",
+      "The Bloom Chaser",
+      "The Plant Nerd"
+    ],
+    "type_names_locked": true,
+    "visiting_kids_trigger_human_safety_filter": true,
+    "result_set_size": 5,
+    "humidity_question_kept_optional": true,
+    "launch_indoor_only": true,
+    "usda_zone_question": "removed (not deferred): launch is indoor-only; zone and overwintering fields dropped from plant-schema v2",
+    "photo_policy": "Free, commercially usable licenses (Wikimedia Commons-style allowlist) with required attribution. NC and ND licenses are prohibited. Crops and resizes are allowed if noted in attribution (modifications field). No overlays on plant photos. The share card never includes plant photos.",
+    "share_card_pick_names": 3,
+    "tough_room_fallback_approved": true,
+    "tough_room_threshold": "Show all eligible plants when 1 <= eligible_count < 5, plus an honest Tough room! note. If 0, show the type and a Tough room! empty state. Never pad.",
+    "nd_licenses_allowed": false,
+    "nc_licenses_allowed": false,
+    "plant_photo_crop_and_resize_allowed": true,
+    "plant_photo_overlays_allowed": false,
+    "share_card_includes_plant_photos": false,
+    "gated_types_until_activation": [
+      "The Bloom Chaser",
+      "The Plant Nerd"
+    ],
+    "care_levels_in_pool": [
+      "easy",
+      "moderate",
+      "challenging"
+    ],
+    "care_level_label_required_on_every_pick": true
+  },
+  "approved_decisions": [
+    {
+      "id": "D1",
+      "approved_on": "2026-11-27",
+      "decision": "8 types. Bloom Chaser and Plant Nerd go live only once each type's frequency-top-5 Jaccard with every other type in the 8-type set is ≤ 0.75. Until then their type weights are routed to Sun Worshipper and Helicopter Plant Parent respectively.",
+      "options_considered": [
+        "6 (no change)",
+        "7 (+ Bloom Chaser)",
+        "8 (+ Bloom Chaser + Plant Nerd)",
+        "9+"
+      ]
+    },
+    {
+      "id": "D2",
+      "approved_on": "2026-11-27",
+      "decision": "Add q_experience ('Your plant track record, no judgment:'). Personality and care-appetite signal; not a filter.",
+      "options_considered": [
+        "Add it",
+        "Skip it"
+      ]
+    },
+    {
+      "id": "D3",
+      "approved_on": "2026-11-27",
+      "decision": "Replace EASY_BONUS with care_fit from chore time plus track record.",
+      "options_considered": [
+        "Keep EASY_BONUS +2",
+        "Drop it (no care term)",
+        "care_fit"
+      ]
+    },
+    {
+      "id": "D4",
+      "approved_on": "2026-11-27",
+      "decision": "Care tie-break is closest-to-appetite, not easier-first.",
+      "options_considered": [
+        "easier-first",
+        "closest-to-appetite",
+        "none"
+      ]
+    },
+    {
+      "id": "D5",
+      "approved_on": "2026-11-27",
+      "decision": "Size tie-break is room-size-fit (space_class closest to the room answer, then height), not smaller-first.",
+      "options_considered": [
+        "smaller-first (v3.1)",
+        "room-size-fit"
+      ]
+    },
+    {
+      "id": "D6",
+      "approved_on": "2026-11-27",
+      "decision": "Care-label copy as drafted in ui.care_label_display.labels."
+    },
+    {
+      "id": "D7",
+      "approved_on": "2026-11-27",
+      "decision": "Ask the Curator to add the collector tag and review the 22-row tag-fix list. Handoff: v4-src/curator-handoff-v4.md."
+    }
+  ],
+  "plant_data_source": {
+    "path": "/workspace/plant-quiz-data/plants.json",
+    "count": 30,
+    "edited": false,
+    "challenging_records_today": 0,
+    "synthetic_test_fixtures": "v4-src/fixtures_challenging.json (6 challenging + 1 missing-care; test-only, never shipped)",
+    "curator_handoff": "v4-src/curator-handoff-v4.md"
+  },
+  "enums": {
+    "light_tokens": [
+      "low",
+      "medium",
+      "bright_indirect",
+      "partial_shade",
+      "full_sun"
+    ],
+    "care_levels": [
+      "easy",
+      "moderate",
+      "challenging"
+    ],
+    "size_order": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "humidity_order": [
+      "low",
+      "average",
+      "high"
+    ],
+    "indoor_outdoor_launch": [
+      "indoor"
+    ],
+    "tag_vocabulary": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant",
+      "sun_lover",
+      "humidity_lover",
+      "pet_friendly",
+      "statement_size",
+      "compact",
+      "outdoor_gardener",
+      "trailing",
+      "flowering",
+      "lush",
+      "sculptural",
+      "attention_lover",
+      "collector"
+    ],
+    "matching_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant",
+      "sun_lover",
+      "humidity_lover",
+      "statement_size",
+      "compact",
+      "trailing",
+      "flowering",
+      "lush",
+      "sculptural",
+      "attention_lover",
+      "collector"
+    ],
+    "image_license_allowlist": [
+      "CC0-1.0",
+      "CC0 1.0",
+      "CC0",
+      "public-domain",
+      "Public domain",
+      "Public domain (PD-self)",
+      "PD-self",
+      "PDM",
+      "CC-PDDC",
+      "CC-BY-4.0",
+      "CC BY 4.0",
+      "CC-BY-3.0",
+      "CC BY 3.0",
+      "CC-BY-2.0",
+      "CC BY 2.0",
+      "CC-BY-SA-4.0",
+      "CC BY-SA 4.0",
+      "CC-BY-SA-3.0",
+      "CC BY-SA 3.0",
+      "CC-BY-SA-2.0",
+      "CC BY-SA 2.0"
+    ],
+    "image_license_excluded": [
+      "CC-BY-NC-4.0",
+      "CC BY-NC 4.0",
+      "CC-BY-NC-3.0",
+      "CC BY-NC 3.0",
+      "CC-BY-NC-2.0",
+      "CC BY-NC 2.0",
+      "CC-BY-NC-SA-4.0",
+      "CC BY-NC-SA 4.0",
+      "CC-BY-NC-SA-3.0",
+      "CC BY-NC-SA 3.0",
+      "CC-BY-NC-SA-2.0",
+      "CC BY-NC-SA 2.0",
+      "CC-BY-ND-4.0",
+      "CC BY-ND 4.0",
+      "CC-BY-ND-3.0",
+      "CC BY-ND 3.0",
+      "CC-BY-ND-2.0",
+      "CC BY-ND 2.0",
+      "CC-BY-NC-ND-4.0",
+      "CC BY-NC-ND 4.0",
+      "CC-BY-NC-ND-3.0",
+      "CC BY-NC-ND 3.0",
+      "CC-BY-NC-ND-2.0",
+      "CC BY-NC-ND 2.0"
+    ],
+    "proposed_new_tags": {
+      "collector": "Unusual pattern, form or growth habit people ask about. Needs plant-schema enum update + Curator tagging."
+    }
+  },
+  "ui": {
+    "one_question_per_screen": true,
+    "picture_choices": true,
+    "progress_indicator": true,
+    "back_button": true,
+    "all_questions_required_except": [
+      "q_air"
+    ],
+    "default_if_skipped": {
+      "q_air": "a_air_skip"
+    },
+    "visuals": {
+      "answer_options": "Every answer has visual.description (what the picture shows) and visual.alt. Art style is TBD by Ivy.",
+      "result_type_character": "Every result type has character.description, character.alt, and character.palette_hint. Art style is TBD by Ivy. The Sun Worshipper character is now at a sunny indoor window, not a patio.",
+      "plant_photos": "Real sourced photos from plant.images appear on the result page and plant guides, allowlisted licenses only, with attribution_text shown. Crops and resizes are allowed only if listed in images[].modifications and noted in attribution_text (e.g. 'cropped'). Overlays, compositing, and text or graphics on the plant photo are not allowed. The share card does not use plant photos.",
+      "result_card": {
+        "purpose": "A shareable social image of the 'which plant are you' result.",
+        "includes_plant_photos": false,
+        "must_include_from_this_spec": [
+          "the type's character illustration",
+          "result type name",
+          "result type one-liner (blurb)",
+          "common names of the top plant picks, up to 3",
+          "a URL (the result page URL)"
+        ],
+        "may_include": [
+          "Plantidote name or wordmark alongside the URL (branding assets TBD)"
+        ],
+        "must_not_include": [
+          "plant photos",
+          "overlays of plant photos under the character or names"
+        ],
+        "share_card_lists_at_most": 3,
+        "why_not_five_names": "Five pick names would crowd a social image. The result page still shows the full eligible set (up to 5).",
+        "why_no_plant_photos": "Locked by Ivy: the share card is the character, type name, one-liner, up to 3 pick names, and a URL — no plant photos, which also avoids share-alike and cropping issues on a social image.",
+        "art_style": "TBD by Ivy — not chosen in this spec"
+      }
+    },
+    "question_count": 11,
+    "care_label_display": {
+      "rule": "Every plant card shows picks[i].care_badge + care_label, with care_copy as the one-line explainer. Required, including on Tough room! lists.",
+      "labels": {
+        "easy": {
+          "label": "Easy care",
+          "badge": "🟢",
+          "copy": "Shrugs off a missed watering. Low drama, high chill."
+        },
+        "moderate": {
+          "label": "Moderate care",
+          "badge": "🟡",
+          "copy": "Likes a routine and a little attention. Not needy, just notices."
+        },
+        "challenging": {
+          "label": "Challenging care",
+          "badge": "🔴",
+          "copy": "A project plant. Gorgeous payoff, but it notices when you slack."
+        }
+      },
+      "share_card": "Unchanged: up to 3 pick names, no plant photos. Care labels are optional on the share card (not required)."
+    }
+  },
+  "result_types": [
+    {
+      "id": "low_key_legend",
+      "name": "The Low-Key Legend",
+      "emoji": "🗿",
+      "blurb": "You thrive on benign neglect — travel days included — and so will your plants.",
+      "plant_tags": [
+        "low_maintenance",
+        "forgiving_of_neglect"
+      ],
+      "character": {
+        "description": "A cartoon apricot pot with a smiling face and a black outline, topped with a snake plant that's clearly been ignored and is fine anyway. A folded lavender hoodie sits beside it, as if this pot is already halfway out the door.",
+        "alt": "The Low-Key Legend character: a cartoon apricot plant pot with a smiling face and black outline, topped with snake plant, with folded lavender hoodie beside it.",
+        "palette_hint": "muted olive, warm gray, dusty clay"
+      },
+      "new_art_needed": false,
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
+      "live": true,
+      "fallback_while_inactive": null,
+      "activation": null
+    },
+    {
+      "id": "jungle_romantic",
+      "name": "The Jungle Romantic",
+      "emoji": "🌴",
+      "blurb": "More leaves, more drama, more humidity. Your home is a rainforest in progress.",
+      "plant_tags": [
+        "humidity_lover",
+        "lush",
+        "statement_size"
+      ],
+      "character": {
+        "description": "A cartoon sky teal pot with a smiling face and a black outline, almost hidden under broad split leaves (monstera-style). A curling vine with a blue bloom is making a bid for its shoulder — more leaves, more drama.",
+        "alt": "The Jungle Romantic character: a cartoon sky teal plant pot with a smiling face and black outline, topped with broad split leaves (monstera-style), with curling vine with a blue bloom beside it.",
+        "palette_hint": "deep emerald, moss, a flash of magenta"
+      },
+      "new_art_needed": false,
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
+      "live": true,
+      "fallback_while_inactive": null,
+      "activation": null
+    },
+    {
+      "id": "sun_worshipper",
+      "name": "The Sun Worshipper",
+      "emoji": "🌞",
+      "blurb": "You chase golden hour at the one bright window, and you want a plant that does too.",
+      "plant_tags": [
+        "sun_lover"
+      ],
+      "character": {
+        "description": "A cartoon lime pot with a smiling face and a black outline, topped with sun-facing daisy-style blooms, rim lifted toward the light. A wide-brim lavender hat sits beside it, ready for golden hour at the one bright window.",
+        "alt": "The Sun Worshipper character: a cartoon lime plant pot with a smiling face and black outline, topped with sun-facing daisy-style blooms, with wide-brim lavender hat beside it.",
+        "palette_hint": "golden yellow, terracotta, sky blue"
+      },
+      "v3_plant_tags": [
+        "sun_lover",
+        "flowering"
+      ],
+      "v4_change": "flowering moves to The Bloom Chaser so the two types stop sharing picks",
+      "new_art_needed": false,
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
+      "live": true,
+      "fallback_while_inactive": null,
+      "activation": null
+    },
+    {
+      "id": "cozy_homebody",
+      "name": "The Cozy Homebody",
+      "emoji": "🛋️",
+      "blurb": "Soft light, soft blankets, soft leaves. Hygge, but make it green.",
+      "plant_tags": [
+        "low_light_tolerant",
+        "trailing"
+      ],
+      "character": {
+        "description": "A cartoon lavender pot with a smiling face and a black outline, draped in a trailing heart-leaf vine (pothos-style) like a soft curtain. A steaming mug sits beside it: hygge, but make it green.",
+        "alt": "The Cozy Homebody character: a cartoon lavender plant pot with a smiling face and black outline, topped with trailing heart-leaf vine (pothos-style), with steaming mug beside it.",
+        "palette_hint": "oatmeal, blush, soft sage"
+      },
+      "v3_plant_tags": [
+        "low_light_tolerant",
+        "low_maintenance"
+      ],
+      "v4_change": "low_maintenance is on 24/30 plants and made Cozy a copy of Low-Key; trailing matches the character art",
+      "new_art_needed": false,
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
+      "live": true,
+      "fallback_while_inactive": null,
+      "activation": null
+    },
+    {
+      "id": "tiny_curator",
+      "name": "The Tiny Curator",
+      "emoji": "🖼️",
+      "blurb": "Small space, big taste. Every plant is a little sculpture.",
+      "plant_tags": [
+        "compact",
+        "sculptural"
+      ],
+      "character": {
+        "description": "A cartoon periwinkle pot with a smiling face and a black outline, topped with a tidy symmetric rosette (haworthia-style) adjusted to the last centimeter. A lime sphere on a plinth sits beside it — one small sculpture, carefully placed.",
+        "alt": "The Tiny Curator character: a cartoon periwinkle plant pot with a smiling face and black outline, topped with tidy symmetric rosette (haworthia-style), with lime sphere on a plinth beside it.",
+        "palette_hint": "charcoal, cream, a single brass accent"
+      },
+      "new_art_needed": false,
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
+      "live": true,
+      "fallback_while_inactive": null,
+      "activation": null
+    },
+    {
+      "id": "doting_parent",
+      "name": "The Helicopter Plant Parent",
+      "emoji": "🚁",
+      "blurb": "You'll name it, talk to it, and check on it twice a day. It'll love that.",
+      "plant_tags": [
+        "attention_lover",
+        "humidity_lover"
+      ],
+      "character": {
+        "description": "A cartoon pink pot with a smiling face and a black outline, topped with a lush leaf mound with lavender blooms and a mister bottle at the ready. It would like a pep talk, a name, and a check-in twice a day.",
+        "alt": "The Helicopter Plant Parent character: a cartoon pink plant pot with a smiling face and black outline, topped with lush leaf mound with lavender blooms, with mister bottle beside it.",
+        "palette_hint": "leafy green, warm cream, soft coral"
+      },
+      "v3_plant_tags": [
+        "attention_lover",
+        "flowering",
+        "lush"
+      ],
+      "v4_change": "flowering moves to Bloom Chaser, lush stays with Jungle Romantic; misting-happy humidity lovers fit the mister in the art",
+      "new_art_needed": false,
+      "art_ruling": "Keep existing character art; name and one-liner unchanged. character.description describes the pot character, consistent with art alt text.",
+      "live": true,
+      "fallback_while_inactive": null,
+      "activation": null
+    },
+    {
+      "id": "bloom_chaser",
+      "name": "The Bloom Chaser",
+      "emoji": "🌸",
+      "blurb": "Leaves are nice. Flowers are the plot twist. You want a plant that throws a party.",
+      "plant_tags": [
+        "flowering"
+      ],
+      "character": {
+        "description": "A cartoon poppy pot with a smiling face and a black outline, topped with two arching spikes of pink blossoms (orchid-style), a few petals like confetti. A tear-off calendar with a circled day sits beside it — bloom day, obviously.",
+        "alt": "The Bloom Chaser character: a cartoon poppy plant pot with a smiling face and black outline, topped with two arching spikes of pink blossoms (orchid-style), with tear-off calendar with a circled day beside it.",
+        "palette_hint": "rose pink, butter yellow, fresh leaf green"
+      },
+      "new_art_needed": true,
+      "art_ruling": "New character art needed (new type). Same style brief as the six existing characters.",
+      "live": false,
+      "fallback_while_inactive": "sun_worshipper",
+      "activation": {
+        "metric": "signature_top5_jaccard",
+        "threshold": 0.75,
+        "rule": "Goes live only when its frequency-top-5 plant set has Jaccard ≤ 0.75 with every other type in the 8-type set, measured on a diagnostic enumeration that treats all 8 as active."
+      }
+    },
+    {
+      "id": "plant_nerd",
+      "name": "The Plant Nerd",
+      "emoji": "🔬",
+      "blurb": "Moisture meter, propagation jars, strong opinions about soil. You want a plant that's a project.",
+      "plant_tags": [
+        "collector",
+        "attention_lover"
+      ],
+      "character": {
+        "description": "A cartoon spring green pot with a smiling face and a black outline, topped with a fan of striped oval leaves (calathea-style). A handheld moisture meter is held to one leaf like a stethoscope, because this pot has opinions about soil.",
+        "alt": "The Plant Nerd character: a cartoon spring green plant pot with a smiling face and black outline, topped with fan of striped oval leaves (calathea-style), with handheld moisture meter beside it.",
+        "palette_hint": "lab white, deep teal, amber glass"
+      },
+      "new_art_needed": true,
+      "art_ruling": "New character art needed (new type). Same style brief as the six existing characters.",
+      "live": false,
+      "fallback_while_inactive": "doting_parent",
+      "activation": {
+        "metric": "signature_top5_jaccard",
+        "threshold": 0.75,
+        "rule": "Goes live only when its frequency-top-5 plant set has Jaccard ≤ 0.75 with every other type in the 8-type set, measured on a diagnostic enumeration that treats all 8 as active."
+      }
+    }
+  ],
+  "activation": {
+    "rule": "A gated type goes live only when its frequency-top-5 plant set has Jaccard overlap ≤ 0.75 with every other type in the 8-type set, measured on a diagnostic full enumeration that treats all 8 types as active. While inactive, its type weights are added to fallback_while_inactive and it is excluded from result_type argmax.",
+    "metric": "signature_top5_jaccard",
+    "threshold": 0.75,
+    "gated_types": [
+      "bloom_chaser",
+      "plant_nerd"
+    ],
+    "fallback_while_inactive": {
+      "bloom_chaser": "sun_worshipper",
+      "plant_nerd": "doting_parent"
+    },
+    "how_to_measure": "Run a diagnostic full enumeration with cfg.force_all_live=true (python3 v4-src/check_activation.py). Build each type's frequency-top-5 plant-id set (ties broken by id ASC). Jaccard(A,B)=|A∩B|/|A∪B|. A gated type may be set live when its frequency-top-5 Jaccard with every other type in the 8-type set is ≤ 0.75. This is signature_top5_jaccard, not mean_weighted_jaccard / mean_weighted_jaccard_live_pairs / mean_weighted_jaccard_all_pairs. Types may activate independently. Setting result_types[].live is a spec edit after the bar is met; the scorer does not flip the flag itself.",
+    "current_catalog_measurement": {
+      "catalog": "plants.json (30 indoor records, 0 challenging)",
+      "measured_on": "2026-11-27",
+      "signatures": {
+        "low_key_legend": [
+          "haworthiopsis-attenuata",
+          "emerald-ripple-peperomia",
+          "haworthia-retusa",
+          "cast-iron-plant",
+          "burros-tail"
+        ],
+        "jungle_romantic": [
+          "emerald-ripple-peperomia",
+          "cast-iron-plant",
+          "haworthiopsis-attenuata",
+          "haworthia-retusa",
+          "burros-tail"
+        ],
+        "sun_worshipper": [
+          "haworthia-retusa",
+          "emerald-ripple-peperomia",
+          "haworthiopsis-attenuata",
+          "burros-tail",
+          "cast-iron-plant"
+        ],
+        "cozy_homebody": [
+          "emerald-ripple-peperomia",
+          "haworthiopsis-attenuata",
+          "cast-iron-plant",
+          "baby-rubber-plant",
+          "red-edged-peperomia"
+        ],
+        "tiny_curator": [
+          "emerald-ripple-peperomia",
+          "haworthia-retusa",
+          "haworthiopsis-attenuata",
+          "red-edged-peperomia",
+          "watermelon-peperomia"
+        ],
+        "doting_parent": [
+          "emerald-ripple-peperomia",
+          "haworthiopsis-attenuata",
+          "haworthia-retusa",
+          "cast-iron-plant",
+          "burros-tail"
+        ],
+        "bloom_chaser": [
+          "emerald-ripple-peperomia",
+          "haworthiopsis-attenuata",
+          "haworthia-retusa",
+          "cast-iron-plant",
+          "burros-tail"
+        ],
+        "plant_nerd": [
+          "emerald-ripple-peperomia",
+          "haworthiopsis-attenuata",
+          "haworthia-retusa",
+          "cast-iron-plant",
+          "burros-tail"
+        ]
+      },
+      "evaluation": {
+        "bloom_chaser": {
+          "id": "bloom_chaser",
+          "meets_rule": false,
+          "live_if_applied": false,
+          "fallback_while_inactive": "sun_worshipper",
+          "jaccard_vs_every_other_type": {
+            "low_key_legend": 1.0,
+            "jungle_romantic": 1.0,
+            "sun_worshipper": 1.0,
+            "cozy_homebody": 0.429,
+            "tiny_curator": 0.429,
+            "doting_parent": 1.0,
+            "plant_nerd": 1.0
+          },
+          "blocking_pairs": [
+            {
+              "other": "low_key_legend",
+              "jaccard": 1.0
+            },
+            {
+              "other": "jungle_romantic",
+              "jaccard": 1.0
+            },
+            {
+              "other": "sun_worshipper",
+              "jaccard": 1.0
+            },
+            {
+              "other": "doting_parent",
+              "jaccard": 1.0
+            },
+            {
+              "other": "plant_nerd",
+              "jaccard": 1.0
+            }
+          ],
+          "max_jaccard": 1.0
+        },
+        "plant_nerd": {
+          "id": "plant_nerd",
+          "meets_rule": false,
+          "live_if_applied": false,
+          "fallback_while_inactive": "doting_parent",
+          "jaccard_vs_every_other_type": {
+            "low_key_legend": 1.0,
+            "jungle_romantic": 1.0,
+            "sun_worshipper": 1.0,
+            "cozy_homebody": 0.429,
+            "tiny_curator": 0.429,
+            "doting_parent": 1.0,
+            "bloom_chaser": 1.0
+          },
+          "blocking_pairs": [
+            {
+              "other": "low_key_legend",
+              "jaccard": 1.0
+            },
+            {
+              "other": "jungle_romantic",
+              "jaccard": 1.0
+            },
+            {
+              "other": "sun_worshipper",
+              "jaccard": 1.0
+            },
+            {
+              "other": "doting_parent",
+              "jaccard": 1.0
+            },
+            {
+              "other": "bloom_chaser",
+              "jaccard": 1.0
+            }
+          ],
+          "max_jaccard": 1.0
+        }
+      },
+      "launch_live_ids": [
+        "low_key_legend",
+        "jungle_romantic",
+        "sun_worshipper",
+        "cozy_homebody",
+        "tiny_curator",
+        "doting_parent"
+      ],
+      "verdict": "Both Bloom Chaser and Plant Nerd are inactive. Each has max Jaccard 1.0 (identical frequency-top-5 set to Low-Key Legend, Jungle Romantic, Sun Worshipper, Helicopter Plant Parent, and each other)."
+    }
+  },
+  "questions": [
+    {
+      "id": "q_light",
+      "constraint_dimension": "light",
+      "prompt": "It's 2pm on a sunny day. Your place is giving…",
+      "answers": [
+        {
+          "id": "a_light_cave",
+          "label": "Cozy cave. I own lamps, not windows.",
+          "emoji": "🦇",
+          "visual": {
+            "description": "A dim living room with the curtains drawn, lit only by a floor lamp, an empty pot waiting in the shadows.",
+            "alt": "Dim living room lit by a lamp, curtains closed, empty plant pot in shadow."
+          },
+          "hard_constraints": {
+            "user_light": "low"
+          },
+          "type_weights": {
+            "cozy_homebody": 2
+          },
+          "tag_weights": {
+            "low_light_tolerant": 2
+          }
+        },
+        {
+          "id": "a_light_soft",
+          "label": "Soft glow. Some sun, mostly vibes.",
+          "emoji": "🌥️",
+          "visual": {
+            "description": "A quiet room behind sheer curtains, with a gentle overcast glow falling on a side table.",
+            "alt": "Room with sheer curtains and a soft overcast glow on a side table."
+          },
+          "hard_constraints": {
+            "user_light": "medium"
+          },
+          "type_weights": {
+            "cozy_homebody": 1,
+            "low_key_legend": 1
+          },
+          "tag_weights": {
+            "low_light_tolerant": 1
+          }
+        },
+        {
+          "id": "a_light_bright",
+          "label": "Bright and breezy, but the sun never hits me directly.",
+          "emoji": "🌤️",
+          "visual": {
+            "description": "A breezy room with a large window full of bright, even light and no harsh sunbeam, a plant stand in the glow.",
+            "alt": "Bright room with a large window, even light, and a plant stand, no direct sunbeam."
+          },
+          "hard_constraints": {
+            "user_light": "bright_indirect"
+          },
+          "type_weights": {
+            "jungle_romantic": 1,
+            "tiny_curator": 1
+          },
+          "tag_weights": {
+            "lush": 1
+          }
+        },
+        {
+          "id": "a_light_direct",
+          "label": "Full sun. I need sunglasses at the window.",
+          "emoji": "😎",
+          "visual": {
+            "description": "A sun-drenched windowsill, sunglasses on the ledge, a sharp beam of light cutting across the floor.",
+            "alt": "Sunny indoor windowsill with sunglasses on the ledge and a sharp beam of light on the floor."
+          },
+          "hard_constraints": {
+            "user_light": "full_sun"
+          },
+          "type_weights": {
+            "sun_worshipper": 3
+          },
+          "tag_weights": {
+            "sun_lover": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_time",
+      "constraint_dimension": "care_appetite",
+      "prompt": "Your relationship with chores, honestly:",
+      "answers": [
+        {
+          "id": "a_time_none",
+          "label": "Chores? I barely water myself.",
+          "emoji": "🫠",
+          "visual": {
+            "description": "A sink of untouched dishes and a watering can still in its shrink wrap, the owner strolling past.",
+            "alt": "Person walking past a sink of dishes and an unused watering can still in packaging."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "low_key_legend": 2
+          },
+          "tag_weights": {
+            "low_maintenance": 2,
+            "forgiving_of_neglect": 1
+          },
+          "v3_type_weights": {
+            "low_key_legend": 3
+          },
+          "v3_hard_constraints": {
+            "allowed_care_levels": [
+              "easy"
+            ]
+          },
+          "profile": {
+            "care_appetite": "easy"
+          }
+        },
+        {
+          "id": "a_time_some",
+          "label": "A quick tidy on Sundays. Very civilized.",
+          "emoji": "🧹",
+          "visual": {
+            "description": "Someone making a short, tidy Sunday pass with a watering can, then hanging up an apron and leaving.",
+            "alt": "Person doing a brief Sunday watering, then hanging up an apron to leave."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "low_key_legend": 1,
+            "cozy_homebody": 1
+          },
+          "tag_weights": {
+            "low_maintenance": 1
+          },
+          "v3_hard_constraints": {
+            "allowed_care_levels": [
+              "easy"
+            ]
+          },
+          "profile": {
+            "care_appetite": "easy"
+          }
+        },
+        {
+          "id": "a_time_lots",
+          "label": "I find chores therapeutic. Give me a project.",
+          "emoji": "🧘",
+          "visual": {
+            "description": "A calm person misting leaves with care, a small tray of tools neatly laid out beside them.",
+            "alt": "Calm person misting a plant with a tidy tray of care tools beside them."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "doting_parent": 2,
+            "plant_nerd": 2
+          },
+          "tag_weights": {
+            "attention_lover": 1
+          },
+          "v3_type_weights": {
+            "doting_parent": 2,
+            "jungle_romantic": 1
+          },
+          "v3_hard_constraints": {
+            "allowed_care_levels": [
+              "easy",
+              "moderate"
+            ]
+          },
+          "profile": {
+            "care_appetite": "moderate"
+          }
+        },
+        {
+          "id": "a_time_all",
+          "label": "I alphabetize my spice rack for fun.",
+          "emoji": "🧂",
+          "visual": {
+            "description": "A perfectly lined-up spice rack and a person checking a plant with the same precision, notebook in hand.",
+            "alt": "Person with a notebook inspecting a plant next to a perfectly alphabetized spice rack."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "doting_parent": 3,
+            "plant_nerd": 1
+          },
+          "tag_weights": {
+            "attention_lover": 2,
+            "flowering": 1
+          },
+          "v3_type_weights": {
+            "doting_parent": 3
+          },
+          "v3_hard_constraints": {
+            "allowed_care_levels": [
+              "easy",
+              "moderate"
+            ]
+          },
+          "profile": {
+            "care_appetite": "challenging"
+          }
+        }
+      ],
+      "v4_change": "No longer a hard filter. Sets care_appetite (soft score) and type weights."
+    },
+    {
+      "id": "q_experience",
+      "constraint_dimension": "experience_profile",
+      "v4_new": true,
+      "prompt": "Your plant track record, no judgment:",
+      "answers": [
+        {
+          "id": "a_exp_new",
+          "label": "Clean slate. Zero plants, zero regrets.",
+          "emoji": "🌱",
+          "visual": {
+            "description": "An empty, sunny shelf with one brand-new pot and its price sticker still on, waiting for a resident.",
+            "alt": "Empty sunny shelf with one new pot that still has its price sticker."
+          },
+          "hard_constraints": {},
+          "profile": {
+            "plant_experience": "new"
+          },
+          "type_weights": {
+            "doting_parent": 2
+          },
+          "tag_weights": {
+            "low_maintenance": 1
+          }
+        },
+        {
+          "id": "a_exp_some",
+          "label": "A few wins. A few tiny funerals.",
+          "emoji": "🪦",
+          "visual": {
+            "description": "A windowsill with two thriving pots and one empty pot holding a tiny cardboard headstone that reads 'Basil, gone too soon'.",
+            "alt": "Windowsill with two healthy plants and an empty pot with a tiny cardboard headstone."
+          },
+          "hard_constraints": {},
+          "profile": {
+            "plant_experience": "some"
+          },
+          "type_weights": {
+            "cozy_homebody": 1
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 1
+          }
+        },
+        {
+          "id": "a_exp_fussy",
+          "label": "I kept a famously fussy one alive for a year. Ask me how.",
+          "emoji": "🏅",
+          "visual": {
+            "description": "A proud, glossy patterned-leaf plant wearing a tiny gold medal ribbon, a care log notebook open beside it.",
+            "alt": "Healthy patterned-leaf plant with a tiny medal ribbon next to an open care-log notebook."
+          },
+          "hard_constraints": {},
+          "profile": {
+            "plant_experience": "experienced"
+          },
+          "type_weights": {
+            "plant_nerd": 4
+          },
+          "tag_weights": {
+            "attention_lover": 1,
+            "collector": 1
+          }
+        },
+        {
+          "id": "a_exp_propagate",
+          "label": "There are cuttings rooting in jars on every sill.",
+          "emoji": "🧪",
+          "visual": {
+            "description": "A sunny sill lined with mismatched glass jars, each holding a cutting with fresh white roots, little masking-tape labels on each.",
+            "alt": "Row of glass jars on a windowsill, each with a rooting plant cutting and a handwritten label."
+          },
+          "hard_constraints": {},
+          "profile": {
+            "plant_experience": "experienced"
+          },
+          "type_weights": {
+            "plant_nerd": 5
+          },
+          "tag_weights": {
+            "collector": 2,
+            "trailing": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_travel",
+      "constraint_dimension": "travel",
+      "prompt": "How often is your suitcase out of the closet?",
+      "answers": [
+        {
+          "id": "a_travel_never",
+          "label": "Never. My couch has my shape.",
+          "emoji": "🛋️",
+          "visual": {
+            "description": "A well-loved couch with a permanent sit-spot, a suitcase boxed away in a closet.",
+            "alt": "Sagging favorite couch and a suitcase stored away in a closet."
+          },
+          "hard_constraints": {
+            "allowed_water_needs": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "long_absence_tip": false
+          },
+          "type_weights": {
+            "doting_parent": 1,
+            "cozy_homebody": 1
+          },
+          "tag_weights": {
+            "attention_lover": 1
+          }
+        },
+        {
+          "id": "a_travel_weekends",
+          "label": "A weekend away now and then.",
+          "emoji": "🎒",
+          "visual": {
+            "description": "A small backpack by the door and a plant left with a hopeful wave, keys in hand.",
+            "alt": "Person with keys and a weekend backpack waving goodbye to a plant by the door."
+          },
+          "hard_constraints": {
+            "allowed_water_needs": [
+              "low",
+              "medium"
+            ],
+            "long_absence_tip": false
+          },
+          "type_weights": {
+            "cozy_homebody": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_travel_weekly",
+          "label": "I'm gone a week at a time. Regularly.",
+          "emoji": "🧳",
+          "visual": {
+            "description": "A rolling suitcase mid-pack and a plant sitting independently on the sill, no sitter in sight.",
+            "alt": "Packed rolling suitcase and a plant left on the windowsill without a sitter."
+          },
+          "hard_constraints": {
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": false
+          },
+          "type_weights": {
+            "low_key_legend": 1
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 1
+          },
+          "v3_type_weights": {
+            "low_key_legend": 2
+          }
+        },
+        {
+          "id": "a_travel_nomad",
+          "label": "My passport has more stamps than my plants have leaves.",
+          "emoji": "✈️",
+          "visual": {
+            "description": "An open passport thick with stamps, a boarding pass, and one sturdy plant holding down an empty apartment.",
+            "alt": "Open stamped passport and boarding pass beside a single sturdy plant in an empty apartment."
+          },
+          "hard_constraints": {
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": true
+          },
+          "type_weights": {
+            "low_key_legend": 3
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 2,
+            "low_maintenance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_pets",
+      "constraint_dimension": "pets",
+      "prompt": "Who else is on the lease (officially or not)?",
+      "answers": [
+        {
+          "id": "a_pets_none",
+          "label": "Just me and my thoughts.",
+          "emoji": "🧍",
+          "visual": {
+            "description": "A quiet apartment with one pair of shoes by the door and no pet bowls in sight.",
+            "alt": "Quiet apartment with a single pair of shoes by the door and no pet bowls."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "tiny_curator": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_pets_cat",
+          "label": "A cat who thinks every leaf is a salad.",
+          "emoji": "🐈",
+          "visual": {
+            "description": "A cat mid-pounce toward a leafy plant, the owner gently intercepting.",
+            "alt": "Cat leaping toward a leafy plant while a person reaches in to redirect it."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_cats": true
+          },
+          "type_weights": {
+            "cozy_homebody": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_pets_dog",
+          "label": "A dog who 'tastes' everything first.",
+          "emoji": "🐕",
+          "visual": {
+            "description": "A cheerful dog sniffing a pot at nose height, soil already slightly disturbed.",
+            "alt": "Dog sniffing a potted plant at nose height with a little soil disturbed."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_dogs": true
+          },
+          "type_weights": {
+            "sun_worshipper": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_pets_zoo",
+          "label": "A full-on zoo. Cats, dogs, chaos.",
+          "emoji": "🦜",
+          "visual": {
+            "description": "A cat on the sofa, a dog on the rug, and a trailing plant just barely out of reach of both.",
+            "alt": "Cat on a sofa and dog on a rug in a lively room, a trailing plant kept just out of reach."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_cats": true,
+            "requires_non_toxic_dogs": true
+          },
+          "type_weights": {
+            "doting_parent": 1
+          },
+          "tag_weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q_kids",
+      "constraint_dimension": "kids",
+      "prompt": "Any tiny humans who put things in their mouths?",
+      "answers": [
+        {
+          "id": "a_kids_no",
+          "label": "Nope, everyone here chews with their mouth closed.",
+          "emoji": "🙅",
+          "visual": {
+            "description": "A calm adult-only living room, plants at an easy arm's reach, no toys on the floor.",
+            "alt": "Calm adult living room with plants within easy reach and no children's toys."
+          },
+          "hard_constraints": {},
+          "type_weights": {},
+          "tag_weights": {}
+        },
+        {
+          "id": "a_kids_yes",
+          "label": "Yes, and they're fast.",
+          "emoji": "🧒",
+          "visual": {
+            "description": "A small child mid-dash toward a low shelf of plants, a grown-up already in motion.",
+            "alt": "Young child running toward plants on a low shelf as an adult moves to intercept."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_humans": true
+          },
+          "type_weights": {
+            "doting_parent": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_kids_visit",
+          "label": "Only when the nieces and nephews raid the place.",
+          "emoji": "🍭",
+          "visual": {
+            "description": "A tote of toys dropped by the door and a visiting child eyeing a leaf, weekend-guest energy.",
+            "alt": "Tote of toys by the door and a visiting child looking closely at a plant leaf."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_humans": true
+          },
+          "type_weights": {},
+          "tag_weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q_place",
+      "constraint_dimension": "indoor_spot",
+      "prompt": "Where in your place does this plant get to live?",
+      "answers": [
+        {
+          "id": "a_place_sill",
+          "label": "A sunny windowsill. Prime real estate.",
+          "emoji": "🪟",
+          "visual": {
+            "description": "A bright indoor windowsill with a pot soaking up the view, sun catching the glass.",
+            "alt": "Bright indoor windowsill with a potted plant in the sun, city or sky visible outside."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "sun_worshipper": 4,
+            "bloom_chaser": 1
+          },
+          "tag_weights": {
+            "sun_lover": 1,
+            "compact": 1
+          },
+          "v3_type_weights": {
+            "sun_worshipper": 3
+          }
+        },
+        {
+          "id": "a_place_desk",
+          "label": "On my desk or a shelf, close at hand.",
+          "emoji": "🖥️",
+          "visual": {
+            "description": "A tidy desk or narrow shelf with one small plant beside a notebook and a lamp.",
+            "alt": "Small plant on a tidy desk or shelf beside a notebook and a lamp."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "tiny_curator": 2
+          },
+          "tag_weights": {
+            "compact": 1,
+            "sculptural": 1
+          }
+        },
+        {
+          "id": "a_place_floor",
+          "label": "A floor corner or stand. I'm going big.",
+          "emoji": "🪴",
+          "visual": {
+            "description": "A floor-standing plant in an indoor corner or on a plant stand, leaves reaching up into the room.",
+            "alt": "Floor-standing indoor plant in a corner or on a stand, leaves reaching upward."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "jungle_romantic": 2
+          },
+          "tag_weights": {
+            "statement_size": 2,
+            "lush": 1
+          }
+        },
+        {
+          "id": "a_place_hang",
+          "label": "Trailing off a bookcase or hanging in a corner.",
+          "emoji": "📚",
+          "visual": {
+            "description": "A trailing plant spilling from a high bookcase or hanging planter in a cozy indoor corner.",
+            "alt": "Trailing plant spilling from a bookcase or hanging planter in a cozy indoor corner."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "cozy_homebody": 2
+          },
+          "tag_weights": {
+            "trailing": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_space",
+      "constraint_dimension": "space",
+      "prompt": "Your square footage energy:",
+      "answers": [
+        {
+          "id": "a_space_shoebox",
+          "label": "Shoebox chic. Every inch is spoken for.",
+          "emoji": "📦",
+          "visual": {
+            "description": "A tiny room where a desk, a chair, and one small pot are carefully negotiated into place.",
+            "alt": "Tiny room with a desk, a chair, and one small potted plant carefully fitted in."
+          },
+          "hard_constraints": {
+            "max_size": "small"
+          },
+          "type_weights": {
+            "tiny_curator": 3
+          },
+          "tag_weights": {
+            "compact": 2,
+            "sculptural": 1
+          }
+        },
+        {
+          "id": "a_space_cozy",
+          "label": "Cozy, with room for one dramatic corner.",
+          "emoji": "🪴",
+          "visual": {
+            "description": "A modest room with a clearly claimed plant corner and a trailing vine starting to show off.",
+            "alt": "Modest room with a dedicated plant corner and a trailing vine."
+          },
+          "hard_constraints": {
+            "max_size": "medium"
+          },
+          "type_weights": {
+            "cozy_homebody": 1
+          },
+          "tag_weights": {
+            "trailing": 1
+          }
+        },
+        {
+          "id": "a_space_loft",
+          "label": "Loft life. My echo has an echo.",
+          "emoji": "🏛️",
+          "visual": {
+            "description": "A tall, roomy space with a floor-standing plant and plenty of empty air above it.",
+            "alt": "Tall roomy loft with a floor-standing plant and lots of open space above it."
+          },
+          "hard_constraints": {
+            "max_size": "large"
+          },
+          "type_weights": {
+            "jungle_romantic": 2
+          },
+          "tag_weights": {
+            "statement_size": 2,
+            "lush": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_air",
+      "constraint_dimension": "humidity",
+      "optional": true,
+      "prompt": "Lick your finger and hold it up. The air feels…",
+      "answers": [
+        {
+          "id": "a_air_dry",
+          "label": "Desert dry. My lips are cracked.",
+          "emoji": "🏜️",
+          "visual": {
+            "description": "A sunlit, dry room, a person dabbing chapped lips, no steam in sight.",
+            "alt": "Dry sunlit room with a person dabbing chapped lips and no steam in the air."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "low_key_legend": 1
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 1
+          },
+          "profile": {
+            "user_humidity": "low"
+          }
+        },
+        {
+          "id": "a_air_normal",
+          "label": "Normal? I've never thought about air.",
+          "emoji": "🤷",
+          "visual": {
+            "description": "An ordinary living room, a shrugged figure, nothing notably dry or steamy about the air.",
+            "alt": "Ordinary living room with a person shrugging, the air looking neither dry nor steamy."
+          },
+          "hard_constraints": {},
+          "type_weights": {},
+          "tag_weights": {},
+          "profile": {
+            "user_humidity": "average"
+          }
+        },
+        {
+          "id": "a_air_steamy",
+          "label": "Steamy. My hair has opinions.",
+          "emoji": "💦",
+          "visual": {
+            "description": "A steamed-up bathroom or a lush, humid corner, curly hair gaining volume in the air.",
+            "alt": "Steamy bathroom or humid corner where a person's hair is gaining volume."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "jungle_romantic": 3
+          },
+          "tag_weights": {
+            "humidity_lover": 2,
+            "lush": 1
+          },
+          "profile": {
+            "user_humidity": "high"
+          }
+        },
+        {
+          "id": "a_air_skip",
+          "label": "Skip, I'm not licking anything.",
+          "emoji": "⏭️",
+          "visual": {
+            "description": "A hand waving the question off, no weather or moisture cues in the frame.",
+            "alt": "A hand waving off the question, with no dryness or humidity cues shown."
+          },
+          "hard_constraints": {},
+          "type_weights": {},
+          "tag_weights": {},
+          "profile": {
+            "user_humidity": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_love",
+      "constraint_dimension": "care_style",
+      "prompt": "When you love something, you…",
+      "answers": [
+        {
+          "id": "a_love_smother",
+          "label": "Smother it. Daily check-ins. Pep talks.",
+          "emoji": "🥰",
+          "visual": {
+            "description": "Someone kneeling at plant level, talking to a leaf, a spray bottle already in hand.",
+            "alt": "Person kneeling and talking to a plant leaf, spray bottle in hand."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "doting_parent": 3
+          },
+          "tag_weights": {
+            "attention_lover": 2,
+            "flowering": 1
+          }
+        },
+        {
+          "id": "a_love_space",
+          "label": "Give it space. Love is trusting it'll be fine.",
+          "emoji": "🕊️",
+          "visual": {
+            "description": "A person leaving a room with a casual backwards wave, the plant looking perfectly unbothered.",
+            "alt": "Person leaving a room with a casual wave, the plant looking unbothered."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "low_key_legend": 2
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 1,
+            "low_maintenance": 1
+          }
+        },
+        {
+          "id": "a_love_show",
+          "label": "Show it off. Everyone needs to see it.",
+          "emoji": "📸",
+          "visual": {
+            "description": "Someone framing a dramatic plant in a phone camera, already angling for the best light.",
+            "alt": "Person photographing a dramatic plant, angling a phone to catch the best light."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "bloom_chaser": 3,
+            "jungle_romantic": 1,
+            "sun_worshipper": 1
+          },
+          "tag_weights": {
+            "statement_size": 1,
+            "flowering": 1
+          },
+          "v3_type_weights": {
+            "jungle_romantic": 1,
+            "sun_worshipper": 1
+          },
+          "v3_tag_weights": {
+            "statement_size": 1,
+            "flowering": 1
+          }
+        },
+        {
+          "id": "a_love_curate",
+          "label": "Arrange it just right. Aesthetics matter.",
+          "emoji": "📐",
+          "visual": {
+            "description": "A carefully styled shelf, one sculptural plant placed with exacting attention next to a single object.",
+            "alt": "Styled shelf with one sculptural plant placed carefully beside one decorative object."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "tiny_curator": 3
+          },
+          "tag_weights": {
+            "sculptural": 2,
+            "compact": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_weekend",
+      "constraint_dimension": "vibe",
+      "prompt": "Pick your ideal Saturday:",
+      "answers": [
+        {
+          "id": "a_wk_blanket",
+          "label": "Blanket, tea, and a show I've seen six times.",
+          "emoji": "🍵",
+          "visual": {
+            "description": "A person wrapped in a blanket with tea, a familiar show on, a leafy plant at the edge of the couch.",
+            "alt": "Person in a blanket with tea and a familiar show on, a leafy plant beside the couch."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "cozy_homebody": 3
+          },
+          "tag_weights": {
+            "low_light_tolerant": 1,
+            "trailing": 1
+          }
+        },
+        {
+          "id": "a_wk_market",
+          "label": "Farmers market, then brunch, then a nap.",
+          "emoji": "🧺",
+          "visual": {
+            "description": "A sunny market stall of flowers and produce, a basket on an arm, brunch plates waiting later.",
+            "alt": "Sunny farmers market stall of flowers and produce with a basket on someone's arm."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "bloom_chaser": 5,
+            "sun_worshipper": 1
+          },
+          "tag_weights": {
+            "flowering": 2,
+            "sun_lover": 1
+          },
+          "v3_type_weights": {
+            "sun_worshipper": 2
+          },
+          "v3_tag_weights": {
+            "flowering": 1,
+            "sun_lover": 1
+          }
+        },
+        {
+          "id": "a_wk_trip",
+          "label": "Spontaneous road trip. Tell no one.",
+          "emoji": "🚗",
+          "visual": {
+            "description": "A packed car at dawn, a handwritten note on the table, the highway starting to glow.",
+            "alt": "Packed car at dawn and a handwritten note on a table as the highway begins to glow."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "low_key_legend": 3
+          },
+          "tag_weights": {
+            "low_maintenance": 1,
+            "forgiving_of_neglect": 1
+          }
+        },
+        {
+          "id": "a_wk_jungle",
+          "label": "Getting lost in a botanical garden on purpose.",
+          "emoji": "🌺",
+          "visual": {
+            "description": "A person disappearing down a path into dense leaves and a burst of tropical color.",
+            "alt": "Person walking into a dense botanical-garden path with lush leaves and tropical color."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "jungle_romantic": 3
+          },
+          "tag_weights": {
+            "lush": 1,
+            "humidity_lover": 1
+          }
+        }
+      ]
+    }
+  ],
+  "question_changes_from_v3_1": {
+    "added": "q_experience (after q_time): 4 picture answers; personality weights + care-appetite step. Not a filter.",
+    "q_time": "No longer a hard filter (allowed_care_levels removed). Sets profile.care_appetite and type weights.",
+    "reweighted": {
+      "a_time_none": {
+        "v3": {
+          "low_key_legend": 3
+        },
+        "v4": {
+          "low_key_legend": 2
+        }
+      },
+      "a_time_lots": {
+        "v3": {
+          "doting_parent": 2,
+          "jungle_romantic": 1
+        },
+        "v4": {
+          "doting_parent": 2,
+          "plant_nerd": 2
+        }
+      },
+      "a_time_all": {
+        "v3": {
+          "doting_parent": 3
+        },
+        "v4": {
+          "doting_parent": 3,
+          "plant_nerd": 1
+        }
+      },
+      "a_travel_weekly": {
+        "v3": {
+          "low_key_legend": 2
+        },
+        "v4": {
+          "low_key_legend": 1
+        }
+      },
+      "a_place_sill": {
+        "v3": {
+          "sun_worshipper": 3
+        },
+        "v4": {
+          "sun_worshipper": 4,
+          "bloom_chaser": 1
+        }
+      },
+      "a_love_show": {
+        "v3": {
+          "jungle_romantic": 1,
+          "sun_worshipper": 1
+        },
+        "v4": {
+          "bloom_chaser": 3,
+          "jungle_romantic": 1,
+          "sun_worshipper": 1
+        }
+      },
+      "a_wk_market": {
+        "v3": {
+          "sun_worshipper": 2
+        },
+        "v4": {
+          "bloom_chaser": 5,
+          "sun_worshipper": 1
+        }
+      }
+    },
+    "unchanged": "Every hard-filter answer (light, travel, pets, kids, space) has byte-identical hard_constraints to v3.1 (tested). q_air stays optional with Skip."
+  },
+  "scoring": {
+    "step_0_combine_answers": "As v3.1 (v3-src/scorer.py::combine, imported). v4 then sets allowed_care_levels to all three levels (informational) and care_appetite = min(challenging, time_level + experience_step).",
+    "care_appetite": {
+      "by_time": {
+        "a_time_none": 0,
+        "a_time_some": 0,
+        "a_time_lots": 1,
+        "a_time_all": 2
+      },
+      "experience_step": {
+        "a_exp_new": 0,
+        "a_exp_some": 0,
+        "a_exp_fussy": 1,
+        "a_exp_propagate": 1
+      },
+      "levels": [
+        "easy",
+        "moderate",
+        "challenging"
+      ]
+    },
+    "step_1_result_type": {
+      "rule": "result_type = argmax(summed type_weights)",
+      "tie_break": "earliest in result_types array order",
+      "note": "The six type names are locked. The personality type never filters plants. It only names the shareable result and feeds TYPE_BONUS in soft scoring."
+    },
+    "step_2_hard_filters": {
+      "rule": "UNCHANGED byte-for-byte for indoor_only, light, travel (water_need), pets, kids, space: the v4 reference scorer calls the unmodified v3-src/scorer.py::fail_reasons (sha256 bb6dff54…2b83, asserted in tests). All still fail closed.",
+      "filters": [
+        {
+          "id": "indoor_only",
+          "test": "plant is an indoor houseplant (schema v2: indoor_outdoor === 'indoor'). Outdoor-only records are not in the launch file."
+        },
+        {
+          "id": "light",
+          "test": "intersection(plant.light, provided_light) is non-empty"
+        },
+        {
+          "id": "travel",
+          "test": "plant.water_need is in allowed_water_needs. water_need is required (low|medium|high), assigned from sourced qualitative language — never from an invented day count. water_interval_days is optional, informational, and MUST NOT be used by the matcher. Missing water_need fail-closes. Weekends allow low or medium; a week or longer allows low only. A two-week-or-longer trip still allows low-need plants (qualitative 'let soil dry out' does not license inventing a 14-day cutoff) and always adds a self-watering-pot or sitter tip."
+        },
+        {
+          "id": "pets",
+          "test": "pet_safety.cats and pet_safety.dogs must each be toxic|non_toxic (unsourced pet safety is never recommendable). Additionally, if requires_non_toxic_cats: cats === 'non_toxic'; if requires_non_toxic_dogs: dogs === 'non_toxic'."
+        },
+        {
+          "id": "kids",
+          "test": "if requires_non_toxic_humans: human_safety.humans === 'non_toxic'. Null = fail. Do not infer from pet_safety. Visiting kids DO trigger this filter."
+        },
+        {
+          "id": "space",
+          "test": "size_order(plant.space_class) <= size_order(max_size)"
+        }
+      ],
+      "care_level": "REMOVED as a fit filter. Replaced by a data check 'care_data': care_level must be easy|moderate|challenging, else the plant is excluded and listed in data_errors_excluded. care_data is never a limiting constraint and never an unlock tip."
+    },
+    "step_3_soft_score": {
+      "formula": "score = SUM of the top ANSWER_TAG_CAP answer-tag weights among the plant's matching tags + TYPE_AFFINITY * |plant tags ∩ result type plant_tags| + humidity_adjust (unchanged) + care_fit",
+      "ANSWER_TAG_CAP": 2,
+      "TYPE_AFFINITY": 3,
+      "care_fit_by_plant_minus_appetite": {
+        "-2": 0,
+        "-1": 1,
+        "0": 2,
+        "1": -1,
+        "2": -3
+      },
+      "removed": "EASY_BONUS (+2 for every easy plant)",
+      "water_need": "Still not a soft-score input."
+    },
+    "step_4_rank_and_tie_break": {
+      "when_status_ok": [
+        "score DESC",
+        "care distance from care_appetite ASC",
+        "space_class distance from the room answer ASC (shoebox=small, cozy=medium, loft=large)",
+        "mature_size.height_in_max ASC (missing last)",
+        "id ASC"
+      ],
+      "when_tough_room": [
+        "care distance from care_appetite ASC",
+        "height_in_max ASC",
+        "id ASC",
+        "soft score ignored; every eligible plant is shown"
+      ],
+      "deterministic": true
+    },
+    "step_5_result_set": {
+      "size": 5,
+      "show": "Shareable result-type card (name, blurb, character) + top 5 eligible plants, each with a sourced photo if present, a 'why it fits' line, care basics, and pet safety. Affiliate/FTC slots are owned by Affiliate & Compliance Ops, not this spec.",
+      "share_card_pick_names": 3,
+      "share_card_note": "The share card lists at most 3 pick common names, the type name, the one-liner, the character illustration, and the result URL. It never includes plant photos. The result page still shows the full eligible set (up to 5) with plant photos.",
+      "long_absence_tip": "If long_absence_tip is true, show on the result page (even when 5 low-need plants are returned): 'You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.'",
+      "share_card_includes_plant_photos": false,
+      "diversity_rule": "At most 2 picks from one botanical family. If that leaves fewer than 5, fill from the remaining eligible plants in rank order (family_cap_relaxed=true). Never pads with ineligible plants."
+    },
+    "step_6_fallback": {
+      "rule": "Tough room! unchanged (1-4 show exactly those plants + honest note; 0 shows type + character + tips + check-back line). Unlock tips: light, travel, space only.",
+      "check_back_line": "Check back — we're adding plants.",
+      "long_absence_tip": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
+      "unlock_tip_templates": {
+        "light": {
+          "singular": "A grow light or a brighter spot would open up {would_unlock} plant that already meets your other must-haves.",
+          "plural": "A grow light or a brighter spot would open up {would_unlock} plants that already meet your other must-haves."
+        },
+        "travel": {
+          "singular": "A self-watering pot would open up {would_unlock} plant that already meets your other must-haves.",
+          "plural": "A self-watering pot would open up {would_unlock} plants that already meet your other must-haves."
+        },
+        "space": {
+          "singular": "A bit more room would open up {would_unlock} plant that already meets your other must-haves.",
+          "plural": "A bit more room would open up {would_unlock} plants that already meet your other must-haves."
+        }
+      },
+      "eligible_count_templates": {
+        "only_n_handle_setup": {
+          "singular": "Only {eligible_count} plant on our list can safely handle this setup",
+          "plural": "Only {eligible_count} plants on our list can safely handle this setup"
+        },
+        "we_found_n_keep_up": {
+          "singular": "We found {eligible_count} plant that can safely keep up with how often you're away.",
+          "plural": "We found {eligible_count} plants that can safely keep up with how often you're away."
+        },
+        "only_n_pet_friendly": {
+          "singular": "Only {eligible_count} plant is safely pet-friendly for this home, and we're not going to pad the list.",
+          "plural": "Only {eligible_count} plants are safely pet-friendly for this home, and we're not going to pad the list."
+        }
+      }
+    },
+    "engineer_payload_additions": {
+      "picks": "REQUIRED array, same order as plants: {id, care_level (easy|moderate|challenging), care_label, care_badge, care_copy}",
+      "data_errors_excluded": "ids skipped for missing/invalid care_level (for logging, not shown to users)",
+      "family_cap_relaxed": "boolean",
+      "unchanged": "status, eligible_count, plants, top_plants, limiting_constraints (care_data never appears), unlock_hints, long_absence_tip"
+    }
+  },
+  "peace_lily": {
+    "v3_1": {
+      "paths_total": 589824,
+      "paths_where_hard_filters_exclude_it": 581632,
+      "exclusion_reason_sets_top": [
+        {
+          "reasons": [
+            "travel",
+            "pets",
+            "kids"
+          ],
+          "paths": 147456
+        },
+        {
+          "reasons": [
+            "travel",
+            "pets"
+          ],
+          "paths": 73728
+        },
+        {
+          "reasons": [
+            "travel",
+            "pets",
+            "kids",
+            "space"
+          ],
+          "paths": 73728
+        },
+        {
+          "reasons": [
+            "pets",
+            "kids"
+          ],
+          "paths": 49152
+        },
+        {
+          "reasons": [
+            "travel",
+            "kids"
+          ],
+          "paths": 49152
+        },
+        {
+          "reasons": [
+            "travel",
+            "pets",
+            "space"
+          ],
+          "paths": 36864
+        }
+      ],
+      "paths_where_it_is_eligible": 8192,
+      "rank_position_when_eligible (0=first; 10 means >=10)": {
+        "7": 103,
+        "8": 192,
+        "9": 438,
+        "10": 7459
+      },
+      "plant": {
+        "care_level": "easy",
+        "water_need": "high",
+        "pets": "toxic",
+        "kids": "toxic",
+        "space_class": "medium",
+        "height_in_max": 36,
+        "tags": [
+          "low_maintenance",
+          "low_light_tolerant"
+        ]
+      }
+    },
+    "why": "Mostly hard filters, correctly: it is toxic to pets and kids and high water, so it is excluded on 581,632 of 589,824 paths (98.6%). On the 8,192 paths where it is safe (never away, no pets, no kids, not shoebox) it loses on soft scoring: only 2 generic tags (low_maintenance, low_light_tolerant) and 36 inches tall, so smaller plants with the same or more tags win every tie (rank 8th or lower on all 8,192; 10th+ on 7,459).",
+    "should_it_show": "Yes, on those safe paths, especially for Cozy Homebody and Bloom Chaser. v4 room-size-fit tie-break shows it on 2496 of 2,359,296 paths (current catalog, official launch matching with gated types routed); the tag-audit what-if (flowering, lush) raises that to 3618.",
+    "should_it_show_correction": "The figures 2,838 (launch) and 5,655 (what-if) were stale: they came from a pre-final proposal enumeration that treated all 8 types as active, before D1 gating routed Bloom Chaser and Plant Nerd. Official launch matching is 2,496; the same what-if under launch matching is the v4_tag_audit_whatif count in results (confirmed by v4-src/run_all.py)."
+  },
+  "results": {
+    "launch_current_catalog": {
+      "description": "Official v4 launch matching: 6 live types, gated types routed, current 30-plant catalog, 2,359,296 paths.",
+      "paths": 2359296,
+      "coverage": {
+        "paths": 2359296,
+        "ge5": 1761280,
+        "from1to4": 598016,
+        "zero": 0,
+        "pct_ge5": 74.65,
+        "pct_from1to4": 25.35,
+        "pct_zero": 0.0
+      },
+      "mean_weighted_jaccard_live_pairs": 0.575,
+      "n_weighted_jaccard_live_pairs": 15,
+      "mean_weighted_jaccard_all_pairs": 0.319,
+      "n_weighted_jaccard_all_pairs_defined": 27,
+      "n_weighted_jaccard_all_pairs": 28,
+      "weighted_jaccard_mean_live_types": 0.575,
+      "weighted_jaccard_max_live_types": 0.739,
+      "top5_set_jaccard_mean_live_types": 0.657,
+      "top5_set_jaccard_max_live_types": 1.0,
+      "jaccard_notes": "mean_weighted_jaccard_live_pairs (15 pairs) is the launch variety number (0.575). mean_weighted_jaccard_all_pairs (0.319) is the unfiltered enumerate_v4.metrics mean: 27 defined of 28 pairs, including 12 live-inactive zeros (the remaining pair is the two inactive types, undefined). The activation rule does not use weighted Jaccard; it uses frequency-top-5 set Jaccard (signature_top5_jaccard) versus every other type.",
+      "never_shown": [],
+      "peace_lily_paths_shown": 2496,
+      "care_mix_of_shown_picks_pct": {
+        "easy": 95.01,
+        "moderate": 4.99
+      },
+      "crosscheck": {
+        "sampled_paths": 400,
+        "mismatches_vs_reference_run": 0
+      },
+      "per_type": {
+        "low_key_legend": {
+          "name": "The Low-Key Legend",
+          "share_of_paths_pct": 13.18,
+          "coverage_pct_5_1to4_0": [
+            66.18,
+            33.82,
+            0.0
+          ],
+          "max_share_plant": {
+            "id": "haworthiopsis-attenuata",
+            "name": "Zebra haworthia",
+            "pct": 96.05
+          },
+          "max_share_plant_on_choice_paths": {
+            "id": "haworthiopsis-attenuata",
+            "name": "Zebra haworthia",
+            "pct": 93.81
+          },
+          "distinct_plants_shown": 25,
+          "pct_paths_with_7_or_fewer_eligible": 77.88,
+          "top5_by_frequency": [
+            {
+              "id": "haworthiopsis-attenuata",
+              "name": "Zebra haworthia",
+              "pct": 96.05
+            },
+            {
+              "id": "emerald-ripple-peperomia",
+              "name": "Emerald ripple peperomia",
+              "pct": 84.15
+            },
+            {
+              "id": "haworthia-retusa",
+              "name": "Cushion aloe",
+              "pct": 74.9
+            },
+            {
+              "id": "cast-iron-plant",
+              "name": "Cast iron plant",
+              "pct": 68.43
+            },
+            {
+              "id": "burros-tail",
+              "name": "Burro's tail",
+              "pct": 51.94
+            }
+          ]
+        },
+        "jungle_romantic": {
+          "name": "The Jungle Romantic",
+          "share_of_paths_pct": 8.64,
+          "coverage_pct_5_1to4_0": [
+            82.75,
+            17.25,
+            0.0
+          ],
+          "max_share_plant": {
+            "id": "cast-iron-plant",
+            "name": "Cast iron plant",
+            "pct": 63.93
+          },
+          "max_share_plant_on_choice_paths": {
+            "id": "cast-iron-plant",
+            "name": "Cast iron plant",
+            "pct": 67.32
+          },
+          "distinct_plants_shown": 29,
+          "pct_paths_with_7_or_fewer_eligible": 55.58,
+          "top5_by_frequency": [
+            {
+              "id": "cast-iron-plant",
+              "name": "Cast iron plant",
+              "pct": 63.93
+            },
+            {
+              "id": "emerald-ripple-peperomia",
+              "name": "Emerald ripple peperomia",
+              "pct": 61.62
+            },
+            {
+              "id": "haworthiopsis-attenuata",
+              "name": "Zebra haworthia",
+              "pct": 58.45
+            },
+            {
+              "id": "haworthia-retusa",
+              "name": "Cushion aloe",
+              "pct": 56.87
+            },
+            {
+              "id": "burros-tail",
+              "name": "Burro's tail",
+              "pct": 46.14
+            }
+          ]
+        },
+        "sun_worshipper": {
+          "name": "The Sun Worshipper",
+          "share_of_paths_pct": 27.31,
+          "coverage_pct_5_1to4_0": [
+            76.99,
+            23.01,
+            0.0
+          ],
+          "max_share_plant": {
+            "id": "emerald-ripple-peperomia",
+            "name": "Emerald ripple peperomia",
+            "pct": 76.99
+          },
+          "max_share_plant_on_choice_paths": {
+            "id": "haworthia-retusa",
+            "name": "Cushion aloe",
+            "pct": 77.37
+          },
+          "distinct_plants_shown": 30,
+          "pct_paths_with_7_or_fewer_eligible": 60.15,
+          "top5_by_frequency": [
+            {
+              "id": "emerald-ripple-peperomia",
+              "name": "Emerald ripple peperomia",
+              "pct": 76.99
+            },
+            {
+              "id": "haworthiopsis-attenuata",
+              "name": "Zebra haworthia",
+              "pct": 71.31
+            },
+            {
+              "id": "haworthia-retusa",
+              "name": "Cushion aloe",
+              "pct": 70.45
+            },
+            {
+              "id": "cast-iron-plant",
+              "name": "Cast iron plant",
+              "pct": 53.95
+            },
+            {
+              "id": "burros-tail",
+              "name": "Burro's tail",
+              "pct": 53.72
+            }
+          ]
+        },
+        "cozy_homebody": {
+          "name": "The Cozy Homebody",
+          "share_of_paths_pct": 9.56,
+          "coverage_pct_5_1to4_0": [
+            75.8,
+            24.2,
+            0.0
+          ],
+          "max_share_plant": {
+            "id": "emerald-ripple-peperomia",
+            "name": "Emerald ripple peperomia",
+            "pct": 89.75
+          },
+          "max_share_plant_on_choice_paths": {
+            "id": "emerald-ripple-peperomia",
+            "name": "Emerald ripple peperomia",
+            "pct": 85.24
+          },
+          "distinct_plants_shown": 27,
+          "pct_paths_with_7_or_fewer_eligible": 56.85,
+          "top5_by_frequency": [
+            {
+              "id": "emerald-ripple-peperomia",
+              "name": "Emerald ripple peperomia",
+              "pct": 89.75
+            },
+            {
+              "id": "haworthiopsis-attenuata",
+              "name": "Zebra haworthia",
+              "pct": 88.02
+            },
+            {
+              "id": "cast-iron-plant",
+              "name": "Cast iron plant",
+              "pct": 71.5
+            },
+            {
+              "id": "baby-rubber-plant",
+              "name": "Baby rubber plant",
+              "pct": 47.08
+            },
+            {
+              "id": "red-edged-peperomia",
+              "name": "Red-edged peperomia",
+              "pct": 46.1
+            }
+          ]
+        },
+        "tiny_curator": {
+          "name": "The Tiny Curator",
+          "share_of_paths_pct": 4.95,
+          "coverage_pct_5_1to4_0": [
+            56.87,
+            43.13,
+            0.0
+          ],
+          "max_share_plant": {
+            "id": "emerald-ripple-peperomia",
+            "name": "Emerald ripple peperomia",
+            "pct": 97.67
+          },
+          "max_share_plant_on_choice_paths": {
+            "id": "emerald-ripple-peperomia",
+            "name": "Emerald ripple peperomia",
+            "pct": 95.57
+          },
+          "distinct_plants_shown": 25,
+          "pct_paths_with_7_or_fewer_eligible": 72.69,
+          "top5_by_frequency": [
+            {
+              "id": "emerald-ripple-peperomia",
+              "name": "Emerald ripple peperomia",
+              "pct": 97.67
+            },
+            {
+              "id": "haworthia-retusa",
+              "name": "Cushion aloe",
+              "pct": 80.53
+            },
+            {
+              "id": "haworthiopsis-attenuata",
+              "name": "Zebra haworthia",
+              "pct": 77.35
+            },
+            {
+              "id": "red-edged-peperomia",
+              "name": "Red-edged peperomia",
+              "pct": 54.96
+            },
+            {
+              "id": "watermelon-peperomia",
+              "name": "Watermelon peperomia",
+              "pct": 33.08
+            }
+          ]
+        },
+        "doting_parent": {
+          "name": "The Helicopter Plant Parent",
+          "share_of_paths_pct": 36.36,
+          "coverage_pct_5_1to4_0": [
+            76.16,
+            23.84,
+            0.0
+          ],
+          "max_share_plant": {
+            "id": "emerald-ripple-peperomia",
+            "name": "Emerald ripple peperomia",
+            "pct": 68.57
+          },
+          "max_share_plant_on_choice_paths": {
+            "id": "haworthia-retusa",
+            "name": "Cushion aloe",
+            "pct": 57.29
+          },
+          "distinct_plants_shown": 30,
+          "pct_paths_with_7_or_fewer_eligible": 58.05,
+          "top5_by_frequency": [
+            {
+              "id": "emerald-ripple-peperomia",
+              "name": "Emerald ripple peperomia",
+              "pct": 68.57
+            },
+            {
+              "id": "haworthiopsis-attenuata",
+              "name": "Zebra haworthia",
+              "pct": 66.48
+            },
+            {
+              "id": "haworthia-retusa",
+              "name": "Cushion aloe",
+              "pct": 53.12
+            },
+            {
+              "id": "cast-iron-plant",
+              "name": "Cast iron plant",
+              "pct": 48.97
+            },
+            {
+              "id": "burros-tail",
+              "name": "Burro's tail",
+              "pct": 37.4
+            }
+          ]
+        },
+        "bloom_chaser": {
+          "name": "The Bloom Chaser",
+          "share_of_paths_pct": 0.0,
+          "live": false,
+          "note": "Inactive on this catalog; weights routed to fallback. Not assigned as result_type."
+        },
+        "plant_nerd": {
+          "name": "The Plant Nerd",
+          "share_of_paths_pct": 0.0,
+          "live": false,
+          "note": "Inactive on this catalog; weights routed to fallback. Not assigned as result_type."
+        }
+      },
+      "note_on_type_shares": "Helicopter Plant Parent is 36.36% of paths and Sun Worshipper 27.31% because inactive Plant Nerd and Bloom Chaser weights are routed to them. This is expected launch behavior and will rebalance when those types activate."
+    },
+    "diagnostic_all_eight_active": {
+      "description": "Diagnostic only (force_all_live). Used to measure the activation rule (frequency-top-5 Jaccard vs every other type, not weighted Jaccard). Not launch matching.",
+      "coverage": {
+        "paths": 2359296,
+        "ge5": 1761280,
+        "from1to4": 598016,
+        "zero": 0,
+        "pct_ge5": 74.65,
+        "pct_from1to4": 25.35,
+        "pct_zero": 0.0
+      },
+      "weighted_jaccard_mean_original_six": 0.555,
+      "mean_weighted_jaccard_live_pairs": 0.555,
+      "mean_weighted_jaccard_all_pairs": 0.621,
+      "bloom_chaser_max_top5_jaccard": 1.0,
+      "plant_nerd_max_top5_jaccard": 1.0,
+      "per_type_shares_pct": {
+        "low_key_legend": 21.4,
+        "jungle_romantic": 15.92,
+        "sun_worshipper": 8.15,
+        "cozy_homebody": 16.73,
+        "tiny_curator": 9.74,
+        "doting_parent": 11.59,
+        "bloom_chaser": 8.67,
+        "plant_nerd": 7.81
+      }
+    },
+    "challenging_plants": {
+      "description": "Same v4 scoring, catalog plus 6 synthetic challenging fixtures (test-only). Coverage unchanged at 74.65/25.35/0. Hard filters do not relax. See variety_report.json scenario v4_challenging_included.",
+      "coverage": {
+        "paths": 2359296,
+        "ge5": 1761280,
+        "from1to4": 598016,
+        "zero": 0,
+        "pct_ge5": 74.65,
+        "pct_from1to4": 25.35,
+        "pct_zero": 0.0
+      },
+      "pct_paths_with_any_challenging_pick_when_all_eight_active": 25.35,
+      "care_mix_of_shown_picks_pct_when_all_eight_active": {
+        "challenging": 8.86,
+        "easy": 87.66,
+        "moderate": 3.49
+      }
+    }
+  },
+  "copy_rewrites_applied": [
+    {
+      "where": "quiz-spec product.hook (v3.1 json)",
+      "old": "A fun 'which plant are you' personality result plus practical, easy-care indoor plant picks.",
+      "new": "A fun 'which plant are you' personality result plus practical indoor plant picks, each labeled easy, moderate or challenging."
+    },
+    {
+      "where": "quiz-spec product.audience (v3.1 json)",
+      "old": "Plant-care beginners. Picks lean easy-care and forgiving. Challenging plants are never recommended at launch.",
+      "new": "Anyone with an indoor spot, from zero-plant newcomers to propagation-jar people. Easy, moderate and challenging plants share one pool; every pick shows its care level."
+    },
+    {
+      "where": "quiz-spec.v3.1.md line 3 (Product)",
+      "old": "a fun \"which plant are you\" result plus practical, easy-care **indoor** plant picks for beginners.",
+      "new": "a fun \"which plant are you\" result plus practical **indoor** plant picks, each labeled with its care level."
+    },
+    {
+      "where": "scoring.launch_catalog_policy.challenging_plants",
+      "old": "Never recommended. allowed_care_levels never includes challenging.",
+      "new": "Recommended like any other plant when the room fits. Every pick carries a care_level label. Missing care_level = data error, not shown."
+    },
+    {
+      "where": "scoring.launch_catalog_policy.easy_care_bias",
+      "old": "Soft score adds EASY_BONUS (2) when care_level==='easy' so picks lean forgiving, without relaxing hard filters.",
+      "new": "Removed. Replaced by care_fit: plants near the care appetite the user described (chore time + track record) score higher; no level is favored by default."
+    },
+    {
+      "where": "wording.plain_words.care_level",
+      "old": "you're looking for something very low-maintenance",
+      "new": "RETIRED (care level is no longer a filter, so it can never be a limiting constraint)."
+    },
+    {
+      "where": "wording.unlock_tip_templates.care_level",
+      "old": "A little more weekly care time would open up {would_unlock} plants that already meet your other must-haves.",
+      "new": "RETIRED (no care filter left to unlock). Unlock tips are light, travel, space only."
+    },
+    {
+      "where": "fallback wording.required_elements (unlock suggestions list)",
+      "old": "grow light or brighter spot, more care time, self-watering pot, more space",
+      "new": "grow light or brighter spot, self-watering pot, more space"
+    },
+    {
+      "where": "example descriptions (ex_cat_cave_weekly, preview_cat_cave_stayhome)",
+      "old": "easy-care only",
+      "new": "low on chore time"
+    },
+    {
+      "where": "q_experience a_exp_new (draft answer, never shipped)",
+      "old": "Clean slate. This quiz is my first plant.",
+      "new": "Clean slate. Zero plants, zero regrets."
+    },
+    {
+      "where": "plant-schema.v2.json care_level.description + plant-schema.v2.md care_level row (schema owner: Quiz Designer; data: Curator)",
+      "old": "Sourced difficulty. Launch matching never recommends challenging. Null is not allowed. / Launch never recommends challenging",
+      "new": "care_level is required (easy / moderate / challenging); all three are recommendable and shown as a label; a missing value excludes the record from display."
+    }
+  ],
+  "copy_left_for_seo_content_editor": [
+    {
+      "where": "plantidote-docs/plant-picks-by-personality.md 'How picks work' (owner: SEO & Content Editor — flag only, not edited)",
+      "old": "how much space and care time you have. Any plant that doesn't safely meet those must-haves is out.",
+      "new": "Suggested: 'how much light and space you have, and whether pets, visiting kids or long trips are in the picture. Care time no longer rules a plant out; every pick shows its care level instead.'"
+    }
+  ],
+  "validation": {
+    "golden_expected_results": "v4-src/expected_v4.json",
+    "runners": [
+      "python3 v4-src/validate_invariants_v4.py",
+      "python3 v4-src/fallback_tests_v4.py",
+      "python3 v4-src/check_activation.py",
+      "python3 v4-src/build_expected_v4.py"
+    ],
+    "v3_1_suites_still_pass_and_must_not_be_edited": [
+      "v3-src/fallback_tests.py",
+      "v3-src/validate_invariants.py"
+    ]
+  }
+}

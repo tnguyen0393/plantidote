@@ -34,6 +34,10 @@ export function characterSrc(slug: string): string {
   return `/art/characters/char_${slug}.png`;
 }
 
+export function isLiveType(type: { id: string; live?: boolean }): boolean {
+  return type.live !== false && Object.prototype.hasOwnProperty.call(TYPE_SLUGS, type.id);
+}
+
 export type AnswerArt = { file: string; alt: string };
 
 /**

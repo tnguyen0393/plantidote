@@ -20,8 +20,10 @@ function readJson(rel: string) {
   return JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
 }
 
-const questions = readJson("src/data/questions.json");
-const types = readJson("src/data/types.json") as TypeRecord[];
+// v3.1 golden cases and the challenging-plant exclusion stay on the v3 module.
+// Runtime questions and types are spec v4 and are not what this file scores.
+const questions = readJson("reference/python/questions.json");
+const types = readJson("reference/python/types.json") as TypeRecord[];
 const fixtures = readJson("src/data/fixtures.json") as PlantRecord[];
 const emptyPath = readJson("reference/python/fixtures_empty_path.json") as PlantRecord[];
 const expected = readJson("tests/expected.json") as {
@@ -69,7 +71,7 @@ test("partial fixture note states the honest count and does not drop safety", ()
   assert.doesNotMatch(note, /re-answer|ignore your pet/i);
 });
 
-test("challenging plants stay out of quiz results", () => {
+test("v3.1 scorer still excludes challenging plants", () => {
   const challenging = ["gloxinia", "babys-tears", "string-of-pearls"];
   const permissive = [
     "a_light_direct",
@@ -354,13 +356,15 @@ test("text on type accents and site colors clears WCAG AA", () => {
   }
 });
 
-test("v4 art is staged outside the v3.1 quiz", () => {
+test("v4 art is on the site and the two new types stay inactive", () => {
   assert.equal(TYPE_SLUGS.bloom_chaser, undefined);
   assert.equal(TYPE_SLUGS.plant_nerd, undefined);
-  assert.equal(types.some((type) => type.id === "bloom_chaser" || type.id === "plant_nerd"), false);
+  const runtimeTypes = readJson("src/data/types.json") as { id: string; live?: boolean }[];
+  for (const id of ["bloom_chaser", "plant_nerd"]) {
+    assert.equal(runtimeTypes.find((type) => type.id === id)?.live, false);
+  }
   const questionsText = fs.readFileSync(path.join(root, "src/data/questions.json"), "utf8");
-  assert.equal(questionsText.includes("q_experience"), false);
-  assert.equal(questionsText.includes("a_exp_"), false);
+  assert.equal(questionsText.includes("q_experience"), true);
 
   const art = readJson("src/data/art-types.json") as Record<
     string,

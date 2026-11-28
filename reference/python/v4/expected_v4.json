@@ -1,0 +1,1717 @@
+{
+  "spec_version": "4.0.0",
+  "purpose": "Golden expected results for Quiz Site Engineer to port as tests. Production matching uses result_types[].live (Bloom Chaser and Plant Nerd are inactive on the current catalog). force_all_live is diagnostic only.",
+  "activation": {
+    "rule": "A gated type goes live only when its frequency-top-5 plant set has Jaccard overlap ≤ 0.75 with every other type in the 8-type set, measured on a diagnostic full enumeration that treats all 8 types as active. While inactive, its type weights are added to fallback_while_inactive and it is excluded from result_type argmax.",
+    "metric": "signature_top5_jaccard",
+    "threshold": 0.75,
+    "catalog": "plants.json (30 indoor records, 0 challenging)",
+    "diagnostic_scenario": "v4_challenging_excluded in results/variety_report.json (all 8 types treated as active)",
+    "signatures": {
+      "low_key_legend": [
+        "haworthiopsis-attenuata",
+        "emerald-ripple-peperomia",
+        "haworthia-retusa",
+        "cast-iron-plant",
+        "burros-tail"
+      ],
+      "jungle_romantic": [
+        "emerald-ripple-peperomia",
+        "cast-iron-plant",
+        "haworthiopsis-attenuata",
+        "haworthia-retusa",
+        "burros-tail"
+      ],
+      "sun_worshipper": [
+        "haworthia-retusa",
+        "emerald-ripple-peperomia",
+        "haworthiopsis-attenuata",
+        "burros-tail",
+        "cast-iron-plant"
+      ],
+      "cozy_homebody": [
+        "emerald-ripple-peperomia",
+        "haworthiopsis-attenuata",
+        "cast-iron-plant",
+        "baby-rubber-plant",
+        "red-edged-peperomia"
+      ],
+      "tiny_curator": [
+        "emerald-ripple-peperomia",
+        "haworthia-retusa",
+        "haworthiopsis-attenuata",
+        "red-edged-peperomia",
+        "watermelon-peperomia"
+      ],
+      "doting_parent": [
+        "emerald-ripple-peperomia",
+        "haworthiopsis-attenuata",
+        "haworthia-retusa",
+        "cast-iron-plant",
+        "burros-tail"
+      ],
+      "bloom_chaser": [
+        "emerald-ripple-peperomia",
+        "haworthiopsis-attenuata",
+        "haworthia-retusa",
+        "cast-iron-plant",
+        "burros-tail"
+      ],
+      "plant_nerd": [
+        "emerald-ripple-peperomia",
+        "haworthiopsis-attenuata",
+        "haworthia-retusa",
+        "cast-iron-plant",
+        "burros-tail"
+      ]
+    },
+    "evaluation": {
+      "bloom_chaser": {
+        "id": "bloom_chaser",
+        "meets_rule": false,
+        "live_if_applied": false,
+        "fallback_while_inactive": "sun_worshipper",
+        "jaccard_vs_every_other_type": {
+          "low_key_legend": 1.0,
+          "jungle_romantic": 1.0,
+          "sun_worshipper": 1.0,
+          "cozy_homebody": 0.429,
+          "tiny_curator": 0.429,
+          "doting_parent": 1.0,
+          "plant_nerd": 1.0
+        },
+        "blocking_pairs": [
+          {
+            "other": "low_key_legend",
+            "jaccard": 1.0
+          },
+          {
+            "other": "jungle_romantic",
+            "jaccard": 1.0
+          },
+          {
+            "other": "sun_worshipper",
+            "jaccard": 1.0
+          },
+          {
+            "other": "doting_parent",
+            "jaccard": 1.0
+          },
+          {
+            "other": "plant_nerd",
+            "jaccard": 1.0
+          }
+        ],
+        "max_jaccard": 1.0
+      },
+      "plant_nerd": {
+        "id": "plant_nerd",
+        "meets_rule": false,
+        "live_if_applied": false,
+        "fallback_while_inactive": "doting_parent",
+        "jaccard_vs_every_other_type": {
+          "low_key_legend": 1.0,
+          "jungle_romantic": 1.0,
+          "sun_worshipper": 1.0,
+          "cozy_homebody": 0.429,
+          "tiny_curator": 0.429,
+          "doting_parent": 1.0,
+          "bloom_chaser": 1.0
+        },
+        "blocking_pairs": [
+          {
+            "other": "low_key_legend",
+            "jaccard": 1.0
+          },
+          {
+            "other": "jungle_romantic",
+            "jaccard": 1.0
+          },
+          {
+            "other": "sun_worshipper",
+            "jaccard": 1.0
+          },
+          {
+            "other": "doting_parent",
+            "jaccard": 1.0
+          },
+          {
+            "other": "bloom_chaser",
+            "jaccard": 1.0
+          }
+        ],
+        "max_jaccard": 1.0
+      }
+    },
+    "pairwise_jaccard": {
+      "low_key_legend|jungle_romantic": 1.0,
+      "low_key_legend|sun_worshipper": 1.0,
+      "low_key_legend|cozy_homebody": 0.429,
+      "low_key_legend|tiny_curator": 0.429,
+      "low_key_legend|doting_parent": 1.0,
+      "low_key_legend|bloom_chaser": 1.0,
+      "low_key_legend|plant_nerd": 1.0,
+      "jungle_romantic|sun_worshipper": 1.0,
+      "jungle_romantic|cozy_homebody": 0.429,
+      "jungle_romantic|tiny_curator": 0.429,
+      "jungle_romantic|doting_parent": 1.0,
+      "jungle_romantic|bloom_chaser": 1.0,
+      "jungle_romantic|plant_nerd": 1.0,
+      "sun_worshipper|cozy_homebody": 0.429,
+      "sun_worshipper|tiny_curator": 0.429,
+      "sun_worshipper|doting_parent": 1.0,
+      "sun_worshipper|bloom_chaser": 1.0,
+      "sun_worshipper|plant_nerd": 1.0,
+      "cozy_homebody|tiny_curator": 0.429,
+      "cozy_homebody|doting_parent": 0.429,
+      "cozy_homebody|bloom_chaser": 0.429,
+      "cozy_homebody|plant_nerd": 0.429,
+      "tiny_curator|doting_parent": 0.429,
+      "tiny_curator|bloom_chaser": 0.429,
+      "tiny_curator|plant_nerd": 0.429,
+      "doting_parent|bloom_chaser": 1.0,
+      "doting_parent|plant_nerd": 1.0,
+      "bloom_chaser|plant_nerd": 1.0
+    },
+    "launch_live_ids": [
+      "low_key_legend",
+      "jungle_romantic",
+      "sun_worshipper",
+      "cozy_homebody",
+      "tiny_curator",
+      "doting_parent"
+    ],
+    "currently_inactive": {
+      "bloom_chaser": {
+        "fallback": "sun_worshipper",
+        "max_jaccard": 1.0,
+        "meets_rule": false,
+        "blocking_pairs": [
+          {
+            "other": "low_key_legend",
+            "jaccard": 1.0
+          },
+          {
+            "other": "jungle_romantic",
+            "jaccard": 1.0
+          },
+          {
+            "other": "sun_worshipper",
+            "jaccard": 1.0
+          },
+          {
+            "other": "doting_parent",
+            "jaccard": 1.0
+          },
+          {
+            "other": "plant_nerd",
+            "jaccard": 1.0
+          }
+        ]
+      },
+      "plant_nerd": {
+        "fallback": "doting_parent",
+        "max_jaccard": 1.0,
+        "meets_rule": false,
+        "blocking_pairs": [
+          {
+            "other": "low_key_legend",
+            "jaccard": 1.0
+          },
+          {
+            "other": "jungle_romantic",
+            "jaccard": 1.0
+          },
+          {
+            "other": "sun_worshipper",
+            "jaccard": 1.0
+          },
+          {
+            "other": "doting_parent",
+            "jaccard": 1.0
+          },
+          {
+            "other": "bloom_chaser",
+            "jaccard": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "care_labels": {
+    "easy": {
+      "label": "Easy care",
+      "badge": "🟢",
+      "copy": "Shrugs off a missed watering. Low drama, high chill."
+    },
+    "moderate": {
+      "label": "Moderate care",
+      "badge": "🟡",
+      "copy": "Likes a routine and a little attention. Not needy, just notices."
+    },
+    "challenging": {
+      "label": "Challenging care",
+      "badge": "🔴",
+      "copy": "A project plant. Gorgeous payoff, but it notices when you slack."
+    }
+  },
+  "cases": [
+    {
+      "id": "ex_tough_room_partial_nomad",
+      "description": "Full fixtures; cave light, week-plus travel, cat, visiting kids, shoebox desk. Expects 1 plant (fixture_a) and unlock hints.",
+      "answers": [
+        "a_light_cave",
+        "a_time_some",
+        "a_exp_new",
+        "a_travel_nomad",
+        "a_pets_cat",
+        "a_kids_visit",
+        "a_place_desk",
+        "a_space_shoebox",
+        "a_air_normal",
+        "a_love_curate",
+        "a_wk_blanket"
+      ],
+      "catalog": "fixtures",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "tiny_curator",
+        "type_weights": {
+          "low_key_legend": 4,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 7,
+          "tiny_curator": 8,
+          "doting_parent": 2,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 4,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 7,
+          "tiny_curator": 8,
+          "doting_parent": 2,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "tough_room_partial",
+        "eligible_count": 1,
+        "plants": [
+          "fixture_a"
+        ],
+        "top_plants": [
+          "fixture_a"
+        ],
+        "picks": [
+          {
+            "id": "fixture_a",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "kids",
+            "excluded_count": 2,
+            "plain_words": "kids (including visitors) might be around the plants"
+          }
+        ],
+        "long_absence_tip": true,
+        "long_absence_tip_message": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
+        "care_appetite": "easy"
+      }
+    },
+    {
+      "id": "ex_tough_room_empty",
+      "description": "Same answers on fixtures minus fixture_a. Empty state with type + hints + long-absence tip.",
+      "answers": [
+        "a_light_cave",
+        "a_time_some",
+        "a_exp_new",
+        "a_travel_nomad",
+        "a_pets_cat",
+        "a_kids_visit",
+        "a_place_desk",
+        "a_space_shoebox",
+        "a_air_normal",
+        "a_love_curate",
+        "a_wk_blanket"
+      ],
+      "catalog": "fixtures_empty_path",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "tiny_curator",
+        "type_weights": {
+          "low_key_legend": 4,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 7,
+          "tiny_curator": 8,
+          "doting_parent": 2,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 4,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 7,
+          "tiny_curator": 8,
+          "doting_parent": 2,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "tough_room_empty",
+        "eligible_count": 0,
+        "plants": [],
+        "top_plants": [],
+        "picks": [],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "kids",
+            "excluded_count": 2,
+            "plain_words": "kids (including visitors) might be around the plants"
+          }
+        ],
+        "long_absence_tip": true,
+        "long_absence_tip_message": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
+        "care_appetite": "easy"
+      }
+    },
+    {
+      "id": "ex_partial_tight",
+      "description": "Cave, no chore time, weekly travel, zoo + kids, shoebox.",
+      "answers": [
+        "a_light_cave",
+        "a_time_none",
+        "a_exp_new",
+        "a_travel_weekly",
+        "a_pets_zoo",
+        "a_kids_yes",
+        "a_place_desk",
+        "a_space_shoebox",
+        "a_air_skip",
+        "a_love_curate",
+        "a_wk_blanket"
+      ],
+      "catalog": "fixtures",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "tiny_curator",
+        "type_weights": {
+          "low_key_legend": 3,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 5,
+          "tiny_curator": 8,
+          "doting_parent": 4,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 3,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 5,
+          "tiny_curator": 8,
+          "doting_parent": 4,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "tough_room_partial",
+        "eligible_count": 1,
+        "plants": [
+          "fixture_a"
+        ],
+        "top_plants": [
+          "fixture_a"
+        ],
+        "picks": [
+          {
+            "id": "fixture_a",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "kids",
+            "excluded_count": 2,
+            "plain_words": "kids (including visitors) might be around the plants"
+          }
+        ],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "easy"
+      }
+    },
+    {
+      "id": "ex_pet_path_no_safety_hints",
+      "description": "Cat, cave, weekly travel, shoebox. Unlock hints must not mention pets or kids.",
+      "answers": [
+        "a_light_cave",
+        "a_time_none",
+        "a_exp_some",
+        "a_travel_weekly",
+        "a_pets_cat",
+        "a_kids_no",
+        "a_place_desk",
+        "a_space_shoebox",
+        "a_air_dry",
+        "a_love_space",
+        "a_wk_trip"
+      ],
+      "catalog": "fixtures",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "low_key_legend",
+        "type_weights": {
+          "low_key_legend": 9,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 4,
+          "tiny_curator": 5,
+          "doting_parent": 0,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 9,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 4,
+          "tiny_curator": 5,
+          "doting_parent": 0,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "tough_room_partial",
+        "eligible_count": 1,
+        "plants": [
+          "fixture_a"
+        ],
+        "top_plants": [
+          "fixture_a"
+        ],
+        "picks": [
+          {
+            "id": "fixture_a",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          }
+        ],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "easy"
+      }
+    },
+    {
+      "id": "ex_sunny_ok",
+      "description": "Full sun, lots of time, stays home, no pets/kids, sill, loft. status=ok, 5 picks, no unlock hints, care labels present.",
+      "answers": [
+        "a_light_direct",
+        "a_time_all",
+        "a_exp_propagate",
+        "a_travel_never",
+        "a_pets_none",
+        "a_kids_no",
+        "a_place_sill",
+        "a_space_loft",
+        "a_air_normal",
+        "a_love_smother",
+        "a_wk_market"
+      ],
+      "catalog": "fixtures",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "sun_worshipper",
+        "type_weights": {
+          "low_key_legend": 0,
+          "jungle_romantic": 2,
+          "sun_worshipper": 14,
+          "cozy_homebody": 1,
+          "tiny_curator": 1,
+          "doting_parent": 13,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 0,
+          "jungle_romantic": 2,
+          "sun_worshipper": 8,
+          "cozy_homebody": 1,
+          "tiny_curator": 1,
+          "doting_parent": 7,
+          "bloom_chaser": 6,
+          "plant_nerd": 6
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "ok",
+        "eligible_count": 10,
+        "plants": [
+          "fixture_g",
+          "fixture_e",
+          "fixture_f",
+          "fixture_d",
+          "fixture_b"
+        ],
+        "top_plants": [
+          "fixture_g",
+          "fixture_e",
+          "fixture_f",
+          "fixture_d",
+          "fixture_b"
+        ],
+        "picks": [
+          {
+            "id": "fixture_g",
+            "care_level": "moderate",
+            "care_label": "Moderate care",
+            "care_badge": "🟡",
+            "care_copy": "Likes a routine and a little attention. Not needy, just notices."
+          },
+          {
+            "id": "fixture_e",
+            "care_level": "moderate",
+            "care_label": "Moderate care",
+            "care_badge": "🟡",
+            "care_copy": "Likes a routine and a little attention. Not needy, just notices."
+          },
+          {
+            "id": "fixture_f",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "fixture_d",
+            "care_level": "moderate",
+            "care_label": "Moderate care",
+            "care_badge": "🟡",
+            "care_copy": "Likes a routine and a little attention. Not needy, just notices."
+          },
+          {
+            "id": "fixture_b",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [],
+        "limiting_constraints": [],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "challenging"
+      }
+    },
+    {
+      "id": "preview_tight_nomad_shoebox_pets_kids",
+      "description": "Same tight path on the current 30-plant catalog: tough_room_partial with 3 plants.",
+      "answers": [
+        "a_light_cave",
+        "a_time_some",
+        "a_exp_new",
+        "a_travel_nomad",
+        "a_pets_cat",
+        "a_kids_visit",
+        "a_place_desk",
+        "a_space_shoebox",
+        "a_air_normal",
+        "a_love_curate",
+        "a_wk_blanket"
+      ],
+      "catalog": "plants",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "tiny_curator",
+        "type_weights": {
+          "low_key_legend": 4,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 7,
+          "tiny_curator": 8,
+          "doting_parent": 2,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 4,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 7,
+          "tiny_curator": 8,
+          "doting_parent": 2,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "tough_room_partial",
+        "eligible_count": 3,
+        "plants": [
+          "emerald-ripple-peperomia",
+          "haworthiopsis-attenuata",
+          "red-edged-peperomia"
+        ],
+        "top_plants": [
+          "emerald-ripple-peperomia",
+          "haworthiopsis-attenuata",
+          "red-edged-peperomia"
+        ],
+        "picks": [
+          {
+            "id": "emerald-ripple-peperomia",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "haworthiopsis-attenuata",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "red-edged-peperomia",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [
+          {
+            "filter": "travel",
+            "would_unlock": 4,
+            "tip_plain_words": "A self-watering pot would open up 4 plants that already meet your other must-haves."
+          },
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "travel",
+            "excluded_count": 20,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 14,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "space",
+            "excluded_count": 14,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "kids",
+            "excluded_count": 10,
+            "plain_words": "kids (including visitors) might be around the plants"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 10,
+            "plain_words": "you have a pet who might nibble"
+          }
+        ],
+        "long_absence_tip": true,
+        "long_absence_tip_message": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
+        "care_appetite": "easy"
+      }
+    },
+    {
+      "id": "ex_low_chore_challenging_labeled",
+      "description": "Barely-waters-myself user on catalog + synthetic challenging plants. Challenging plants may appear and must be labeled. Missing-care fixture is excluded.",
+      "answers": [
+        "a_light_bright",
+        "a_time_none",
+        "a_exp_some",
+        "a_travel_never",
+        "a_pets_none",
+        "a_kids_no",
+        "a_place_hang",
+        "a_space_cozy",
+        "a_air_steamy",
+        "a_love_space",
+        "a_wk_jungle"
+      ],
+      "catalog": "plants_plus_synthetic_challenging",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "jungle_romantic",
+        "type_weights": {
+          "low_key_legend": 4,
+          "jungle_romantic": 7,
+          "sun_worshipper": 0,
+          "cozy_homebody": 5,
+          "tiny_curator": 2,
+          "doting_parent": 1,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 4,
+          "jungle_romantic": 7,
+          "sun_worshipper": 0,
+          "cozy_homebody": 5,
+          "tiny_curator": 2,
+          "doting_parent": 1,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "ok",
+        "eligible_count": 29,
+        "plants": [
+          "synthetic-ch-elephant-ear",
+          "boston-fern",
+          "artillery-plant",
+          "prayer-plant",
+          "chinese-evergreen"
+        ],
+        "top_plants": [
+          "synthetic-ch-elephant-ear",
+          "boston-fern",
+          "artillery-plant",
+          "prayer-plant",
+          "chinese-evergreen"
+        ],
+        "picks": [
+          {
+            "id": "synthetic-ch-elephant-ear",
+            "care_level": "challenging",
+            "care_label": "Challenging care",
+            "care_badge": "🔴",
+            "care_copy": "A project plant. Gorgeous payoff, but it notices when you slack."
+          },
+          {
+            "id": "boston-fern",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "artillery-plant",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "prayer-plant",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "chinese-evergreen",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [
+          "synthetic-missing-care"
+        ],
+        "unlock_hints": [],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "light",
+            "excluded_count": 1,
+            "plain_words": "your place doesn't get much light"
+          }
+        ],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "easy"
+      }
+    },
+    {
+      "id": "activation_bloom_routed_to_sun",
+      "description": "A path whose raw winner is Bloom Chaser. Production routes it to Sun Worshipper.",
+      "answers": [
+        "a_light_bright",
+        "a_time_lots",
+        "a_exp_some",
+        "a_travel_never",
+        "a_pets_cat",
+        "a_kids_no",
+        "a_place_sill",
+        "a_space_cozy",
+        "a_air_normal",
+        "a_love_show",
+        "a_wk_market"
+      ],
+      "catalog": "plants",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "sun_worshipper",
+        "type_weights": {
+          "low_key_legend": 0,
+          "jungle_romantic": 2,
+          "sun_worshipper": 15,
+          "cozy_homebody": 4,
+          "tiny_curator": 1,
+          "doting_parent": 5,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 0,
+          "jungle_romantic": 2,
+          "sun_worshipper": 6,
+          "cozy_homebody": 4,
+          "tiny_curator": 1,
+          "doting_parent": 3,
+          "bloom_chaser": 9,
+          "plant_nerd": 2
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "ok",
+        "eligible_count": 17,
+        "plants": [
+          "burros-tail",
+          "christmas-cactus",
+          "haworthia-retusa",
+          "haworthiopsis-attenuata",
+          "african-violet"
+        ],
+        "top_plants": [
+          "burros-tail",
+          "christmas-cactus",
+          "haworthia-retusa",
+          "haworthiopsis-attenuata",
+          "african-violet"
+        ],
+        "picks": [
+          {
+            "id": "burros-tail",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "christmas-cactus",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "haworthia-retusa",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "haworthiopsis-attenuata",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "african-violet",
+            "care_level": "moderate",
+            "care_label": "Moderate care",
+            "care_badge": "🟡",
+            "care_copy": "Likes a routine and a little attention. Not needy, just notices."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [],
+        "limiting_constraints": [
+          {
+            "id": "pets",
+            "excluded_count": 10,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          }
+        ],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "moderate"
+      }
+    },
+    {
+      "id": "activation_bloom_diagnostic_unrouted",
+      "description": "Same answers with force_all_live: result_type is Bloom Chaser. Diagnostic only, not launch behavior.",
+      "answers": [
+        "a_light_bright",
+        "a_time_lots",
+        "a_exp_some",
+        "a_travel_never",
+        "a_pets_cat",
+        "a_kids_no",
+        "a_place_sill",
+        "a_space_cozy",
+        "a_air_normal",
+        "a_love_show",
+        "a_wk_market"
+      ],
+      "catalog": "plants",
+      "cfg": {
+        "force_all_live": true
+      },
+      "expect": {
+        "result_type": "bloom_chaser",
+        "type_weights": {
+          "low_key_legend": 0,
+          "jungle_romantic": 2,
+          "sun_worshipper": 6,
+          "cozy_homebody": 4,
+          "tiny_curator": 1,
+          "doting_parent": 3,
+          "bloom_chaser": 9,
+          "plant_nerd": 2
+        },
+        "type_weights_raw": {
+          "low_key_legend": 0,
+          "jungle_romantic": 2,
+          "sun_worshipper": 6,
+          "cozy_homebody": 4,
+          "tiny_curator": 1,
+          "doting_parent": 3,
+          "bloom_chaser": 9,
+          "plant_nerd": 2
+        },
+        "inactive_routes": {},
+        "status": "ok",
+        "eligible_count": 17,
+        "plants": [
+          "christmas-cactus",
+          "burros-tail",
+          "haworthia-retusa",
+          "haworthiopsis-attenuata",
+          "african-violet"
+        ],
+        "top_plants": [
+          "christmas-cactus",
+          "burros-tail",
+          "haworthia-retusa",
+          "haworthiopsis-attenuata",
+          "african-violet"
+        ],
+        "picks": [
+          {
+            "id": "christmas-cactus",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "burros-tail",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "haworthia-retusa",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "haworthiopsis-attenuata",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "african-violet",
+            "care_level": "moderate",
+            "care_label": "Moderate care",
+            "care_badge": "🟡",
+            "care_copy": "Likes a routine and a little attention. Not needy, just notices."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [],
+        "limiting_constraints": [
+          {
+            "id": "pets",
+            "excluded_count": 10,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          }
+        ],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "moderate"
+      }
+    },
+    {
+      "id": "activation_nerd_routed_to_helicopter",
+      "description": "A path whose raw winner is Plant Nerd. Production routes it to Helicopter Plant Parent (doting_parent).",
+      "answers": [
+        "a_light_soft",
+        "a_time_lots",
+        "a_exp_propagate",
+        "a_travel_never",
+        "a_pets_none",
+        "a_kids_no",
+        "a_place_desk",
+        "a_space_cozy",
+        "a_air_skip",
+        "a_love_space",
+        "a_wk_trip"
+      ],
+      "catalog": "plants",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "doting_parent",
+        "type_weights": {
+          "low_key_legend": 6,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 3,
+          "tiny_curator": 3,
+          "doting_parent": 10,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 6,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 3,
+          "tiny_curator": 3,
+          "doting_parent": 3,
+          "bloom_chaser": 0,
+          "plant_nerd": 7
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "ok",
+        "eligible_count": 22,
+        "plants": [
+          "african-violet",
+          "prayer-plant",
+          "chinese-evergreen",
+          "boston-fern",
+          "peacock-plant"
+        ],
+        "top_plants": [
+          "african-violet",
+          "prayer-plant",
+          "chinese-evergreen",
+          "boston-fern",
+          "peacock-plant"
+        ],
+        "picks": [
+          {
+            "id": "african-violet",
+            "care_level": "moderate",
+            "care_label": "Moderate care",
+            "care_badge": "🟡",
+            "care_copy": "Likes a routine and a little attention. Not needy, just notices."
+          },
+          {
+            "id": "prayer-plant",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "chinese-evergreen",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "boston-fern",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "peacock-plant",
+            "care_level": "moderate",
+            "care_label": "Moderate care",
+            "care_badge": "🟡",
+            "care_copy": "Likes a routine and a little attention. Not needy, just notices."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "light",
+            "excluded_count": 2,
+            "plain_words": "your place doesn't get much light"
+          }
+        ],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "challenging"
+      }
+    },
+    {
+      "id": "activation_nerd_diagnostic_unrouted",
+      "description": "Same answers with force_all_live: result_type is Plant Nerd. Diagnostic only, not launch behavior.",
+      "answers": [
+        "a_light_soft",
+        "a_time_lots",
+        "a_exp_propagate",
+        "a_travel_never",
+        "a_pets_none",
+        "a_kids_no",
+        "a_place_desk",
+        "a_space_cozy",
+        "a_air_skip",
+        "a_love_space",
+        "a_wk_trip"
+      ],
+      "catalog": "plants",
+      "cfg": {
+        "force_all_live": true
+      },
+      "expect": {
+        "result_type": "plant_nerd",
+        "type_weights": {
+          "low_key_legend": 6,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 3,
+          "tiny_curator": 3,
+          "doting_parent": 3,
+          "bloom_chaser": 0,
+          "plant_nerd": 7
+        },
+        "type_weights_raw": {
+          "low_key_legend": 6,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 3,
+          "tiny_curator": 3,
+          "doting_parent": 3,
+          "bloom_chaser": 0,
+          "plant_nerd": 7
+        },
+        "inactive_routes": {},
+        "status": "ok",
+        "eligible_count": 22,
+        "plants": [
+          "cast-iron-plant",
+          "zz-plant",
+          "burros-tail",
+          "snake-plant",
+          "pothos"
+        ],
+        "top_plants": [
+          "cast-iron-plant",
+          "zz-plant",
+          "burros-tail",
+          "snake-plant",
+          "pothos"
+        ],
+        "picks": [
+          {
+            "id": "cast-iron-plant",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "zz-plant",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "burros-tail",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "snake-plant",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "pothos",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "light",
+            "excluded_count": 2,
+            "plain_words": "your place doesn't get much light"
+          }
+        ],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "challenging"
+      }
+    },
+    {
+      "id": "ex_cat_cave_weekly",
+      "description": "Cat, cave light, weekly travel, shoebox, dry air, gives space, road-trip Saturday. Low chore time.",
+      "answers": [
+        "a_light_cave",
+        "a_time_none",
+        "a_exp_some",
+        "a_travel_weekly",
+        "a_pets_cat",
+        "a_kids_no",
+        "a_place_desk",
+        "a_space_shoebox",
+        "a_air_dry",
+        "a_love_space",
+        "a_wk_trip"
+      ],
+      "catalog": "fixtures",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "low_key_legend",
+        "type_weights": {
+          "low_key_legend": 9,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 4,
+          "tiny_curator": 5,
+          "doting_parent": 0,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 9,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 4,
+          "tiny_curator": 5,
+          "doting_parent": 0,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "tough_room_partial",
+        "eligible_count": 1,
+        "plants": [
+          "fixture_a"
+        ],
+        "top_plants": [
+          "fixture_a"
+        ],
+        "picks": [
+          {
+            "id": "fixture_a",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          }
+        ],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "easy"
+      }
+    },
+    {
+      "id": "ex_sunny_window_doting_production",
+      "description": "Sunny window, lots of time, stays home, no pets/kids, on the current catalog.",
+      "answers": [
+        "a_light_direct",
+        "a_time_all",
+        "a_exp_propagate",
+        "a_travel_never",
+        "a_pets_none",
+        "a_kids_no",
+        "a_place_sill",
+        "a_space_loft",
+        "a_air_normal",
+        "a_love_smother",
+        "a_wk_market"
+      ],
+      "catalog": "plants",
+      "cfg": {
+        "force_all_live": false
+      },
+      "expect": {
+        "result_type": "sun_worshipper",
+        "type_weights": {
+          "low_key_legend": 0,
+          "jungle_romantic": 2,
+          "sun_worshipper": 14,
+          "cozy_homebody": 1,
+          "tiny_curator": 1,
+          "doting_parent": 13,
+          "bloom_chaser": 0,
+          "plant_nerd": 0
+        },
+        "type_weights_raw": {
+          "low_key_legend": 0,
+          "jungle_romantic": 2,
+          "sun_worshipper": 8,
+          "cozy_homebody": 1,
+          "tiny_curator": 1,
+          "doting_parent": 7,
+          "bloom_chaser": 6,
+          "plant_nerd": 6
+        },
+        "inactive_routes": {
+          "bloom_chaser": "sun_worshipper",
+          "plant_nerd": "doting_parent"
+        },
+        "status": "ok",
+        "eligible_count": 30,
+        "plants": [
+          "jade-plant",
+          "money-tree",
+          "burros-tail",
+          "aloe-vera",
+          "christmas-cactus"
+        ],
+        "top_plants": [
+          "jade-plant",
+          "money-tree",
+          "burros-tail",
+          "aloe-vera",
+          "christmas-cactus"
+        ],
+        "picks": [
+          {
+            "id": "jade-plant",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "money-tree",
+            "care_level": "moderate",
+            "care_label": "Moderate care",
+            "care_badge": "🟡",
+            "care_copy": "Likes a routine and a little attention. Not needy, just notices."
+          },
+          {
+            "id": "burros-tail",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "aloe-vera",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          },
+          {
+            "id": "christmas-cactus",
+            "care_level": "easy",
+            "care_label": "Easy care",
+            "care_badge": "🟢",
+            "care_copy": "Shrugs off a missed watering. Low drama, high chill."
+          }
+        ],
+        "family_cap_relaxed": false,
+        "data_errors_excluded": [],
+        "unlock_hints": [],
+        "limiting_constraints": [],
+        "long_absence_tip": false,
+        "long_absence_tip_message": null,
+        "care_appetite": "challenging"
+      }
+    }
+  ]
+}

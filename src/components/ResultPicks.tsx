@@ -7,9 +7,9 @@ import catalog from "@/data/catalog.json";
 import questions from "@/data/questions.json";
 import types from "@/data/types.json";
 import { fallbackNote } from "@/lib/fallback-copy";
-import { score, type AnswerRecord, type PlantRecord, type TypeRecord } from "@/lib/scorer";
+import { score, type AnswerRecord, type PlantRecordV4, type TypeRecordV4 } from "@/lib/scorer-v4";
 import { slugForType } from "@/lib/site";
-import { careLabel, lightLabel, waterLabel } from "@/lib/format";
+import { lightLabel, waterLabel } from "@/lib/format";
 import { safetyLabel } from "@/lib/safety-label";
 import AffiliateLink from "./AffiliateLink";
 import SafetyChip from "./SafetyChip";
@@ -26,13 +26,20 @@ for (const question of questions) {
 }
 const questionOrder = questions.map((question) => new Set(question.answers.map((answer) => answer.id)));
 
+type ShownPick = CatalogPlant & {
+  care_level: string;
+  care_label: string;
+  care_badge: string;
+  care_copy: string;
+};
+
 type State =
   | { kind: "empty" }
   | { kind: "invalid" }
   | { kind: "redirect"; href: string }
   | {
       kind: "ready";
-      picks: CatalogPlant[];
+      picks: ShownPick[];
       note: string | null;
       tip: string | null;
       status: string;
@@ -44,26 +51,26 @@ function subscribe(onStoreChange: () => void) {
   return () => window.removeEventListener("popstate", onStoreChange);
 }
 
-function readResult(search: string, typeId: string): State {
+function readResult(search: string, typeId: string, familyById: Record<string, string>): State {
   const raw = new URLSearchParams(search).get("a");
   if (!raw) return { kind: "empty" };
   const ids = raw.split(",").filter(Boolean);
   if (ids.length !== questions.length || ids.some((id, index) => !questionOrder[index]?.has(id))) {
     return { kind: "invalid" };
   }
-  const result = score(
-    ids,
-    catalog as unknown as PlantRecord[],
-    "production",
-    answerById,
-    types as TypeRecord[],
-  );
+  const plants = catalog.map((plant) => ({
+    ...plant,
+    family: familyById[plant.id],
+  })) as PlantRecordV4[];
+  const result = score(ids, plants, "production", answerById, types as TypeRecordV4[]);
   if (result.result_type !== typeId) {
     return { kind: "redirect", href: `/result/${slugForType(result.result_type)}/?a=${ids.join(",")}` };
   }
-  const picks = result.top_plants
-    .map((id) => byId.get(id))
-    .filter((plant): plant is CatalogPlant => Boolean(plant));
+  const picks = result.picks.flatMap((pick) => {
+    const plant = byId.get(pick.id);
+    if (!plant) return [];
+    return [{ ...plant, ...pick }];
+  });
   return {
     kind: "ready",
     picks,
@@ -74,11 +81,19 @@ function readResult(search: string, typeId: string): State {
   };
 }
 
-export default function ResultPicks({ typeId, slug }: { typeId: string; slug: string }) {
+export default function ResultPicks({
+  typeId,
+  slug,
+  familyById,
+}: {
+  typeId: string;
+  slug: string;
+  familyById: Record<string, string>;
+}) {
   const router = useRouter();
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => "");
-  const state = useMemo(() => readResult(search, typeId), [search, typeId]);
-  const type = types.find((item) => item.id === typeId);
+  const state = useMemo(() => readResult(search, typeId, familyById), [search, typeId, familyById]);
+  const type = types.find((item) => item.id === typeId && item.live !== false);
 
   useEffect(() => {
     if (state.kind === "redirect") router.replace(state.href);
@@ -123,9 +138,13 @@ export default function ResultPicks({ typeId, slug }: { typeId: string; slug: st
                       <h3>
                         <Link href={`/plants/${plant.id}/`}>{plant.common_name}</Link>
                       </h3>
+                      <p className={`care-badge care-${plant.care_level}`}>
+                        <span aria-hidden="true">{plant.care_badge}</span>
+                        <span>{plant.care_label}</span>
+                      </p>
+                      <p className="care-copy">{plant.care_copy}</p>
                       <p className="meta">
-                        {careLabel(plant.care_level)} care · {plant.light.map(lightLabel).join(", ")} ·{" "}
-                        {waterLabel(plant.water_need)} water
+                        {plant.light.map(lightLabel).join(", ")} · {waterLabel(plant.water_need)} water
                       </p>
                       <ul className="chips" aria-label={`${plant.common_name} labels`}>
                         <SafetyChip label={safetyLabel("pets", plant.pet_safety)} />

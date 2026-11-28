@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reference" / "python"))
 from scorer import run  # noqa: E402
 
-questions = json.loads((ROOT / "src/data/questions.json").read_text())
-types = json.loads((ROOT / "src/data/types.json").read_text())
+questions = json.loads((ROOT / "reference/python/questions.json").read_text())
+types = json.loads((ROOT / "reference/python/types.json").read_text())
 fixtures = json.loads((ROOT / "src/data/fixtures.json").read_text())
 empty_path = json.loads((ROOT / "reference/python/fixtures_empty_path.json").read_text())
 spec = json.loads((ROOT / "reference/quiz-spec.v3.1.json").read_text())

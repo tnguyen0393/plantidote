@@ -57,7 +57,7 @@ Pick names on the share card sit in black on off-white chips (19.22:1). The acce
 
 Dark on off-white is the same ratio as off-white on dark, because the WCAG contrast formula is symmetric. Poppy `#8A2316` on `#F3F6ED` is 8.24:1. Spring green `#1E5C27` on `#F3F6ED` is 7.35:1. The dark sibling is the kicker background, with off-white text on it. It is not set as text on the page. Fill colors are never text.
 
-Bloom Chaser (Poppy) and Plant Nerd (Spring green) use the final v4 artwork. They are staged on this site: the live quiz is still spec v3.1, the scorer does not return them, and they have no result route. Tints are the art-pack values (fill at 40% over off-white).
+Bloom Chaser (Poppy) and Plant Nerd (Spring green) use the final v4 artwork. The live quiz is spec v4. Those two types stay inactive, the scorer does not return them, and they have no result route. Tints are the art-pack values (fill at 40% over off-white).
 
 ## Type
 
@@ -66,4 +66,4 @@ Bloom Chaser (Poppy) and Plant Nerd (Spring green) use the final v4 artwork. The
 - The OFL texts sit beside those files. Provenance for the art and the fonts is `public/art/LICENSES.md`.
 - Body size is 17px.
 
-Answer-tile alt text for the live quiz matches `src/data/answers_alt.json`, looked up by answer id. The result page still reads the quiz spec character alt from `src/data/types.json`. Artwork file alts are `art_alt` for characters and `card_alt` for cards. `art-types.json` has no `character_alt`.
+Answer-tile alt text matches `src/data/answers_alt.json`, looked up by answer id. Character image alt text is `art_alt` for that type id, with the spec `character.alt` only if `art_alt` is absent. `character_description` mirrors the spec pot description. There is no `character_alt`.

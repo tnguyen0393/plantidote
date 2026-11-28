@@ -82,7 +82,7 @@
   },
   {
     "id": "q_time",
-    "constraint_dimension": "care_level",
+    "constraint_dimension": "care_appetite",
     "prompt": "Your relationship with chores, honestly:",
     "answers": [
       {
@@ -93,17 +93,24 @@
           "description": "A sink of untouched dishes and a watering can still in its shrink wrap, the owner strolling past.",
           "alt": "Person walking past a sink of dishes and an unused watering can still in packaging."
         },
-        "hard_constraints": {
-          "allowed_care_levels": [
-            "easy"
-          ]
-        },
+        "hard_constraints": {},
         "type_weights": {
-          "low_key_legend": 3
+          "low_key_legend": 2
         },
         "tag_weights": {
           "low_maintenance": 2,
           "forgiving_of_neglect": 1
+        },
+        "v3_type_weights": {
+          "low_key_legend": 3
+        },
+        "v3_hard_constraints": {
+          "allowed_care_levels": [
+            "easy"
+          ]
+        },
+        "profile": {
+          "care_appetite": "easy"
         }
       },
       {
@@ -114,17 +121,21 @@
           "description": "Someone making a short, tidy Sunday pass with a watering can, then hanging up an apron and leaving.",
           "alt": "Person doing a brief Sunday watering, then hanging up an apron to leave."
         },
-        "hard_constraints": {
-          "allowed_care_levels": [
-            "easy"
-          ]
-        },
+        "hard_constraints": {},
         "type_weights": {
           "low_key_legend": 1,
           "cozy_homebody": 1
         },
         "tag_weights": {
           "low_maintenance": 1
+        },
+        "v3_hard_constraints": {
+          "allowed_care_levels": [
+            "easy"
+          ]
+        },
+        "profile": {
+          "care_appetite": "easy"
         }
       },
       {
@@ -135,18 +146,26 @@
           "description": "A calm person misting leaves with care, a small tray of tools neatly laid out beside them.",
           "alt": "Calm person misting a plant with a tidy tray of care tools beside them."
         },
-        "hard_constraints": {
+        "hard_constraints": {},
+        "type_weights": {
+          "doting_parent": 2,
+          "plant_nerd": 2
+        },
+        "tag_weights": {
+          "attention_lover": 1
+        },
+        "v3_type_weights": {
+          "doting_parent": 2,
+          "jungle_romantic": 1
+        },
+        "v3_hard_constraints": {
           "allowed_care_levels": [
             "easy",
             "moderate"
           ]
         },
-        "type_weights": {
-          "doting_parent": 2,
-          "jungle_romantic": 1
-        },
-        "tag_weights": {
-          "attention_lover": 1
+        "profile": {
+          "care_appetite": "moderate"
         }
       },
       {
@@ -157,18 +176,113 @@
           "description": "A perfectly lined-up spice rack and a person checking a plant with the same precision, notebook in hand.",
           "alt": "Person with a notebook inspecting a plant next to a perfectly alphabetized spice rack."
         },
-        "hard_constraints": {
+        "hard_constraints": {},
+        "type_weights": {
+          "doting_parent": 3,
+          "plant_nerd": 1
+        },
+        "tag_weights": {
+          "attention_lover": 2,
+          "flowering": 1
+        },
+        "v3_type_weights": {
+          "doting_parent": 3
+        },
+        "v3_hard_constraints": {
           "allowed_care_levels": [
             "easy",
             "moderate"
           ]
         },
+        "profile": {
+          "care_appetite": "challenging"
+        }
+      }
+    ],
+    "v4_change": "No longer a hard filter. Sets care_appetite (soft score) and type weights."
+  },
+  {
+    "id": "q_experience",
+    "constraint_dimension": "experience_profile",
+    "v4_new": true,
+    "prompt": "Your plant track record, no judgment:",
+    "answers": [
+      {
+        "id": "a_exp_new",
+        "label": "Clean slate. Zero plants, zero regrets.",
+        "emoji": "🌱",
+        "visual": {
+          "description": "An empty, sunny shelf with one brand-new pot and its price sticker still on, waiting for a resident.",
+          "alt": "Empty sunny shelf with one new pot that still has its price sticker."
+        },
+        "hard_constraints": {},
+        "profile": {
+          "plant_experience": "new"
+        },
         "type_weights": {
-          "doting_parent": 3
+          "doting_parent": 2
         },
         "tag_weights": {
-          "attention_lover": 2,
-          "flowering": 1
+          "low_maintenance": 1
+        }
+      },
+      {
+        "id": "a_exp_some",
+        "label": "A few wins. A few tiny funerals.",
+        "emoji": "🪦",
+        "visual": {
+          "description": "A windowsill with two thriving pots and one empty pot holding a tiny cardboard headstone that reads 'Basil, gone too soon'.",
+          "alt": "Windowsill with two healthy plants and an empty pot with a tiny cardboard headstone."
+        },
+        "hard_constraints": {},
+        "profile": {
+          "plant_experience": "some"
+        },
+        "type_weights": {
+          "cozy_homebody": 1
+        },
+        "tag_weights": {
+          "forgiving_of_neglect": 1
+        }
+      },
+      {
+        "id": "a_exp_fussy",
+        "label": "I kept a famously fussy one alive for a year. Ask me how.",
+        "emoji": "🏅",
+        "visual": {
+          "description": "A proud, glossy patterned-leaf plant wearing a tiny gold medal ribbon, a care log notebook open beside it.",
+          "alt": "Healthy patterned-leaf plant with a tiny medal ribbon next to an open care-log notebook."
+        },
+        "hard_constraints": {},
+        "profile": {
+          "plant_experience": "experienced"
+        },
+        "type_weights": {
+          "plant_nerd": 4
+        },
+        "tag_weights": {
+          "attention_lover": 1,
+          "collector": 1
+        }
+      },
+      {
+        "id": "a_exp_propagate",
+        "label": "There are cuttings rooting in jars on every sill.",
+        "emoji": "🧪",
+        "visual": {
+          "description": "A sunny sill lined with mismatched glass jars, each holding a cutting with fresh white roots, little masking-tape labels on each.",
+          "alt": "Row of glass jars on a windowsill, each with a rooting plant cutting and a handwritten label."
+        },
+        "hard_constraints": {},
+        "profile": {
+          "plant_experience": "experienced"
+        },
+        "type_weights": {
+          "plant_nerd": 5
+        },
+        "tag_weights": {
+          "collector": 2,
+          "trailing": 1
         }
       }
     ]
@@ -237,10 +351,13 @@
           "long_absence_tip": false
         },
         "type_weights": {
-          "low_key_legend": 2
+          "low_key_legend": 1
         },
         "tag_weights": {
           "forgiving_of_neglect": 1
+        },
+        "v3_type_weights": {
+          "low_key_legend": 2
         }
       },
       {
@@ -401,11 +518,15 @@
         },
         "hard_constraints": {},
         "type_weights": {
-          "sun_worshipper": 3
+          "sun_worshipper": 4,
+          "bloom_chaser": 1
         },
         "tag_weights": {
           "sun_lover": 1,
           "compact": 1
+        },
+        "v3_type_weights": {
+          "sun_worshipper": 3
         }
       },
       {
@@ -649,10 +770,19 @@
         },
         "hard_constraints": {},
         "type_weights": {
+          "bloom_chaser": 3,
           "jungle_romantic": 1,
           "sun_worshipper": 1
         },
         "tag_weights": {
+          "statement_size": 1,
+          "flowering": 1
+        },
+        "v3_type_weights": {
+          "jungle_romantic": 1,
+          "sun_worshipper": 1
+        },
+        "v3_tag_weights": {
           "statement_size": 1,
           "flowering": 1
         }
@@ -708,9 +838,17 @@
         },
         "hard_constraints": {},
         "type_weights": {
-          "sun_worshipper": 2
+          "bloom_chaser": 5,
+          "sun_worshipper": 1
         },
         "tag_weights": {
+          "flowering": 2,
+          "sun_lover": 1
+        },
+        "v3_type_weights": {
+          "sun_worshipper": 2
+        },
+        "v3_tag_weights": {
           "flowering": 1,
           "sun_lover": 1
         }
