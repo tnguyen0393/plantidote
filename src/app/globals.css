@@ -93,7 +93,12 @@ a:hover { text-decoration-thickness: 2px; }
   text-decoration: none;
 }
 
-main { padding-bottom: 3rem; }
+main { padding-bottom: 2rem; }
+
+.site-footer {
+  border-top: 3px solid var(--ink);
+  padding: 1.25rem 0 2rem;
+}
 
 .lede { font-size: 1.15rem; }
 
@@ -271,12 +276,126 @@ main { padding-bottom: 3rem; }
 
 .meta { margin: 0; }
 
-.plant-index {
+.filters {
+  border: 3px solid var(--ink);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.filters legend {
+  font-weight: 800;
+  padding: 0 0.3rem;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+
+.filter-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+}
+
+.filter-row input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--blue);
+}
+
+.filter-row select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.45rem;
+}
+
+.filter-status {
+  font-weight: 700;
+}
+
+.plant-grid {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.25rem;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.plant-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--bg);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 1.1rem;
+  padding: 0.7rem;
+}
+
+.plant-card .photo {
+  margin: 0;
+}
+
+.plant-card .photo a {
+  display: block;
+  text-decoration: none;
+}
+
+.plant-card h2 {
+  font-size: 1.35rem;
+  margin: 0.15rem 0 0;
+}
+
+.plant-card .scientific {
+  margin: 0;
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  margin: 0;
+  padding: 0.2rem 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.chip-caution {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.chip-unknown {
+  border-style: dashed;
+}
+
+.plant-catalog[data-filter-pet="safe"] .plant-card:not([data-pet="safe"]),
+.plant-catalog[data-filter-kid="safe"] .plant-card:not([data-kid="safe"]),
+.plant-catalog[data-filter-low="true"] .plant-card:not([data-low-light="true"]),
+.plant-catalog[data-filter-care="easy"] .plant-card:not([data-care="easy"]),
+.plant-catalog[data-filter-care="moderate"] .plant-card:not([data-care="moderate"]),
+.plant-catalog[data-filter-care="challenging"] .plant-card:not([data-care="challenging"]) {
+  display: none;
 }
 
 .panel {
@@ -284,6 +403,10 @@ main { padding-bottom: 3rem; }
   border-radius: 1.25rem;
   padding: 1rem;
   color: var(--ink);
+}
+
+@media (min-width: 40rem) {
+  .plant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 700px) {

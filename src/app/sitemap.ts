@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const urls = [
     `${SITE_URL}/`,
     `${SITE_URL}/quiz/`,
+    `${SITE_URL}/plants/`,
     ...types.map((type) => `${SITE_URL}/result/${slugForType(type.id)}/`),
     ...plants.map((plant) => `${SITE_URL}/plants/${plant.id}/`),
   ];
