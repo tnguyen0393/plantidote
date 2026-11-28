@@ -143,7 +143,7 @@ export default function PlantsPage() {
   };
 
   return (
-    <main className="wrap" id="content">
+    <main className="wrap wrap-catalog" id="content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <h1>{PAGE_TITLE}</h1>
       {/* TODO(content editor): replace this catalog intro. It is a placeholder, not final copy. */}
