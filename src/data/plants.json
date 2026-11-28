@@ -843,11 +843,6 @@
         "note": "NCSU Dimensions are height 1–4 ft and width 1–3 ft. The species description says trailing stems up to 24 inches. Indoor size and space_class follow the Dimensions field (medium, not small), so this plant does not enter the shoebox/bucket-1 pool."
       },
       {
-        "field": "human_safety",
-        "code": "mapping_note",
-        "note": "Assigned non_toxic from NCSU edibility (stems and leaves can be eaten), with a note that large quantities can cause stomach upset. Same culinary-use approach as rosemary's human_safety."
-      },
-      {
         "field": "care_level",
         "code": "mapping_note",
         "note": "Mapped from NCSU Maintenance: Low -> easy. The page has #easy to propagate but not a separate #easy to grow badge."
@@ -865,7 +860,7 @@
       {
         "field": "human_safety",
         "code": "fail_closed_source_conflict",
-        "note": "The same Utah vs UConn disagreement is a human-safety conflict (Utah is a poison-control plant guide for people). humans also fail-closed. NCSU edibility wording is cited in notes and was not used to keep non_toxic."
+        "note": "The same Utah vs UConn disagreement is a human-safety conflict (Utah is a poison-control plant guide for people). humans also fail-closed. Utah lists 'Donkey's Tail' as toxic by common name; UConn lists Sedum morganianum as safe. ASPCA and NCSU list the species as non-toxic to pets and are cited in notes; they were not used to keep non_toxic."
       },
       {
         "field": "personality_tags",
@@ -896,7 +891,7 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "toxic",
-      "notes": "Fail-closed until a common-name conflict is resolved. This is a conservative default, not a sourced finding that Sedum morganianum is poisonous. Utah Poison Control PlantGuide lists 'Donkey's Tail' (no scientific name) on its toxic-plants list (https://poisoncontrol.utah.edu/sites/g/files/zrelqx281/files/media/documents/2021/PlantGuide.pdf). UConn lists Donkey's tail (Sedum morganianum) among plants considered safe and not toxic (https://homegarden.cahnr.uconn.edu/factsheets/houseplants-safe-and-toxic-varieties/). NCSU says stems and leaves can be eaten, but large quantities can cause stomach upset. Ivy, 2026-11-27: treat as not pet-safe until the conflict resolves; the same authorities also disagree on human safety, so humans are fail-closed too."
+      "notes": "Utah Poison Control lists 'Donkey's Tail' as toxic by common name (no scientific name) (https://poisoncontrol.utah.edu/sites/g/files/zrelqx281/files/media/documents/2021/PlantGuide.pdf). UConn lists Sedum morganianum as safe (https://homegarden.cahnr.uconn.edu/factsheets/houseplants-safe-and-toxic-varieties/). ASPCA and NCSU list Sedum morganianum as non-toxic to pets. The record fails closed until the conflict resolves, so humans, cats, and dogs remain toxic."
     }
   },
   {
@@ -5726,7 +5721,7 @@
     "space_class": "large",
     "human_safety": {
       "humans": "toxic",
-      "notes": "Fail-closed on a source conflict. NCSU: Poison Severity Low; the heart-of-palm (meristem and young leaf buds) is cyanogenic and should not be eaten (nausea, vomiting); Poison Part: Leaves, Stems. The archived UC Davis safe list (capture 2010-01-25; https://web.archive.org/web/20100125185847/http://www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm) includes Areca palm (Chrysalidocarpus lutescens). Conflicting authorities -> toxic."
+      "notes": "NCSU's exact-species page for Chrysalidocarpus lutescens (previously known as Dypsis lutescens) lists this plant as poisonous to humans: Poison Severity Low; the heart-of-palm (the meristem and young leaf buds) is cyanogenic and should not be eaten; symptoms include nausea and vomiting; Poison Part: Leaves, Stems (https://plants.ces.ncsu.edu/plants/dypsis-lutescens/). The archived UC Davis / UC Cooperative Extension 'Safe Plants (by scientific name)' list names Areca palm (Chrysalidocarpus lutescens) as safe (capture 2010-01-25; https://web.archive.org/web/20100125185847/http://www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm; original URL: http://www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm). The record fails closed because these sources conflict, so humans remains toxic."
     },
     "personality_tags": [
       "statement_size",
