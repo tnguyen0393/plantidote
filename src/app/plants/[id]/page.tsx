@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import AffiliateLink from "@/components/AffiliateLink";
 import Disclosure from "@/components/Disclosure";
 import PhotoCredit from "@/components/PhotoCredit";
+import SafetyChip from "@/components/SafetyChip";
 import imageMeta from "@/data/image-meta.json";
 import plants from "@/data/plants.json";
-import { SOURCE_LABELS, careLabel, humidityLabel, lightLabel, sizeLabel, toxLabel, waterLabel } from "@/lib/format";
+import { SOURCE_LABELS, careLabel, humidityLabel, lightLabel, sizeLabel, waterLabel } from "@/lib/format";
+import { safetyLabel } from "@/lib/safety-label";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { id: string };
@@ -110,13 +112,17 @@ export default async function PlantPage({ params }: { params: Promise<Params> })
         </dd>
         <dt>Pet safety</dt>
         <dd>
-          Cats {toxLabel(plant.pet_safety?.cats)}. Dogs {toxLabel(plant.pet_safety?.dogs)}.
+          <ul className="chips" aria-label={`${plant.common_name} pet safety`}>
+            <SafetyChip label={safetyLabel("pets", plant.pet_safety)} />
+          </ul>
           {sentence(plant.pet_safety?.toxic_principles)}
           {sentence(plant.pet_safety?.clinical_signs)}
         </dd>
         <dt>Human safety</dt>
         <dd>
-          {toxLabel(plant.human_safety?.humans)}.
+          <ul className="chips" aria-label={`${plant.common_name} kid safety`}>
+            <SafetyChip label={safetyLabel("kids", plant.human_safety)} />
+          </ul>
           {plant.human_safety?.notes ? ` ${plant.human_safety.notes}` : ""}
         </dd>
       </dl>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import questions from "@/data/questions.json";
 import { score, type AnswerRecord, type TypeRecordV4 } from "@/lib/scorer-v4";
-import { slugForType } from "@/lib/site";
+import { answerImage, slugForType } from "@/lib/site";
 import types from "@/data/types.json";
 
 type Answer = (typeof questions)[number]["answers"][number];
@@ -16,7 +16,7 @@ for (const question of questions) {
   }
 }
 
-export default function Quiz({ images }: { images: Record<string, string> }) {
+export default function Quiz() {
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<(string | null)[]>(() =>
@@ -132,7 +132,7 @@ export default function Quiz({ images }: { images: Record<string, string> }) {
           <Choice
             key={answer.id}
             answer={answer}
-            image={images[answer.id]}
+            image={answerImage(answer.id)}
             pressed={choice === answer.id}
             tabIndex={answerIndex === roving ? 0 : -1}
             onChoose={() => choose(answer.id)}
@@ -174,7 +174,7 @@ function Choice({
   onChoose,
 }: {
   answer: Answer;
-  image: string | undefined;
+  image: string;
   pressed: boolean;
   tabIndex: number;
   onChoose: () => void;

@@ -10,7 +10,9 @@ import { fallbackNote } from "@/lib/fallback-copy";
 import { score, type AnswerRecord, type PlantRecordV4, type TypeRecordV4 } from "@/lib/scorer-v4";
 import { slugForType } from "@/lib/site";
 import { lightLabel, waterLabel } from "@/lib/format";
+import { safetyLabel } from "@/lib/safety-label";
 import AffiliateLink from "./AffiliateLink";
+import SafetyChip from "./SafetyChip";
 import Disclosure from "./Disclosure";
 import PhotoCredit from "./PhotoCredit";
 import ShareCards from "./ShareCards";
@@ -56,10 +58,10 @@ function readResult(search: string, typeId: string, familyById: Record<string, s
   if (ids.length !== questions.length || ids.some((id, index) => !questionOrder[index]?.has(id))) {
     return { kind: "invalid" };
   }
-  const plants: PlantRecordV4[] = catalog.map((plant) => ({
+  const plants = catalog.map((plant) => ({
     ...plant,
     family: familyById[plant.id],
-  }));
+  })) as PlantRecordV4[];
   const result = score(ids, plants, "production", answerById, types as TypeRecordV4[]);
   if (result.result_type !== typeId) {
     return { kind: "redirect", href: `/result/${slugForType(result.result_type)}/?a=${ids.join(",")}` };
@@ -144,6 +146,10 @@ export default function ResultPicks({
                       <p className="meta">
                         {plant.light.map(lightLabel).join(", ")} · {waterLabel(plant.water_need)} water
                       </p>
+                      <ul className="chips" aria-label={`${plant.common_name} labels`}>
+                        <SafetyChip label={safetyLabel("pets", plant.pet_safety)} />
+                        <SafetyChip label={safetyLabel("kids", plant.human_safety)} />
+                      </ul>
                       {plant.image ? <PhotoCredit plantId={plant.id} image={plant.image} /> : null}
                     </div>
                   </article>
