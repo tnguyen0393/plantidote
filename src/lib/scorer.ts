@@ -69,8 +69,18 @@ export type PlantRecord = {
   care_level?: string | null;
   water_need?: string | null;
   _projected_water_need?: string | null;
-  pet_safety?: { cats?: string | null; dogs?: string | null } | null;
-  human_safety?: { humans?: string | null } | null;
+  pet_safety?: {
+    cats?: string | null;
+    dogs?: string | null;
+    /** Optional. `sourced` or `fail_closed_default`. Not a scoring input. */
+    cats_basis?: "sourced" | "fail_closed_default" | null;
+    dogs_basis?: "sourced" | "fail_closed_default" | null;
+  } | null;
+  human_safety?: {
+    humans?: string | null;
+    /** Optional. `sourced` or `fail_closed_default`. Not a scoring input. */
+    basis?: "sourced" | "fail_closed_default" | null;
+  } | null;
   indoor_outdoor?: string | null;
   space_class?: string | null;
   humidity?: string | null;

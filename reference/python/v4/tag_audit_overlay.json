@@ -1,0 +1,80 @@
+{
+  "status": "WHAT-IF ONLY. Unverified proposals for Plant Data Curator review. Not plant data.",
+  "add_personality_tags": {
+    "haworthiopsis-attenuata": [
+      "sculptural"
+    ],
+    "haworthia-retusa": [
+      "sculptural"
+    ],
+    "pearl-plant": [
+      "sculptural"
+    ],
+    "aloe-vera": [
+      "sculptural"
+    ],
+    "snake-plant": [
+      "sculptural"
+    ],
+    "zz-plant": [
+      "sculptural"
+    ],
+    "jade-plant": [
+      "sculptural"
+    ],
+    "chinese-money-plant": [
+      "sculptural",
+      "collector"
+    ],
+    "pothos": [
+      "trailing"
+    ],
+    "heartleaf-philodendron": [
+      "trailing"
+    ],
+    "spider-plant": [
+      "trailing",
+      "low_maintenance"
+    ],
+    "christmas-cactus": [
+      "trailing"
+    ],
+    "peace-lily": [
+      "flowering",
+      "lush"
+    ],
+    "african-violet": [
+      "flowering",
+      "attention_lover"
+    ],
+    "boston-fern": [
+      "lush",
+      "attention_lover"
+    ],
+    "monstera": [
+      "lush"
+    ],
+    "money-tree": [
+      "lush"
+    ],
+    "parlor-palm": [
+      "lush"
+    ],
+    "fiddle-leaf-fig": [
+      "attention_lover",
+      "lush"
+    ],
+    "prayer-plant": [
+      "collector",
+      "attention_lover"
+    ],
+    "peacock-plant": [
+      "collector",
+      "attention_lover",
+      "lush"
+    ],
+    "watermelon-peperomia": [
+      "collector"
+    ]
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.plantidote/plant-schema.v2.2.json",
+  "title": "Plantidote plants.json collection v2.2 (indoor, quiz v4)",
+  "description": "Array of sourced INDOOR plant records for Plantidote launch. Outdoor plants are out of scope. usda_hardiness_zones and overwintering have been removed. indoor_outdoor is kept as a required constant 'indoor' so the catalog invariant is explicit and can be extended later; recode former 'both' houseplants to indoor and omit outdoor-only records. water_need is required; water_interval_days is optional and never used for matching. Null is not allowed on safety or fit fields used by the matcher. v2.2 is purely additive: optional safety-basis fields record whether a toxic value is sourced or a fail-closed default. Matching and filters are unchanged — both basis values still count as toxic, and a missing basis is allowed (legacy). Do not invent unsourced care or safety claims. Plant photos must use a free, commercially usable license from the allowlist, with attribution. Each plant.id MUST be unique in the array.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/$defs/plant"
+  },
+  "$defs": {
+    "iso_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_url",
+        "last_verified_date"
+      ],
+      "properties": {
+        "source_url": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "last_verified_date": {
+          "$ref": "#/$defs/iso_date"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "care_level": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "moderate",
+        "challenging"
+      ],
+      "description": "Sourced difficulty. Quiz v4 matches all levels in one pool and labels every pick with its care level. A missing value hides the plant as a data error. Null is not allowed."
+    },
+    "light_token": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "bright_indirect",
+        "partial_shade",
+        "full_sun"
+      ],
+      "description": "A light condition this indoor plant accepts. full_sun means a bright, direct-sun window or sill, not an outdoor garden. partial_shade may appear on records that also tolerate filtered window light. Indoor tokens are low, medium, bright_indirect."
+    },
+    "water_cadence_enum": {
+      "type": "string",
+      "enum": [
+        "let_top_inch_dry",
+        "let_soil_dry_out",
+        "keep_evenly_moist"
+      ]
+    },
+    "water_need": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "Required categorical watering frequency, assigned from sourced qualitative language (see quiz-spec / plant-schema.v2.md mapping table). low = let soil dry out completely / drought tolerant / water sparingly / cadence let_soil_dry_out. medium = let the top inch (or top 1-2 in / top half / top quarter to one-third) dry / cadence let_top_inch_dry. high = keep evenly moist / do not let dry out / cadence keep_evenly_moist. If sources conflict, assign the WETTER level (high > medium > low) so the travel filter stays conservative. Never invent a day count to fill this field."
+    },
+    "humidity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "average",
+        "high"
+      ],
+      "description": "Preferred humidity. average is ordinary indoor air, not medium."
+    },
+    "indoor_outdoor": {
+      "type": "string",
+      "enum": [
+        "indoor"
+      ],
+      "description": "Launch invariant. Every record is an indoor houseplant. Former 'both' houseplants are recoded to indoor. Outdoor-only plants are omitted from this file. The field is kept (not dropped) so the invariant is explicit and a later schema can reopen outdoor values."
+    },
+    "size_context": {
+      "type": "string",
+      "enum": [
+        "indoor"
+      ]
+    },
+    "space_class": {
+      "type": "string",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "description": "Typical beginner-kept indoor footprint, not a theoretical outdoor maximum. small = desk or windowsill (about 24 in or under), medium = a compact corner or floor plant (about 48 in or under), large = statement or floor plant. Assigned by the Curator from sourced size, not guessed by the matcher."
+    },
+    "toxicity": {
+      "type": "string",
+      "enum": [
+        "toxic",
+        "non_toxic"
+      ],
+      "description": "Required enum equivalent to a strict boolean. Null is not allowed."
+    },
+    "safety_basis": {
+      "type": "string",
+      "enum": [
+        "sourced",
+        "fail_closed_default"
+      ],
+      "description": "Optional. Why the paired toxicity value was stored. 'sourced' means a source supports the value. 'fail_closed_default' means the value is toxic only because safety could not be confirmed; display should show 'Safety not confirmed' instead of 'Toxic'. A missing basis means unknown; display treats a missing basis as sourced, because this is a legacy record. Matching and hard filters ignore this field: toxic is toxic either way. 'fail_closed_default' is only valid when the paired toxicity value is toxic (encoded with if/then on the parent object)."
+    },
+    "personality_tag": {
+      "type": "string",
+      "enum": [
+        "low_maintenance",
+        "forgiving_of_neglect",
+        "low_light_tolerant",
+        "sun_lover",
+        "humidity_lover",
+        "pet_friendly",
+        "statement_size",
+        "compact",
+        "outdoor_gardener",
+        "trailing",
+        "flowering",
+        "lush",
+        "sculptural",
+        "attention_lover",
+        "collector"
+      ],
+      "description": "Controlled vocabulary. collector means an unusual pattern, form or growth habit that people ask about. pet_friendly may be stored for display but is NEVER used as a safety filter; use pet_safety. outdoor_gardener may remain on recoded records but is ignored by launch matching."
+    },
+    "license": {
+      "type": "string",
+      "enum": [
+        "CC0-1.0",
+        "CC0 1.0",
+        "CC0",
+        "public-domain",
+        "Public domain",
+        "Public domain (PD-self)",
+        "PD-self",
+        "PDM",
+        "CC-PDDC",
+        "CC-BY-4.0",
+        "CC BY 4.0",
+        "CC-BY-3.0",
+        "CC BY 3.0",
+        "CC-BY-2.0",
+        "CC BY 2.0",
+        "CC-BY-SA-4.0",
+        "CC BY-SA 4.0",
+        "CC-BY-SA-3.0",
+        "CC BY-SA 3.0",
+        "CC-BY-SA-2.0",
+        "CC BY-SA 2.0"
+      ],
+      "description": "Allowlist of free, commercially usable licenses (Wikimedia Commons-style): CC0, public domain, CC BY 2.0/3.0/4.0, and CC BY-SA 2.0/3.0/4.0. Any NC (non-commercial) license is prohibited. Any ND (no derivatives) license is prohibited. Do not store a license string from the exclusion list."
+    },
+    "flag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "code",
+        "note"
+      ],
+      "properties": {
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "inches": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "alt",
+        "source_url",
+        "license",
+        "license_url",
+        "author",
+        "attribution_text"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Repo- or CDN-relative path to the file. Suggested convention (not required): images/plants/{id}/hero.jpg"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "REQUIRED. Accessible description of what the photo shows, not a bare 'image of X'."
+        },
+        "source_url": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "description": "Page where the file was obtained (for Wikimedia Commons, the file page URL)."
+        },
+        "license": {
+          "$ref": "#/$defs/license"
+        },
+        "license_url": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "description": "URL of the license deed or public-domain statement."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Photographer or rights holder, as the license requires. Use the Commons author line when applicable."
+        },
+        "attribution_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "REQUIRED ready-to-display credit line, already formatted (author, source, license). Required even for CC0 and public domain. If the image was cropped or resized, the credit must include that word (e.g. 'Photo by Mokkie / Wikimedia Commons / CC BY-SA 3.0, cropped')."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "hero",
+            "thumbnail",
+            "detail"
+          ],
+          "default": "hero"
+        },
+        "modifications": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "cropped",
+              "resized"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "If this file was cropped or resized from the source, list those modifications here. Crops and resizes are allowed. Overlays, compositing, captions drawn on the photo, and other edits are not allowed and must not appear in this field. When this array includes 'cropped' or 'resized', attribution_text MUST also note it (e.g. 'Photo by Author / Wikimedia Commons / CC BY 4.0, cropped')."
+        }
+      }
+    },
+    "plant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "common_name",
+        "other_common_names",
+        "scientific_name",
+        "family",
+        "care_level",
+        "light",
+        "water_cadence",
+        "water_need",
+        "humidity",
+        "mature_size",
+        "space_class",
+        "indoor_outdoor",
+        "pet_safety",
+        "human_safety",
+        "personality_tags",
+        "images",
+        "sources",
+        "flags"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Stable kebab-case slug. Unique in the file. Used as the final tie-break (lexicographic ASC)."
+        },
+        "common_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary display name."
+        },
+        "other_common_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "scientific_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "care_level": {
+          "$ref": "#/$defs/care_level"
+        },
+        "light": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/light_token"
+          },
+          "description": "Every light condition the indoor plant accepts. Matcher: intersection(plant.light, user.provided_light) must be non-empty."
+        },
+        "water_cadence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "description",
+            "cadence"
+          ],
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cadence": {
+              "$ref": "#/$defs/water_cadence_enum"
+            }
+          },
+          "description": "Qualitative watering guidance for care copy. Not used as the travel hard filter."
+        },
+        "water_need": {
+          "$ref": "#/$defs/water_need"
+        },
+        "water_interval_days": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "OPTIONAL, nullable, informational only. A sourced day count if a source actually states one. NOT used by the matcher. Do not invent a number from water_cadence or water_need."
+        },
+        "humidity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/humidity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Preferred humidity. Null allowed only when a source does not state a class; matcher then applies no humidity adjustment and does not exclude the plant."
+        },
+        "mature_size": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "height_in_min",
+            "height_in_max",
+            "spread_in_min",
+            "spread_in_max",
+            "context"
+          ],
+          "properties": {
+            "height_in_min": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/inches"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height_in_max": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/inches"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "spread_in_min": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/inches"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "spread_in_max": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/inches"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context": {
+              "$ref": "#/$defs/size_context"
+            }
+          },
+          "description": "Sourced indoor dimensions. Space matching uses space_class, not these inches, so a trailing vine is not automatically large."
+        },
+        "space_class": {
+          "$ref": "#/$defs/space_class"
+        },
+        "indoor_outdoor": {
+          "$ref": "#/$defs/indoor_outdoor"
+        },
+        "pet_safety": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cats",
+            "dogs"
+          ],
+          "properties": {
+            "cats": {
+              "$ref": "#/$defs/toxicity"
+            },
+            "cats_basis": {
+              "$ref": "#/$defs/safety_basis"
+            },
+            "dogs": {
+              "$ref": "#/$defs/toxicity"
+            },
+            "dogs_basis": {
+              "$ref": "#/$defs/safety_basis"
+            },
+            "toxic_principles": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "clinical_signs": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "description": "Required object, may not be null. cats and dogs are required toxic|non_toxic with NO nulls. Optional cats_basis and dogs_basis (sourced | fail_closed_default) are purely additive display metadata; they do not change matching. A plant is pet-safe only if both cats and dogs are non_toxic. The matcher still applies this per household: a cats-only answer filters on cats, a dogs-only answer on dogs, and a both-pets answer requires both non_toxic. Hard filters ignore basis: toxic remains toxic whether the basis is sourced, fail_closed_default, or missing. Unsourced pet safety is never recommendable. If a fact cannot be sourced, either omit the plant from the launch catalog or store toxic with basis fail_closed_default (display: 'Safety not confirmed'). Ivy's dotted name pet_safety.cats_basis / pet_safety.dogs_basis maps literally onto these fields.",
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "cats_basis": {
+                    "const": "fail_closed_default"
+                  }
+                },
+                "required": [
+                  "cats_basis"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "cats": {
+                    "const": "toxic"
+                  }
+                },
+                "required": [
+                  "cats"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "dogs_basis": {
+                    "const": "fail_closed_default"
+                  }
+                },
+                "required": [
+                  "dogs_basis"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "dogs": {
+                    "const": "toxic"
+                  }
+                },
+                "required": [
+                  "dogs"
+                ]
+              }
+            }
+          ]
+        },
+        "human_safety": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "humans"
+          ],
+          "properties": {
+            "humans": {
+              "$ref": "#/$defs/toxicity"
+            },
+            "basis": {
+              "$ref": "#/$defs/safety_basis"
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "description": "Required. humans is toxic|non_toxic with NO null. Do not infer this from pet_safety. Used when the quiz kids answers are yes or visiting. Optional basis (sourced | fail_closed_default) is purely additive display metadata; it does not change matching. Hard filters ignore basis: toxic remains toxic whether the basis is sourced, fail_closed_default, or missing. A missing basis means unknown; display treats it as sourced (legacy record). When basis is fail_closed_default, display 'Safety not confirmed' instead of 'Toxic'. Ivy's dotted name human_safety.basis maps literally onto this field.",
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "basis": {
+                    "const": "fail_closed_default"
+                  }
+                },
+                "required": [
+                  "basis"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "humans": {
+                    "const": "toxic"
+                  }
+                },
+                "required": [
+                  "humans"
+                ]
+              }
+            }
+          ]
+        },
+        "personality_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/personality_tag"
+          }
+        },
+        "images": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/image"
+          },
+          "description": "Sourced, freely and commercially licensed photos of the actual plant for the result page and plant guides. At least one image. alt and attribution_text are required on every entry. Crops and resizes allowed only with modifications[] and a matching note in attribution_text. No overlays. These photos are not used on the share card."
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "common_name",
+            "scientific_name",
+            "family",
+            "care_level",
+            "light",
+            "water_cadence",
+            "water_need",
+            "mature_size",
+            "space_class",
+            "indoor_outdoor",
+            "pet_safety",
+            "human_safety"
+          ],
+          "properties": {
+            "common_name": {
+              "$ref": "#/$defs/source"
+            },
+            "other_common_names": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scientific_name": {
+              "$ref": "#/$defs/source"
+            },
+            "family": {
+              "$ref": "#/$defs/source"
+            },
+            "care_level": {
+              "$ref": "#/$defs/source"
+            },
+            "light": {
+              "$ref": "#/$defs/source"
+            },
+            "water_cadence": {
+              "$ref": "#/$defs/source"
+            },
+            "water_need": {
+              "$ref": "#/$defs/source"
+            },
+            "water_interval_days": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "humidity": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/source"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mature_size": {
+              "$ref": "#/$defs/source"
+            },
+            "space_class": {
+              "$ref": "#/$defs/source"
+            },
+            "indoor_outdoor": {
+              "$ref": "#/$defs/source"
+            },
+            "pet_safety": {
+              "$ref": "#/$defs/source"
+            },
+            "human_safety": {
+              "$ref": "#/$defs/source"
+            }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flag"
+          }
+        }
+      }
+    },
+    "license_excluded": {
+      "description": "Licenses that must never appear on plant.images[].license. NC and ND are both prohibited (including NC-SA, NC-ND, and ND combined with BY).",
+      "enum": [
+        "CC-BY-NC-4.0",
+        "CC BY-NC 4.0",
+        "CC-BY-NC-3.0",
+        "CC BY-NC 3.0",
+        "CC-BY-NC-2.0",
+        "CC BY-NC 2.0",
+        "CC-BY-NC-SA-4.0",
+        "CC BY-NC-SA 4.0",
+        "CC-BY-NC-SA-3.0",
+        "CC BY-NC-SA 3.0",
+        "CC-BY-NC-SA-2.0",
+        "CC BY-NC-SA 2.0",
+        "CC-BY-ND-4.0",
+        "CC BY-ND 4.0",
+        "CC-BY-ND-3.0",
+        "CC BY-ND 3.0",
+        "CC-BY-ND-2.0",
+        "CC BY-ND 2.0",
+        "CC-BY-NC-ND-4.0",
+        "CC BY-NC-ND 4.0",
+        "CC-BY-NC-ND-3.0",
+        "CC BY-NC-ND 3.0",
+        "CC-BY-NC-ND-2.0",
+        "CC BY-NC-ND 2.0"
+      ]
+    }
+  }
+}

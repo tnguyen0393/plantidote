@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import plants from "@/data/plants.json";
 import types from "@/data/types.json";
-import { SITE_URL, slugForType } from "@/lib/site";
+import { SITE_URL, isLiveType, slugForType } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/contact/`,
     `${SITE_URL}/privacy/`,
     `${SITE_URL}/disclosure/`,
-    ...types.map((type) => `${SITE_URL}/result/${slugForType(type.id)}/`),
+    ...types.filter((type) => isLiveType(type)).map((type) => `${SITE_URL}/result/${slugForType(type.id)}/`),
     ...plants.map((plant) => `${SITE_URL}/plants/${plant.id}/`),
   ];
   return urls.map((url) => ({ url, lastModified: now }));

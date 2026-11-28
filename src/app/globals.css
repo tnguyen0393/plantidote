@@ -197,6 +197,42 @@ main { padding-bottom: 2rem; }
   border-color: var(--blue);
 }
 
+.choice-plain {
+  grid-template-columns: 1fr;
+}
+
+.care-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+  padding: 0.12rem 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.care-easy {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.care-moderate {
+  background: var(--lav);
+  color: var(--ink);
+}
+
+.care-challenging {
+  background: var(--blue);
+  color: var(--bg);
+}
+
+.care-copy {
+  margin: 0 0 0.45rem;
+}
+
 .quiz-actions {
   display: flex;
   flex-wrap: wrap;

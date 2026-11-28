@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ResultPicks from "@/components/ResultPicks";
+import artTypes from "@/data/art-types.json";
+import plants from "@/data/plants.json";
 import types from "@/data/types.json";
+import { characterAlt } from "@/lib/character-alt";
 import { accentForSlug } from "@/lib/palette";
-import { SITE_URL, characterSrc, slugForType, typeIdForSlug } from "@/lib/site";
+import { SITE_URL, characterSrc, isLiveType, slugForType, typeIdForSlug } from "@/lib/site";
 
 type Params = { type: string };
 
+const familyById: Record<string, string> = {};
+for (const plant of plants) {
+  if (plant.family) familyById[plant.id] = plant.family;
+}
+
 export function generateStaticParams(): Params[] {
-  return types.map((type) => ({ type: slugForType(type.id) }));
+  return types.filter((type) => isLiveType(type)).map((type) => ({ type: slugForType(type.id) }));
 }
 
 export async function generateMetadata({
@@ -18,7 +26,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { type: slug } = await params;
   const id = typeIdForSlug(slug);
-  const type = types.find((item) => item.id === id);
+  const type = types.find((item) => item.id === id && isLiveType(item));
   if (!type) return {};
   const url = `${SITE_URL}/result/${slug}/`;
   const description = type.blurb;
@@ -45,7 +53,7 @@ export async function generateMetadata({
 export default async function ResultPage({ params }: { params: Promise<Params> }) {
   const { type: slug } = await params;
   const id = typeIdForSlug(slug);
-  const type = types.find((item) => item.id === id);
+  const type = types.find((item) => item.id === id && isLiveType(item));
   if (!type || !id) notFound();
   const accent = accentForSlug(slug);
   const url = `${SITE_URL}/result/${slug}/`;
@@ -63,7 +71,11 @@ export default async function ResultPage({ params }: { params: Promise<Params> }
       <div className="hero-type">
         <img
           src={characterSrc(slug)}
-          alt={type.character.alt}
+          alt={characterAlt(
+            id,
+            Object.values(artTypes),
+            types.find((item) => item.id === id)?.character.alt ?? "",
+          )}
           width={1024}
           height={1024}
           style={{ background: accent.tint }}
@@ -73,7 +85,7 @@ export default async function ResultPage({ params }: { params: Promise<Params> }
           <p>{type.blurb}</p>
         </div>
       </div>
-      <ResultPicks typeId={id} slug={slug} />
+      <ResultPicks typeId={id} slug={slug} familyById={familyById} />
     </main>
   );
 }

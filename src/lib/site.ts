@@ -1,3 +1,5 @@
+import answerAlts from "../data/answers_alt.json" with { type: "json" };
+
 /** Placeholder until a domain is confirmed. Override with NEXT_PUBLIC_SITE_URL at build time. */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://plantidote.pages.dev"
@@ -5,9 +7,9 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Plantidote";
 
-/** Spec hook. Not rewritten marketing copy. */
+/** Homepage sentence and the default meta description. */
 export const SITE_HOOK =
-  "A fun 'which plant are you' personality result plus practical, easy-care indoor plant picks.";
+  "A fun 'which plant are you' personality result plus practical indoor plant picks that fit your personality, each labeled easy, moderate or challenging.";
 
 export const TYPE_SLUGS: Record<string, string> = {
   low_key_legend: "low-key-legend",
@@ -32,21 +34,36 @@ export function characterSrc(slug: string): string {
   return `/art/characters/char_${slug}.png`;
 }
 
-const QUESTION_FILE: Record<string, string> = {
-  q_light: "q01",
-  q_time: "q02",
-  q_travel: "q03",
-  q_pets: "q04",
-  q_kids: "q05",
-  q_place: "q06",
-  q_space: "q07",
-  q_air: "q08",
-  q_love: "q09",
-  q_weekend: "q10",
-};
+export function isLiveType(type: { id: string; live?: boolean }): boolean {
+  return type.live !== false && Object.prototype.hasOwnProperty.call(TYPE_SLUGS, type.id);
+}
 
-export function answerImage(questionId: string, answerId: string): string {
-  const qn = QUESTION_FILE[questionId];
-  const slug = answerId.replace(/^a_/, "").replaceAll("_", "-");
-  return `/art/answers/answer_${qn}_${slug}.png`;
+export type AnswerArt = { file: string; alt: string };
+
+/**
+ * `answers_alt.json` is keyed by filename (`answer_q04_travel-never.png`).
+ * The map key is the answer id (`a_travel_never`). The question number in the
+ * filename is discarded so a later renumber does not change the lookup.
+ */
+function answerIdForFile(file: string): string {
+  const stem = file.endsWith(".png") ? file.slice(0, -".png".length) : file;
+  const slug = stem.slice(stem.indexOf("_", "answer".length + 1) + 1);
+  return `a_${slug.replaceAll("-", "_")}`;
+}
+
+const artByAnswerId: Record<string, AnswerArt> = {};
+for (const [file, alt] of Object.entries(answerAlts)) {
+  const id = answerIdForFile(file);
+  if (artByAnswerId[id]) throw new Error(`duplicate answer art ${id}`);
+  artByAnswerId[id] = { file, alt };
+}
+
+export function answerArt(answerId: string): AnswerArt {
+  const row = artByAnswerId[answerId];
+  if (!row) throw new Error(`no art for answer ${answerId}`);
+  return row;
+}
+
+export function answerImage(answerId: string): string {
+  return `/art/answers/${answerArt(answerId).file}`;
 }

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fallbackNote } from "../src/lib/fallback-copy.ts";
+import { TYPE_SLUGS, answerArt, answerImage } from "../src/lib/site.ts";
 import {
   ELIGIBLE_COUNT_TEMPLATES,
   UNLOCK_TIP_TEMPLATES,
@@ -19,8 +20,10 @@ function readJson(rel: string) {
   return JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
 }
 
-const questions = readJson("src/data/questions.json");
-const types = readJson("src/data/types.json") as TypeRecord[];
+// v3.1 golden cases and the challenging-plant exclusion stay on the v3 module.
+// Runtime questions and types are spec v4 and are not what this file scores.
+const questions = readJson("reference/python/questions.json");
+const types = readJson("reference/python/types.json") as TypeRecord[];
 const fixtures = readJson("src/data/fixtures.json") as PlantRecord[];
 const emptyPath = readJson("reference/python/fixtures_empty_path.json") as PlantRecord[];
 const expected = readJson("tests/expected.json") as {
@@ -68,7 +71,7 @@ test("partial fixture note states the honest count and does not drop safety", ()
   assert.doesNotMatch(note, /re-answer|ignore your pet/i);
 });
 
-test("challenging plants stay out of quiz results", () => {
+test("v3.1 scorer still excludes challenging plants", () => {
   const challenging = ["gloxinia", "babys-tears", "string-of-pearls"];
   const permissive = [
     "a_light_direct",
@@ -132,24 +135,82 @@ test("catalog scoring fields match plants.json", () => {
   }
 });
 
+test("prayer-plant fail-closed pet toxicity stays out of pet paths", () => {
+  const plants = readJson("src/data/plants.json") as PlantRecord[];
+  const prayer = plants.find((plant) => plant.id === "prayer-plant");
+  assert.ok(prayer);
+  assert.equal(prayer.pet_safety?.cats, "toxic");
+  assert.equal(prayer.pet_safety?.dogs, "toxic");
+  const permissive = [
+    "a_light_direct",
+    "a_time_all",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_normal",
+    "a_love_smother",
+    "a_wk_market",
+  ];
+  const withCat = permissive.map((id) => (id === "a_pets_none" ? "a_pets_cat" : id));
+  const withDog = permissive.map((id) => (id === "a_pets_none" ? "a_pets_dog" : id));
+  const withBoth = permissive.map((id) => (id === "a_pets_none" ? "a_pets_zoo" : id));
+  assert.equal(score(permissive, [prayer], "production", answerMap, types).plants.includes("prayer-plant"), true);
+  for (const answers of [withCat, withDog, withBoth]) {
+    const result = score(answers, [prayer], "production", answerMap, types);
+    assert.equal(result.eligible_count, 0);
+    assert.equal(result.plants.includes("prayer-plant"), false);
+  }
+  for (const rel of ["src/data/plants.json", "src/data/catalog.json"]) {
+    const catalog = readJson(rel) as PlantRecord[];
+    for (const answers of [withCat, withDog, withBoth]) {
+      const result = score(answers, catalog, "production", answerMap, types);
+      assert.equal(result.plants.includes("prayer-plant"), false, rel);
+      assert.equal(result.top_plants.includes("prayer-plant"), false, rel);
+    }
+  }
+});
+
+test("scorer ignores safety basis fields", () => {
+  const plants = readJson("src/data/plants.json") as PlantRecord[];
+  const withBasis = plants.map((plant) => ({
+    ...plant,
+    pet_safety: plant.pet_safety
+      ? {
+          ...plant.pet_safety,
+          cats_basis: "fail_closed_default" as const,
+          dogs_basis: "sourced" as const,
+        }
+      : plant.pet_safety,
+    human_safety: plant.human_safety
+      ? { ...plant.human_safety, basis: "fail_closed_default" as const }
+      : plant.human_safety,
+  }));
+  const answers = [
+    "a_light_direct",
+    "a_time_all",
+    "a_travel_never",
+    "a_pets_zoo",
+    "a_kids_yes",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_normal",
+    "a_love_smother",
+    "a_wk_market",
+  ];
+  assert.deepStrictEqual(
+    score(answers, withBasis, "production", answerMap, types),
+    score(answers, plants, "production", answerMap, types),
+  );
+});
+
 test("answer tiles and characters exist", () => {
-  const qIndex: Record<string, string> = {
-    q_light: "q01",
-    q_time: "q02",
-    q_travel: "q03",
-    q_pets: "q04",
-    q_kids: "q05",
-    q_place: "q06",
-    q_space: "q07",
-    q_air: "q08",
-    q_love: "q09",
-    q_weekend: "q10",
-  };
   for (const question of questions) {
     for (const answer of question.answers) {
-      const slug = answer.id.replace(/^a_/, "").replaceAll("_", "-");
-      const file = path.join(root, "public/art/answers", `answer_${qIndex[question.id]}_${slug}.png`);
-      assert.ok(fs.existsSync(file), file);
+      const src = answerImage(answer.id);
+      assert.equal(src.includes("undefined"), false, answer.id);
+      assert.ok(fs.existsSync(path.join(root, "public", src.slice(1))), src);
     }
   }
   for (const slug of [
@@ -177,28 +238,30 @@ function contrast(a: string, b: string): number {
 
 test("answer alt text matches answers_alt.json", () => {
   const alts = readJson("src/data/answers_alt.json") as Record<string, string>;
-  const qIndex: Record<string, string> = {
-    q_light: "q01",
-    q_time: "q02",
-    q_travel: "q03",
-    q_pets: "q04",
-    q_kids: "q05",
-    q_place: "q06",
-    q_space: "q07",
-    q_air: "q08",
-    q_love: "q09",
-    q_weekend: "q10",
-  };
   const seen = new Set<string>();
   for (const question of questions) {
     for (const answer of question.answers) {
-      const slug = answer.id.replace(/^a_/, "").replaceAll("_", "-");
-      const file = `answer_${qIndex[question.id]}_${slug}.png`;
-      seen.add(file);
-      assert.equal(answer.visual.alt, alts[file], file);
+      const art = answerArt(answer.id);
+      seen.add(art.file);
+      assert.equal(answer.visual.alt, alts[art.file], answer.id);
+      assert.equal(answer.visual.alt, art.alt, answer.id);
+      assert.equal(answerImage(answer.id), `/art/answers/${art.file}`);
     }
   }
-  assert.deepEqual([...seen].sort(), Object.keys(alts).sort());
+  assert.equal(Object.keys(alts).length, 42);
+  const extra = Object.keys(alts).filter((file) => !seen.has(file)).sort();
+  assert.deepEqual(extra, [
+    "answer_q03_exp-fussy.png",
+    "answer_q03_exp-new.png",
+    "answer_q03_exp-propagate.png",
+    "answer_q03_exp-some.png",
+  ]);
+  for (const file of Object.keys(alts)) {
+    assert.ok(fs.existsSync(path.join(root, "public/art/answers", file)), file);
+  }
+  for (const id of ["a_exp_new", "a_exp_some", "a_exp_fussy", "a_exp_propagate"]) {
+    assert.ok(fs.existsSync(path.join(root, "public", answerImage(id).slice(1))), id);
+  }
 });
 
 test("count templates match quiz spec v3.1", () => {
@@ -283,6 +346,7 @@ test("text on type accents and site colors clears WCAG AA", () => {
   ];
   for (const row of Object.values(art)) {
     pairs.push(["#F3F6ED", row.accent.dark, 4.5]);
+    pairs.push([row.accent.dark, "#F3F6ED", 4.5]);
     pairs.push(["#000000", row.accent.tint, 4.5]);
     pairs.push(["#000000", row.accent.fill, 4.5]);
   }
@@ -290,4 +354,51 @@ test("text on type accents and site colors clears WCAG AA", () => {
     const ratio = contrast(fg, bg);
     assert.ok(ratio >= min, `${fg} on ${bg} = ${ratio.toFixed(2)} < ${min}`);
   }
+});
+
+test("v4 art is on the site and the two new types stay inactive", () => {
+  assert.equal(TYPE_SLUGS.bloom_chaser, undefined);
+  assert.equal(TYPE_SLUGS.plant_nerd, undefined);
+  const runtimeTypes = readJson("src/data/types.json") as { id: string; live?: boolean }[];
+  for (const id of ["bloom_chaser", "plant_nerd"]) {
+    assert.equal(runtimeTypes.find((type) => type.id === id)?.live, false);
+  }
+  const questionsText = fs.readFileSync(path.join(root, "src/data/questions.json"), "utf8");
+  assert.equal(questionsText.includes("q_experience"), true);
+
+  const art = readJson("src/data/art-types.json") as Record<
+    string,
+    { art_alt?: string; card_alt?: string; character_alt?: string; spec_source?: string }
+  >;
+  assert.deepEqual(Object.keys(art), [
+    "low-key-legend",
+    "jungle-romantic",
+    "sun-worshipper",
+    "cozy-homebody",
+    "tiny-curator",
+    "helicopter-plant-parent",
+    "bloom-chaser",
+    "plant-nerd",
+  ]);
+  for (const slug of Object.keys(art)) {
+    assert.equal(typeof art[slug].art_alt, "string", slug);
+    assert.equal(typeof art[slug].card_alt, "string", slug);
+    assert.equal(art[slug].character_alt, undefined, slug);
+  }
+  for (const slug of ["bloom-chaser", "plant-nerd"]) {
+    assert.match(art[slug].spec_source ?? "", /v4/);
+    for (const name of [`char_${slug}.png`, `char_${slug}_512.png`, `char_${slug}_256.png`, `char_${slug}.svg`]) {
+      assert.ok(fs.existsSync(path.join(root, "public/art/characters", name)), name);
+    }
+    for (const name of [`card_${slug}_og.png`, `card_${slug}_square.png`]) {
+      assert.ok(fs.existsSync(path.join(root, "public/art/cards", name)), name);
+    }
+  }
+  const quizSrc = fs.readFileSync(path.join(root, "src/components/Quiz.tsx"), "utf8");
+  assert.equal(quizSrc.includes("answerImage(answer.id)"), true);
+  assert.equal(quizSrc.includes("q0"), false);
+  const tileNames = fs.readdirSync(path.join(root, "public/art/answers"));
+  assert.equal(tileNames.some((name) => name.startsWith("answer_q03_travel")), false);
+  assert.equal(tileNames.some((name) => name.startsWith("answer_q10_wk")), false);
+  assert.equal(tileNames.filter((name) => name.startsWith("answer_q03_")).length, 4);
 });

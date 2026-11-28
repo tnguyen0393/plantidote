@@ -1,0 +1,243 @@
+[
+  {
+    "id": "synthetic-ch-pattern-prayer",
+    "common_name": "Synthetic ch pattern prayer",
+    "scientific_name": "Synthetica fixture",
+    "family": "Marantaceae",
+    "indoor_outdoor": "indoor",
+    "light": [
+      "bright_indirect",
+      "medium"
+    ],
+    "care_level": "challenging",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "SYNTHETIC TEST FIXTURE"
+    },
+    "space_class": "small",
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "humidity": "high",
+    "personality_tags": [
+      "humidity_lover",
+      "attention_lover",
+      "collector",
+      "pet_friendly"
+    ],
+    "synthetic": true
+  },
+  {
+    "id": "synthetic-ch-moth-bloom",
+    "common_name": "Synthetic ch moth bloom",
+    "scientific_name": "Synthetica fixture",
+    "family": "Orchidaceae",
+    "indoor_outdoor": "indoor",
+    "light": [
+      "bright_indirect"
+    ],
+    "care_level": "challenging",
+    "water_need": "medium",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "SYNTHETIC TEST FIXTURE"
+    },
+    "space_class": "small",
+    "mature_size": {
+      "height_in_max": 18
+    },
+    "humidity": "average",
+    "personality_tags": [
+      "flowering",
+      "attention_lover",
+      "collector",
+      "compact",
+      "pet_friendly"
+    ],
+    "synthetic": true
+  },
+  {
+    "id": "synthetic-ch-elephant-ear",
+    "common_name": "Synthetic ch elephant ear",
+    "scientific_name": "Synthetica fixture",
+    "family": "Araceae",
+    "indoor_outdoor": "indoor",
+    "light": [
+      "bright_indirect"
+    ],
+    "care_level": "challenging",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "toxic",
+      "notes": "SYNTHETIC TEST FIXTURE"
+    },
+    "space_class": "medium",
+    "mature_size": {
+      "height_in_max": 48
+    },
+    "humidity": "high",
+    "personality_tags": [
+      "lush",
+      "statement_size",
+      "humidity_lover",
+      "collector"
+    ],
+    "synthetic": true
+  },
+  {
+    "id": "synthetic-ch-snap-trap",
+    "common_name": "Synthetic ch snap trap",
+    "scientific_name": "Synthetica fixture",
+    "family": "Droseraceae",
+    "indoor_outdoor": "indoor",
+    "light": [
+      "full_sun"
+    ],
+    "care_level": "challenging",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "SYNTHETIC TEST FIXTURE"
+    },
+    "space_class": "small",
+    "mature_size": {
+      "height_in_max": 6
+    },
+    "humidity": "high",
+    "personality_tags": [
+      "sun_lover",
+      "collector",
+      "compact",
+      "pet_friendly"
+    ],
+    "synthetic": true
+  },
+  {
+    "id": "synthetic-ch-lace-fern",
+    "common_name": "Synthetic ch lace fern",
+    "scientific_name": "Synthetica fixture",
+    "family": "Pteridaceae",
+    "indoor_outdoor": "indoor",
+    "light": [
+      "medium",
+      "low"
+    ],
+    "care_level": "challenging",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "SYNTHETIC TEST FIXTURE"
+    },
+    "space_class": "small",
+    "mature_size": {
+      "height_in_max": 18
+    },
+    "humidity": "high",
+    "personality_tags": [
+      "humidity_lover",
+      "lush",
+      "attention_lover",
+      "pet_friendly"
+    ],
+    "synthetic": true
+  },
+  {
+    "id": "synthetic-ch-bead-vine",
+    "common_name": "Synthetic ch bead vine",
+    "scientific_name": "Synthetica fixture",
+    "family": "Asteraceae",
+    "indoor_outdoor": "indoor",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "challenging",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "toxic",
+      "notes": "SYNTHETIC TEST FIXTURE"
+    },
+    "space_class": "small",
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "humidity": "low",
+    "personality_tags": [
+      "trailing",
+      "sculptural",
+      "collector"
+    ],
+    "synthetic": true
+  },
+  {
+    "id": "synthetic-missing-care",
+    "common_name": "Synthetic missing care",
+    "scientific_name": "Synthetica fixture",
+    "family": "Begoniaceae",
+    "indoor_outdoor": "indoor",
+    "light": [
+      "bright_indirect",
+      "low"
+    ],
+    "care_level": null,
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "SYNTHETIC TEST FIXTURE"
+    },
+    "space_class": "small",
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "humidity": "average",
+    "personality_tags": [
+      "compact",
+      "low_light_tolerant",
+      "pet_friendly"
+    ],
+    "synthetic": true
+  }
+]

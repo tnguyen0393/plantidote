@@ -9,10 +9,16 @@ import {
   CHECK_BACK_LINE,
   ELIGIBLE_COUNT_TEMPLATES,
   renderTemplate,
-  type ScoreResult,
 } from "./scorer.ts";
 
-function tipsText(result: ScoreResult): string {
+type FallbackInput = {
+  status: string;
+  eligible_count: number;
+  unlock_hints: { tip_plain_words: string }[];
+  limiting_constraints: { id: string; plain_words: string }[];
+};
+
+function tipsText(result: FallbackInput): string {
   if (!result.unlock_hints.length) return "";
   return `${result.unlock_hints.map((hint) => hint.tip_plain_words).join(" ")} `;
 }
@@ -21,7 +27,7 @@ function tipsText(result: ScoreResult): string {
  * Honest fallback copy when fewer than 5 plants qualify.
  * Returns null when status is "ok".
  */
-export function fallbackNote(result: ScoreResult): string | null {
+export function fallbackNote(result: FallbackInput): string | null {
   if (result.status === "ok") return null;
   const n = result.eligible_count;
   const tip = tipsText(result);

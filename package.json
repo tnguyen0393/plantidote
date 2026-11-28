@@ -9,7 +9,7 @@
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts && python3 reference/python/v4/validate_invariants_v4.py && python3 reference/python/v4/fallback_tests_v4.py && python3 reference/python/v4/run_all.py"
   },
   "dependencies": {
     "next": "^16.4.6",
@@ -20,6 +20,8 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "typescript": "^6.0.3"

@@ -27,7 +27,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -161,7 +163,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists African Violet (Saintpaulia ionantha, the former name of Streptocarpus ionanthus) as considered safe and not toxic. Utah lists African Violet on the non-toxic list."
+      "notes": "UConn lists African Violet (Saintpaulia ionantha, the former name of Streptocarpus ionanthus) as considered safe and not toxic. Utah lists African Violet on the non-toxic list.",
+      "basis": "sourced"
     }
   },
   {
@@ -198,7 +201,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Saponins, anthraquinones",
-      "clinical_signs": "Vomiting (not horses), lethargy, diarrhea. The gel is considered edible."
+      "clinical_signs": "Vomiting (not horses), lethargy, diarrhea. The gel is considered edible.",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -312,7 +317,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: Poisonous to Humans; poisonous through ingestion or dermatitis; anthraquinone glycoside."
+      "notes": "NCSU: Poisonous to Humans; poisonous through ingestion or dermatitis; anthraquinone glycoside.",
+      "basis": "sourced"
     }
   },
   {
@@ -345,7 +351,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -457,7 +465,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "NCSU Pilea microphylla: non-toxic to humans and pets. UConn also lists Pilea spp. among safe houseplants."
+      "notes": "NCSU Pilea microphylla: non-toxic to humans and pets. UConn also lists Pilea spp. among safe houseplants.",
+      "basis": "sourced"
     }
   },
   {
@@ -493,7 +502,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -621,7 +632,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "Massachusetts and Rhode Island Poison Center 'Safe Plants' list (indoor plants safe around young children) names Peperomia obtusifolia. 'Non-toxic' means a nibble is unlikely to cause symptoms, not that the plant is food; keep all plants out of reach of very young children."
+      "notes": "Massachusetts and Rhode Island Poison Center 'Safe Plants' list (indoor plants safe around young children) names Peperomia obtusifolia. 'Non-toxic' means a nibble is unlikely to cause symptoms, not that the plant is food; keep all plants out of reach of very young children.",
+      "basis": "sourced"
     }
   },
   {
@@ -656,7 +668,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -771,7 +785,8 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists Boston Fern (Nephrolepis exaltata) as considered safe and not toxic. Utah lists ferns on the non-toxic list. Lee County lists Boston Fern under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices)."
+      "notes": "UConn lists Boston Fern (Nephrolepis exaltata) as considered safe and not toxic. Utah lists ferns on the non-toxic list. Lee County lists Boston Fern under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices).",
+      "basis": "sourced"
     }
   },
   {
@@ -807,7 +822,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -928,7 +945,8 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "Approved as non_toxic (Ivy, 2026-11-27). Tien may veto; if he does, revert human_safety, pet_safety, and the pet_friendly tag together to the plants.patch-batch3.json burros-tail record. Exact-species sources list Sedum morganianum as non-toxic to people: UConn 'Houseplants: Safe and Toxic Varieties' (Donkey's tail, Sedum morganianum) and UNL Extension (Lancaster County) 'Toxicity of Common Houseplants' (Donkey Tail, Sedum morganianum, non-toxic). NCSU also says stems and leaves can be eaten, with stomach upset possible in large quantities. Utah Poison Control's PlantGuide lists 'Donkey's Tail' as toxic but names only that common name, so under the project rule it cannot outweigh the exact-species sources. 'Donkey's tail' is also a common name of Euphorbia myrsinites (a toxic spurge). Not a food; keep out of reach of very young children."
+      "notes": "Approved as non_toxic (Ivy, 2026-11-27). Tien may veto; if he does, revert human_safety, pet_safety, and the pet_friendly tag together to the plants.patch-batch3.json burros-tail record. Exact-species sources list Sedum morganianum as non-toxic to people: UConn 'Houseplants: Safe and Toxic Varieties' (Donkey's tail, Sedum morganianum) and UNL Extension (Lancaster County) 'Toxicity of Common Houseplants' (Donkey Tail, Sedum morganianum, non-toxic). NCSU also says stems and leaves can be eaten, with stomach upset possible in large quantities. Utah Poison Control's PlantGuide lists 'Donkey's Tail' as toxic but names only that common name, so under the project rule it cannot outweigh the exact-species sources. 'Donkey's tail' is also a common name of Euphorbia myrsinites (a toxic spurge). Not a food; keep out of reach of very young children.",
+      "basis": "sourced"
     }
   },
   {
@@ -963,7 +981,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -1082,7 +1102,8 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists Cast Iron Plant (Aspidistra elatior) as considered safe and not toxic. Utah lists Aspidistra (Cast Iron Plant) on the non-toxic list."
+      "notes": "UConn lists Cast Iron Plant (Aspidistra elatior) as considered safe and not toxic. Utah lists Aspidistra (Cast Iron Plant) on the non-toxic list.",
+      "basis": "sourced"
     }
   },
   {
@@ -1115,7 +1136,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Insoluble calcium oxalates",
-      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing"
+      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -1251,7 +1274,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: this plant contains calcium oxalate crystals, which are toxic if ingested or if the juice/sap is touched (dermatitis). UConn lists Chinese Evergreen (Aglaonema spp.) as toxic."
+      "notes": "NCSU: this plant contains calcium oxalate crystals, which are toxic if ingested or if the juice/sap is touched (dermatitis). UConn lists Chinese Evergreen (Aglaonema spp.) as toxic.",
+      "basis": "sourced"
     }
   },
   {
@@ -1281,7 +1305,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -1410,7 +1436,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "NCSU Pilea peperomioides: safe for pets and children. UConn also lists Pilea spp. among safe houseplants."
+      "notes": "NCSU Pilea peperomioides: safe for pets and children. UConn also lists Pilea spp. among safe houseplants.",
+      "basis": "sourced"
     }
   },
   {
@@ -1443,7 +1470,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -1576,7 +1605,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "NCSU (Schlumbergera × buckleyi): 'It is non-toxic and can be safely used in homes with pets or children.' Lee County Extension lists Christmas / Thanksgiving cactus (Schlumbergera spp.) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices). UConn Extension and the Utah Poison Control Center also list Christmas cactus among plants considered safe and not toxic."
+      "notes": "NCSU (Schlumbergera × buckleyi): 'It is non-toxic and can be safely used in homes with pets or children.' Lee County Extension lists Christmas / Thanksgiving cactus (Schlumbergera spp.) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices). UConn Extension and the Utah Poison Control Center also list Christmas cactus among plants considered safe and not toxic.",
+      "basis": "sourced"
     },
     "images": [
       {
@@ -1628,7 +1658,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -1745,7 +1777,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "No second exact-species human-safety source was accepted, so humans stay fail-closed (toxic). UNL Extension lists 'Emerald Ripple—(Peperomia caperata) non-toxic', but Ivy ruled (2026-11-27) that UNL cannot be the sole source for a safe claim, because that list rates some known-toxic plants (for example Dracaena fragrans and Sansevieria trifasciata) as non-toxic. A quick targeted search found a DocsLib copy of a 'University of California, Davis, Medical Center, Regional Poison Control Center' spreadsheet with the exact-species line 'Emerald Ripple Peperomia caperata' rated 1 (Non-toxic) (https://docslib.org/doc/5772734/toxic-plants-xlsx), but no official URL was found, and the same list rates 'Dracaena Species' as non-toxic, so it was not used. The UC Davis / Filmer 2012 brochure lists only Peperomia spp. (genus). UConn and Utah likewise list Peperomia / Peperomia spp. only. human_safety.humans is toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous. The plant stays in the catalog."
+      "notes": "No second exact-species human-safety source was accepted, so humans stay fail-closed (toxic). UNL Extension lists 'Emerald Ripple—(Peperomia caperata) non-toxic', but Ivy ruled (2026-11-27) that UNL cannot be the sole source for a safe claim, because that list rates some known-toxic plants (for example Dracaena fragrans and Sansevieria trifasciata) as non-toxic. A quick targeted search found a DocsLib copy of a 'University of California, Davis, Medical Center, Regional Poison Control Center' spreadsheet with the exact-species line 'Emerald Ripple Peperomia caperata' rated 1 (Non-toxic) (https://docslib.org/doc/5772734/toxic-plants-xlsx), but no official URL was found, and the same list rates 'Dracaena Species' as non-toxic, so it was not used. The UC Davis / Filmer 2012 brochure lists only Peperomia spp. (genus). UConn and Utah likewise list Peperomia / Peperomia spp. only. human_safety.humans is toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous. The plant stays in the catalog.",
+      "basis": "fail_closed_default"
     }
   },
   {
@@ -1776,7 +1809,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Insoluble calcium oxalates",
-      "clinical_signs": "Oral irritation, burning of the mouth, tongue, and lips, drooling, vomiting, difficulty swallowing (NCSU). PPH: mouth and GI irritation; dermal irritation from sap."
+      "clinical_signs": "Oral irritation, burning of the mouth, tongue, and lips, drooling, vomiting, difficulty swallowing (NCSU). PPH: mouth and GI irritation; dermal irritation from sap.",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -1903,7 +1938,8 @@
     "space_class": "large",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: poisonous if ingested; toxic to humans, cats, and dogs if ingested; insoluble calcium oxalates; oral irritation, burning of the mouth, tongue, and lips, drooling, vomiting, difficulty swallowing."
+      "notes": "NCSU: poisonous if ingested; toxic to humans, cats, and dogs if ingested; insoluble calcium oxalates; oral irritation, burning of the mouth, tongue, and lips, drooling, vomiting, difficulty swallowing.",
+      "basis": "sourced"
     }
   },
   {
@@ -1936,7 +1972,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -2060,7 +2098,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "NCSU Haworthia retusa: this plant is non-toxic, but the sap may cause skin irritation."
+      "notes": "NCSU Haworthia retusa: this plant is non-toxic, but the sap may cause skin irritation.",
+      "basis": "sourced"
     }
   },
   {
@@ -2094,7 +2133,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -2218,7 +2259,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "NCSU Haworthiopsis attenuata: non-toxic to pets and humans."
+      "notes": "NCSU Haworthiopsis attenuata: non-toxic to pets and humans.",
+      "basis": "sourced"
     }
   },
   {
@@ -2253,7 +2295,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Insoluble calcium oxalates",
-      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing"
+      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -2368,7 +2412,8 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: poisonous if ingested; #problem for children; calcium oxalate; oral irritation, swelling, drooling, vomiting, difficulty swallowing. UConn lists Philodendron spp. as toxic. Utah lists Philodendron as toxic."
+      "notes": "NCSU: poisonous if ingested; #problem for children; calcium oxalate; oral irritation, swelling, drooling, vomiting, difficulty swallowing. UConn lists Philodendron spp. as toxic. Utah lists Philodendron as toxic.",
+      "basis": "sourced"
     }
   },
   {
@@ -2408,7 +2453,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Unknown",
-      "clinical_signs": "Vomiting, depression, incoordination"
+      "clinical_signs": "Vomiting, depression, incoordination",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -2534,7 +2581,8 @@
     "space_class": "large",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists Jade Plant (Crassula argentea, a synonym of C. ovata) as considered safe and not toxic. Utah Poison Control lists Jade Plant on the non-toxic list. NCSU has pet-problem badges but no poisonous-to-humans statement; human_safety is not inferred from pet_safety."
+      "notes": "UConn lists Jade Plant (Crassula argentea, a synonym of C. ovata) as considered safe and not toxic. Utah Poison Control lists Jade Plant on the non-toxic list. NCSU has pet-problem badges but no poisonous-to-humans statement; human_safety is not inferred from pet_safety.",
+      "basis": "sourced"
     }
   },
   {
@@ -2565,7 +2613,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -2691,7 +2741,8 @@
     "space_class": "large",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "The archived UC Davis / UC Cooperative Extension safe-plant list names Lady palm (Rhapis excelsa) by exact species. UConn's 'most palms (Palmae) except fishtail' wording is genus/family-level and is no longer the human_safety source."
+      "notes": "The archived UC Davis / UC Cooperative Extension safe-plant list names Lady palm (Rhapis excelsa) by exact species. UConn's 'most palms (Palmae) except fishtail' wording is genus/family-level and is no longer the human_safety source.",
+      "basis": "sourced"
     }
   },
   {
@@ -2725,7 +2776,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": "None",
-      "clinical_signs": "Nausea, vomiting and loose stool"
+      "clinical_signs": "Nausea, vomiting and loose stool",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -2856,7 +2909,8 @@
     "space_class": "large",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: possible carcinogen if seeds are ingested by humans (cyclopropenoid fatty acids). NCSU also states 'Houseplants never produce seeds.' Recorded as toxic (fail closed) because a human ingestion hazard is sourced, with the note that typical indoor specimens do not produce seeds."
+      "notes": "NCSU: possible carcinogen if seeds are ingested by humans (cyclopropenoid fatty acids). NCSU also states 'Houseplants never produce seeds.' Recorded as toxic (fail closed) because a human ingestion hazard is sourced, with the note that typical indoor specimens do not produce seeds.",
+      "basis": "sourced"
     },
     "images": [
       {
@@ -2907,7 +2961,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Insoluble calcium oxalates",
-      "clinical_signs": "Oral irritation, intense burning and irritation of mouth, tongue and lips, excessive drooling, vomiting, difficulty swallowing."
+      "clinical_signs": "Oral irritation, intense burning and irritation of mouth, tongue and lips, excessive drooling, vomiting, difficulty swallowing.",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -3025,7 +3081,8 @@
     "space_class": "large",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: #poisonous; poisonous to humans; calcium oxalate; intense burning of mouth, tongue, and throat; nausea, vomiting, difficulty swallowing, drooling, diarrhea; cell sap may cause skin irritation."
+      "notes": "NCSU: #poisonous; poisonous to humans; calcium oxalate; intense burning of mouth, tongue, and throat; nausea, vomiting, difficulty swallowing, drooling, diarrhea; cell sap may cause skin irritation.",
+      "basis": "sourced"
     }
   },
   {
@@ -3063,7 +3120,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -3194,7 +3253,8 @@
     "space_class": "large",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "Lee County lists Parlor Palm (Chamaedorea elegans) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices). UConn states most palms (Palmae) are non-toxic except fishtail palm (Caryota spp.). NCSU notes juice from the fruit may cause skin irritation (poison severity low); houseplants rarely fruit. Assigned non_toxic with that dermatitis note."
+      "notes": "Lee County lists Parlor Palm (Chamaedorea elegans) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices). UConn states most palms (Palmae) are non-toxic except fishtail palm (Caryota spp.). NCSU notes juice from the fruit may cause skin irritation (poison severity low); houseplants rarely fruit. Assigned non_toxic with that dermatitis note.",
+      "basis": "sourced"
     }
   },
   {
@@ -3230,7 +3290,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Insoluble calcium oxalates",
-      "clinical_signs": "Oral irritation, intense burning and irritation of mouth, tongue and lips, excessive drooling, vomiting, difficulty swallowing."
+      "clinical_signs": "Oral irritation, intense burning and irritation of mouth, tongue and lips, excessive drooling, vomiting, difficulty swallowing.",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -3362,7 +3424,8 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: Poisonous to Humans / poisonous if ingested; #problem for children; calcium oxalate; severe mouth pain, burning of lips, tongue, and throat, drooling, vomiting, difficulty swallowing. UConn lists Spathiphyllum spp. as toxic. Utah lists Peace Lily as toxic."
+      "notes": "NCSU: Poisonous to Humans / poisonous if ingested; #problem for children; calcium oxalate; severe mouth pain, burning of lips, tongue, and throat, drooling, vomiting, difficulty swallowing. UConn lists Spathiphyllum spp. as toxic. Utah lists Peace Lily as toxic.",
+      "basis": "sourced"
     }
   },
   {
@@ -3395,7 +3458,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -3526,7 +3591,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "Kansas Poison Center (The University of Kansas Health System) plant page 'Peacock Plant', Also Known As: Calathea makoyana, Toxicity: Non-Toxic ('not poisonous or there is no known record of toxicity'); toxic parts: none. Calathea makoyana is the former name of Goeppertia makoyana. Keep all plants out of reach of very young children."
+      "notes": "Kansas Poison Center (The University of Kansas Health System) plant page 'Peacock Plant', Also Known As: Calathea makoyana, Toxicity: Non-Toxic ('not poisonous or there is no known record of toxicity'); toxic parts: none. Calathea makoyana is the former name of Goeppertia makoyana. Keep all plants out of reach of very young children.",
+      "basis": "sourced"
     }
   },
   {
@@ -3560,7 +3626,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -3675,7 +3743,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "NCSU Tulista pumila: non-toxic to animals and humans."
+      "notes": "NCSU Tulista pumila: non-toxic to animals and humans.",
+      "basis": "sourced"
     }
   },
   {
@@ -3711,7 +3780,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Insoluble calcium oxalates",
-      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing"
+      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -3808,6 +3879,11 @@
         "field": "personality_tags",
         "code": "tag_basis",
         "note": "trailing: NCSU: \"grown for its glossy, green or variegated leaves on cascading stems\"; NCSU: \"the trailing and climbing vines can grow as long as 40 feet\"; NCSU: \"This feature makes it well-suited for hanging baskets\" https://plants.ces.ncsu.edu/plants/epipremnum-aureum/ (verified 2026-11-27)."
+      },
+      {
+        "field": "personality_tags",
+        "code": "forgiving_of_neglect_with_wetter_wins_water_need",
+        "note": "forgiving_of_neglect is kept. MoBot Plant Finder (Epipremnum aureum) lists Tolerate: \"Rabbit, Deer, Drought, Heavy Shade, Dry Soil, Shallow-Rocky Soil.\" NCSU indoor culture: \"let the well-drained potting medium dry out between watering\" (cadence let_soil_dry_out). water_need remains high under the wetter-wins travel mapping because MoBot also says \"Keep soil consistently moist during the growing season.\" The tag reflects sourced drought tolerance and dry-between-waterings culture; water_need reflects the conservative wetter mapping."
       }
     ],
     "personality_tags": [
@@ -3834,7 +3910,8 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: Poisonous to Humans; poison severity medium; calcium oxalate crystals; oral irritation, swelling, drooling, vomiting, skin irritation, diarrhea."
+      "notes": "NCSU: Poisonous to Humans; poison severity medium; calcium oxalate crystals; oral irritation, swelling, drooling, vomiting, skin irritation, diarrhea.",
+      "basis": "sourced"
     }
   },
   {
@@ -3867,10 +3944,12 @@
     },
     "indoor_outdoor": "indoor",
     "pet_safety": {
-      "cats": "non_toxic",
-      "dogs": "non_toxic",
+      "cats": "toxic",
+      "dogs": "toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "fail_closed_default",
+      "dogs_basis": "fail_closed_default"
     },
     "sources": {
       "common_name": {
@@ -3915,9 +3994,9 @@
         "note": "Former indoor_outdoor value recoded to indoor for the indoor-only launch catalog."
       },
       "pet_safety": {
-        "source_url": "https://lee.ces.ncsu.edu/news/houseplants-are-they-safe-or-not/",
+        "source_url": "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/",
         "last_verified_date": "2026-11-27",
-        "note": "Lee County lists Prayer Plant / Calathea (Maranta and Goeppertia spp.) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices). UT Extension W1128-C lists Calathea and Maranta spp. as generally considered non-toxic for pets. NCSU species page has no pet badges. The ASPCA 'Prayer Plant' / Maranta list page is Calathea insignis, a different plant, and was not used."
+        "note": "Fail-closed default (2026-11-27), not a sourced finding that Maranta leuconeura is poisonous to pets. No exact-species pet-safety source was found. NCSU's species page has no pet badges or poison fields (this URL documents that check). ASPCA Prayer Plant, Maranta, and Red Veined Prayer pages all name Calathea insignis, not M. leuconeura, and were not used. ASPCA slugs herringbone-plant, rabbit-tracks, cathedral-windows, and ten-commandments returned 404; /toxic-and-non-toxic-plants/maranta-leuconeura returned no results. UF/IFAS St. Johns 'Houseplants, Pets, and Poison' (Aug 2023) lists Prayer Plant as Calathea insignis. Cornell's poisonous-plants database has no Maranta listing (absence is not a safe claim). Ireland NPIC lists 'Prayer Plant (Maranta leuconeura)' as low toxicity for cats and dogs, not non-toxic, and was not used as a safe-claim source. Lee County and UT Extension are Maranta spp. only. cats/dogs=toxic with cats_basis/dogs_basis=fail_closed_default. No pet_friendly tag was present."
       },
       "water_need": {
         "source_url": "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/",
@@ -3965,7 +4044,12 @@
       {
         "field": "personality_tags",
         "code": "tag_basis",
-        "note": "collector: NCSU: \"This plant is desired for its interesting, patterned foliage.\"; NCSU: leaves \"fold at night to resemble praying hands\"; NCSU: \"prominent red fishbone-patterned veins\" https://plants.ces.ncsu.edu/plants/maranta-leuconeura/ (verified 2026-11-27)."
+        "note": "collector: collector = the unusual pattern, form, or habit is documented in a source, and it is something plant people seek out or trade (NCSU 'desired for' / 'unique' / 'collection' / distinctive named pattern plus evidence of popularity or propagation), not merely pretty or compact. Care level is a separate field. Evidence: NCSU: \"This plant is desired for its interesting, patterned foliage.\" | NCSU: leaves \"fold at night to resemble praying hands\" | NCSU: \"prominent red fishbone-patterned veins\" (https://plants.ces.ncsu.edu/plants/maranta-leuconeura/)"
+      },
+      {
+        "field": "pet_safety",
+        "code": "fail_closed_default",
+        "note": "cats and dogs set to toxic because no exact-species pet source supports the previous non_toxic values. A missing basis would display as sourced, so the basis is set to fail_closed_default. Search notes are on sources.pet_safety."
       }
     ],
     "personality_tags": [
@@ -3992,7 +4076,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists Prayer Plant (Maranta leuconeura) as considered safe and not toxic. Utah lists Prayer Plant on the non-toxic list. Lee County lists Prayer Plant / Calathea (Maranta and Goeppertia spp.) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices)."
+      "notes": "UConn lists Prayer Plant (Maranta leuconeura) as considered safe and not toxic. Utah lists Prayer Plant on the non-toxic list. Lee County lists Prayer Plant / Calathea (Maranta and Goeppertia spp.) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices).",
+      "basis": "sourced"
     }
   },
   {
@@ -4026,7 +4111,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -4137,7 +4224,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27. UConn and Utah list Peperomia / Peperomia spp."
+      "notes": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27. UConn and Utah list Peperomia / Peperomia spp.",
+      "basis": "fail_closed_default"
     }
   },
   {
@@ -4174,7 +4262,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Saponins",
-      "clinical_signs": "Nausea, vomiting, diarrhea."
+      "clinical_signs": "Nausea, vomiting, diarrhea.",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -4299,7 +4389,8 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: toxic if ingested (saponins); symptoms can include vomiting (occasionally with blood), depression, nausea, diarrhea, anorexia, and hypersalivation. The sap can cause skin irritation."
+      "notes": "NCSU: toxic if ingested (saponins); symptoms can include vomiting (occasionally with blood), depression, nausea, diarrhea, anorexia, and hypersalivation. The sap can cause skin irritation.",
+      "basis": "sourced"
     },
     "images": [
       {
@@ -4349,7 +4440,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -4479,7 +4572,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists Spider Plant as considered safe and not toxic. Utah Poison Control lists Spider Plant on the non-toxic (safe and not poisonous) list. Lee County lists Spider Plant (Chlorophytum comosum) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices)."
+      "notes": "UConn lists Spider Plant as considered safe and not toxic. Utah Poison Control lists Spider Plant on the non-toxic (safe and not poisonous) list. Lee County lists Spider Plant (Chlorophytum comosum) under Pet- & Kid-Friendly Houseplants (Non-Toxic Choices).",
+      "basis": "sourced"
     }
   },
   {
@@ -4510,7 +4604,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -4637,7 +4733,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27. UConn and Utah list Peperomia / Peperomia spp."
+      "notes": "No exact-species human-safety source was found. The previously used statements are genus-level only and were withdrawn. human_safety.humans is set to toxic as a conservative fail-closed default so visiting-kids paths exclude the plant. This is not a sourced finding that the plant is poisonous to humans. The plant stays in the catalog. Ivy, 2026-11-27. UConn and Utah list Peperomia / Peperomia spp.",
+      "basis": "fail_closed_default"
     }
   },
   {
@@ -4673,7 +4770,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "calcium oxalate",
-      "clinical_signs": "Diarrhea and vomiting if leaves are consumed in quantity (NCSU). Lee County Extension: calcium oxalates cause intense oral pain, swelling, and stomach upset."
+      "clinical_signs": "Diarrhea and vomiting if leaves are consumed in quantity (NCSU). Lee County Extension: calcium oxalates cause intense oral pain, swelling, and stomach upset.",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -4791,7 +4890,8 @@
     "space_class": "medium",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU lists medium-severity poison characteristics (calcium oxalate) and a '#poisonous' badge. UF/IFAS: all parts of the plant are considered toxic if ingested (calcium oxalate crystals). Lee County Extension lists ZZ plant under High-Alert Toxic Houseplants (Keep Away from Pets & Kids)."
+      "notes": "NCSU lists medium-severity poison characteristics (calcium oxalate) and a '#poisonous' badge. UF/IFAS: all parts of the plant are considered toxic if ingested (calcium oxalate crystals). Lee County Extension lists ZZ plant under High-Alert Toxic Houseplants (Keep Away from Pets & Kids).",
+      "basis": "sourced"
     },
     "images": [
       {
@@ -4839,14 +4939,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists Purple Passion Plant (Gynura aurantiaca) as considered safe and not toxic. The UC Davis / UC Cooperative Extension safe-plant list names Purple velvet plant (Gynura aurantiaca)."
+      "notes": "UConn lists Purple Passion Plant (Gynura aurantiaca) as considered safe and not toxic. The UC Davis / UC Cooperative Extension safe-plant list names Purple velvet plant (Gynura aurantiaca).",
+      "basis": "sourced"
     },
     "personality_tags": [
       "low_maintenance",
@@ -4983,14 +5086,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Roundleaf fern (Pellaea rotundifolia)."
+      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Roundleaf fern (Pellaea rotundifolia).",
+      "basis": "sourced"
     },
     "personality_tags": [
       "low_maintenance",
@@ -5132,14 +5238,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "medium",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Staghorn fern (Platycerium bifurcatum)."
+      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Staghorn fern (Platycerium bifurcatum).",
+      "basis": "sourced"
     },
     "personality_tags": [
       "sculptural",
@@ -5279,14 +5388,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Holly fern (Cyrtomium falcatum)."
+      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Holly fern (Cyrtomium falcatum).",
+      "basis": "sourced"
     },
     "personality_tags": [
       "low_light_tolerant",
@@ -5435,14 +5547,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "large",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists Zebra Plant (Aphelandra squarrosa) as considered safe and not toxic. The UC Davis / UC Cooperative Extension safe-plant list also names Aphelandra squarrosa."
+      "notes": "UConn lists Zebra Plant (Aphelandra squarrosa) as considered safe and not toxic. The UC Davis / UC Cooperative Extension safe-plant list also names Aphelandra squarrosa.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "flowering",
@@ -5583,14 +5698,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Gloxinia (Sinningia speciosa)."
+      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Gloxinia (Sinningia speciosa).",
+      "basis": "sourced"
     },
     "personality_tags": [
       "flowering",
@@ -5736,14 +5854,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "UConn lists Baby's Tears (Soleirolia soleirolii, printed 'Soleiria soleirolii') as considered safe and not toxic. The UC Davis / UC Cooperative Extension safe-plant list also names Soleirolia soleirolii."
+      "notes": "UConn lists Baby's Tears (Soleirolia soleirolii, printed 'Soleiria soleirolii') as considered safe and not toxic. The UC Davis / UC Cooperative Extension safe-plant list also names Soleirolia soleirolii.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "compact",
@@ -5896,14 +6017,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "large",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU's exact-species page for Chrysalidocarpus lutescens (previously known as Dypsis lutescens) lists this plant as poisonous to humans: Poison Severity Low; the heart-of-palm (the meristem and young leaf buds) is cyanogenic and should not be eaten; symptoms include nausea and vomiting; Poison Part: Leaves, Stems (https://plants.ces.ncsu.edu/plants/dypsis-lutescens/). The archived UC Davis / UC Cooperative Extension 'Safe Plants (by scientific name)' list names Areca palm (Chrysalidocarpus lutescens) as safe (capture 2010-01-25; https://web.archive.org/web/20100125185847/http://www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm; original URL: http://www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm). The record fails closed because these sources conflict, so humans remains toxic."
+      "notes": "NCSU's exact-species page for Chrysalidocarpus lutescens (previously known as Dypsis lutescens) lists this plant as poisonous to humans: Poison Severity Low; the heart-of-palm (the meristem and young leaf buds) is cyanogenic and should not be eaten; symptoms include nausea and vomiting; Poison Part: Leaves, Stems (https://plants.ces.ncsu.edu/plants/dypsis-lutescens/). The archived UC Davis / UC Cooperative Extension 'Safe Plants (by scientific name)' list names Areca palm (Chrysalidocarpus lutescens) as safe (capture 2010-01-25; https://web.archive.org/web/20100125185847/http://www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm; original URL: http://www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm). The record fails closed because these sources conflict, so humans remains toxic.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "statement_size",
@@ -6042,14 +6166,17 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Pyrrolizidine alkaloids (NCSU)",
-      "clinical_signs": "Ingestion by pets or humans can cause gastrointestinal pain, drooling, difficulty swallowing and difficulty speaking; sap can irritate skin (NCSU)."
+      "clinical_signs": "Ingestion by pets or humans can cause gastrointestinal pain, drooling, difficulty swallowing and difficulty speaking; sap can irritate skin (NCSU).",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "low",
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU exact species: Poison Severity Low; 'Ingestion by pets or humans can cause gastrointestinal pain...'; sap can cause skin irritation, rash, itching and burning; #problem for children."
+      "notes": "NCSU exact species: Poison Severity Low; 'Ingestion by pets or humans can cause gastrointestinal pain...'; sap can cause skin irritation, rash, itching and burning; #problem for children.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "sun_lover",
@@ -6189,15 +6316,18 @@
     "pet_safety": {
       "cats": "toxic",
       "dogs": "toxic",
-      "toxic_principles": "Bufadienolides (NCSU)",
-      "clinical_signs": "Nausea, vomiting, diarrhea, lethargy and abnormal heart rhythms; ingestion by pets can be fatal (NCSU)."
+      "toxic_principles": "Bufadienolides (cardiac glycosides) (NCSU)",
+      "clinical_signs": "Nausea, vomiting, diarrhea, lethargy, and abnormal heart rhythms or arrhythmias. NCSU: \"Ingestion of this plant by pets can be fatal and causing abnormal heart rate, seizures, and death.\"",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "low",
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU exact species: 'If ingested by humans or pets, it can cause nausea, vomiting, diarrhea, lethargy, and abnormal heart rhythms.' Poison Severity Medium."
+      "notes": "NCSU Kalanchoe blossfeldiana (exact species): Poison Severity Medium; Poison Toxic Principle: bufadienolides (cardiac glycosides). Quote: \"If ingested by humans or pets, it can cause nausea, vomiting, diarrhea, lethargy, and abnormal heart rhythms or arrhythmias. Ingestion of this plant by pets can be fatal and causing abnormal heart rate, seizures, and death.\" ASPCA Kalanchoe page is genus-level (Kalanchoe spp.) and was not used as the species source.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "flowering",
@@ -6248,7 +6378,7 @@
       "pet_safety": {
         "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-blossfeldiana/",
         "last_verified_date": "2026-11-27",
-        "note": "NCSU exact-species poison block. ASPCA Kalanchoe page is genus-level (Kalanchoe spp.) and agrees (toxic) but was not used as the species source."
+        "note": "NCSU exact-species poison block, including the fatal-to-pets sentence quoted in clinical_signs and human_safety.notes. ASPCA Kalanchoe page is genus-level (Kalanchoe spp.) and was not used as the species source."
       },
       "water_need": {
         "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-blossfeldiana/",
@@ -6322,15 +6452,18 @@
     "pet_safety": {
       "cats": "toxic",
       "dogs": "toxic",
-      "toxic_principles": "Bufadienolides (NCSU)",
-      "clinical_signs": "If ingested: nausea, vomiting, diarrhea, arrhythmias and lethargy (NCSU)."
+      "toxic_principles": "Bufadienolides (cardiac glycosides) (NCSU)",
+      "clinical_signs": "If ingested: nausea, vomiting, diarrhea, arrhythmias, and lethargy (NCSU). NCSU does not describe this species as fatal to pets.",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "low",
     "water_interval_days": null,
     "space_class": "medium",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU exact species: 'This plant is poisonous if ingested'; Poison Severity Medium; #problem for children."
+      "notes": "NCSU Kalanchoe tomentosa (exact species): Poison Severity Medium; Poison Toxic Principle: bufadienolides (cardiac glycosides); #problem for children and #problem for cats/dogs. Quotes: \"This plant is poisonous if ingested. Keep the panda plant out of the reach of small children and pets.\" Poison symptoms: \"If ingested, nausea, vomiting, diarrhea, arrhythmias, and lethargy.\" NCSU does not describe this species as fatal to pets. The ASPCA 'Panda Plant' page is Philodendron bipennifolium (Araceae; insoluble calcium oxalates) and was not used.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "sculptural",
@@ -6381,7 +6514,8 @@
       },
       "pet_safety": {
         "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/",
-        "last_verified_date": "2026-11-27"
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU exact-species poison block and #problem for cats/dogs badges support toxic for pets (sourced). The ASPCA 'Panda Plant' page is Philodendron bipennifolium and was not used."
       },
       "water_need": {
         "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/",
@@ -6465,7 +6599,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -6591,7 +6727,8 @@
     "space_class": "large",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Bottle palm and Ponytail plant (Beaucarnea recurvata). Exact species; replaces the earlier fail-closed value."
+      "notes": "The UC Davis / UC Cooperative Extension safe-plant list names Bottle palm and Ponytail plant (Beaucarnea recurvata). Exact species; replaces the earlier fail-closed value.",
+      "basis": "sourced"
     }
   },
   {
@@ -6627,7 +6764,9 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -6773,7 +6912,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "Conservative fail-closed default, not a sourced fact that this species is poisonous to humans. No exact-species human-safety statement was found for Haworthiopsis fasciata. NCSU has non-toxic-for-pets badges only. The Haworthiopsis attenuata sentence 'non-toxic to pets and humans' was not transferred to this species. Assigned toxic so visiting-kids paths exclude it (Ivy, 2026-11-27)."
+      "notes": "Conservative fail-closed default, not a sourced fact that this species is poisonous to humans. No exact-species human-safety statement was found for Haworthiopsis fasciata. NCSU has non-toxic-for-pets badges only. The Haworthiopsis attenuata sentence 'non-toxic to pets and humans' was not transferred to this species. Assigned toxic so visiting-kids paths exclude it (Ivy, 2026-11-27).",
+      "basis": "fail_closed_default"
     }
   },
   {
@@ -6804,7 +6944,9 @@
       "cats": "toxic",
       "dogs": "toxic",
       "toxic_principles": "Pyrrolizidine alkaloid (NCSU spelling: Pyrrolizideine alkaloid)",
-      "clinical_signs": "Ingestion of the leaves can cause vomiting and diarrhea; sap can cause skin irritation and rash (NCSU)."
+      "clinical_signs": "Ingestion of the leaves can cause vomiting and diarrhea; sap can cause skin irritation and rash (NCSU).",
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "sources": {
       "common_name": {
@@ -6952,7 +7094,8 @@
     "space_class": "small",
     "human_safety": {
       "humans": "toxic",
-      "notes": "NCSU: ingestion of the leaves can cause vomiting and diarrhea; sap can cause skin irritation and rash; poison severity low; #problem for children; also described as toxic to both humans and pets."
+      "notes": "NCSU: ingestion of the leaves can cause vomiting and diarrhea; sap can cause skin irritation and rash; poison severity low; #problem for children; also described as toxic to both humans and pets.",
+      "basis": "sourced"
     }
   },
   {
@@ -6987,14 +7130,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "low",
     "water_interval_days": null,
     "space_class": "large",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "Three poison-center safe-plant lists name Hoya carnosa: Kansas Poison Center (Wax Plant or Wax Flower, Also Known As Hoya carnosa, Non-Toxic), Massachusetts and Rhode Island Poison Center Safe Plants list (Wax Plant, Hoya carnosa), and Tennessee Poison Center Nontoxic Plants (Honey Plant, Hoya carnosa). Keep all plants out of reach of very young children."
+      "notes": "Three poison-center safe-plant lists name Hoya carnosa: Kansas Poison Center (Wax Plant or Wax Flower, Also Known As Hoya carnosa, Non-Toxic), Massachusetts and Rhode Island Poison Center Safe Plants list (Wax Plant, Hoya carnosa), and Tennessee Poison Center Nontoxic Plants (Honey Plant, Hoya carnosa). Keep all plants out of reach of very young children.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "trailing",
@@ -7155,14 +7301,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "large",
     "human_safety": {
       "humans": "toxic",
-      "notes": "No accepted exact-species source supports a safe claim. The only 'non-toxic' line is UNL Extension ('Grape Ivy—(Cissus rhombifolia) non-toxic'), and Ivy ruled (2026-11-27) that UNL cannot be the sole source for a safe claim. The UC Davis / Filmer 'Safe and Poisonous Garden Plants' brochure (October 2012) lists Grape ivy (Cissus rhombifolia) on the Toxic Plants list as Toxicity class 4, Dermatitis ('The juice, sap, or thorns of these plants may cause a skin rash or irritation') — not major ingestion toxicity (Filmer class 1), but it is an exact-species toxic listing from a source Ivy has accepted. human_safety.humans is toxic (fail closed). The plant stays in the catalog. pet_safety is unchanged (ASPCA Grape Ivy / Cissus rhombifolia and NCSU species badges, non-toxic). Keep out of reach of very young children."
+      "notes": "No accepted exact-species source supports a safe claim. The only 'non-toxic' line is UNL Extension ('Grape Ivy—(Cissus rhombifolia) non-toxic'), and Ivy ruled (2026-11-27) that UNL cannot be the sole source for a safe claim. The UC Davis / Filmer 'Safe and Poisonous Garden Plants' brochure (October 2012) lists Grape ivy (Cissus rhombifolia) on the Toxic Plants list as Toxicity class 4, Dermatitis ('The juice, sap, or thorns of these plants may cause a skin rash or irritation') — not major ingestion toxicity (Filmer class 1), but it is an exact-species toxic listing from a source Ivy has accepted. human_safety.humans is toxic (fail closed). The plant stays in the catalog. pet_safety is unchanged (ASPCA Grape Ivy / Cissus rhombifolia and NCSU species badges, non-toxic). Keep out of reach of very young children.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "low_maintenance",
@@ -7320,14 +7469,17 @@
       "cats": "non_toxic",
       "dogs": "non_toxic",
       "toxic_principles": null,
-      "clinical_signs": null
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
     },
     "water_need": "high",
     "water_interval_days": null,
     "space_class": "small",
     "human_safety": {
       "humans": "non_toxic",
-      "notes": "University of California Cooperative Extension (UC Davis, Ann King Filmer; California Poison Control System review) 'Safe Plants (by scientific name)' lists Exacum affine (Persian violet) as safe. The archived page (capture 2010-01-25) has the exact-species lines 'Exacum affine — Exacum; Persian violet' and, by common name, 'Persian violet — Exacum affine'. The live UC ANR pages now return 404. This is not a UNL listing. Ivy accepted this source for a single-source safe claim (2026-11-27). Keep all plants out of reach of very young children."
+      "notes": "University of California Cooperative Extension (UC Davis, Ann King Filmer; California Poison Control System review) 'Safe Plants (by scientific name)' lists Exacum affine (Persian violet) as safe. The archived page (capture 2010-01-25) has the exact-species lines 'Exacum affine — Exacum; Persian violet' and, by common name, 'Persian violet — Exacum affine'. The live UC ANR pages now return 404. This is not a UNL listing. Ivy accepted this source for a single-source safe claim (2026-11-27). Keep all plants out of reach of very young children.",
+      "basis": "sourced"
     },
     "personality_tags": [
       "flowering",
