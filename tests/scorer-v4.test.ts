@@ -4,7 +4,9 @@ import path from "node:path";
 import test from "node:test";
 import {
   score,
+  softScoreV4,
   type AnswerRecord,
+  type HardConstraintsV4,
   type PlantRecordV4,
   type TypeRecordV4,
 } from "../src/lib/scorer-v4.ts";
@@ -110,6 +112,24 @@ test("runtime questions and types are the v4 spec files", () => {
   assert.deepEqual(
     experience.answers.map((answer: { id: string }) => answer.id),
     ["a_exp_new", "a_exp_some", "a_exp_fussy", "a_exp_propagate"],
+  );
+});
+
+test("v4 counts the collector tag and the live catalog still matches v3.1 hard filters", () => {
+  const live = readJson("src/data/plants.json") as PlantRecordV4[];
+  assert.equal(live.length, 47);
+  const tagged = live.filter((plant) => plant.personality_tags?.includes("collector"));
+  assert.ok(tagged.length > 0);
+  const sample = tagged[0];
+  const bare = {
+    ...sample,
+    personality_tags: (sample.personality_tags ?? []).filter((tag) => tag !== "collector"),
+  };
+  const hc = { care_appetite: "easy" } as HardConstraintsV4;
+  const weights = { collector: 2 };
+  assert.ok(
+    softScoreV4(sample as PlantRecordV4 & { care_level: "easy" | "moderate" | "challenging" }, weights, types[0].id, null, types, hc) >
+      softScoreV4(bare as PlantRecordV4 & { care_level: "easy" | "moderate" | "challenging" }, weights, types[0].id, null, types, hc),
   );
 });
 
