@@ -1,0 +1,94 @@
+[
+  {
+    "id": "low_key_legend",
+    "name": "The Low-Key Legend",
+    "emoji": "🗿",
+    "blurb": "You thrive on benign neglect — travel days included — and so will your plants.",
+    "plant_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect"
+    ],
+    "character": {
+      "description": "A relaxed figure in a worn hoodie, slouched in a chair beside one sturdy plant that has clearly been ignored and is fine anyway. One hand is mid-casual wave, as if already leaving.",
+      "alt": "Relaxed person in a worn hoodie slouched beside a sturdy, unbothered plant, waving casually.",
+      "palette_hint": "muted olive, warm gray, dusty clay"
+    }
+  },
+  {
+    "id": "jungle_romantic",
+    "name": "The Jungle Romantic",
+    "emoji": "🌴",
+    "blurb": "More leaves, more drama, more humidity. Your home is a rainforest in progress.",
+    "plant_tags": [
+      "humidity_lover",
+      "lush",
+      "statement_size"
+    ],
+    "character": {
+      "description": "A delighted person almost hidden in a cloud of broad leaves, arms open, slightly overdressed for a living room. A vine is making a bid for their shoulder.",
+      "alt": "Delighted person nearly hidden by broad leaves, arms open, a vine reaching toward their shoulder.",
+      "palette_hint": "deep emerald, moss, a flash of magenta"
+    }
+  },
+  {
+    "id": "sun_worshipper",
+    "name": "The Sun Worshipper",
+    "emoji": "🌞",
+    "blurb": "You chase golden hour at the one bright window, and you want a plant that does too.",
+    "plant_tags": [
+      "sun_lover",
+      "flowering"
+    ],
+    "character": {
+      "description": "A sun-flushed figure in a wide-brim hat, standing at a bright indoor window with chin lifted toward the light, a blooming pot on the sill.",
+      "alt": "Person in a wide-brim hat at a sunny indoor window, chin lifted to the light, a blooming pot on the sill.",
+      "palette_hint": "golden yellow, terracotta, sky blue"
+    }
+  },
+  {
+    "id": "cozy_homebody",
+    "name": "The Cozy Homebody",
+    "emoji": "🛋️",
+    "blurb": "Soft light, soft blankets, soft leaves. Hygge, but make it green.",
+    "plant_tags": [
+      "low_light_tolerant",
+      "low_maintenance"
+    ],
+    "character": {
+      "description": "Someone curled into a deep couch with a mug, socks on, a trailing plant framing the lamp-lit corner like a soft curtain.",
+      "alt": "Person curled on a couch with a mug in a lamp-lit corner, a trailing plant framing the scene.",
+      "palette_hint": "oatmeal, blush, soft sage"
+    }
+  },
+  {
+    "id": "tiny_curator",
+    "name": "The Tiny Curator",
+    "emoji": "🖼️",
+    "blurb": "Small space, big taste. Every plant is a little sculpture.",
+    "plant_tags": [
+      "compact",
+      "sculptural"
+    ],
+    "character": {
+      "description": "A precise figure standing at a narrow shelf, adjusting one small architectural plant by a centimeter, a single object as its companion.",
+      "alt": "Person carefully adjusting a small architectural plant on a narrow shelf beside one decorative object.",
+      "palette_hint": "charcoal, cream, a single brass accent"
+    }
+  },
+  {
+    "id": "doting_parent",
+    "name": "The Helicopter Plant Parent",
+    "emoji": "🚁",
+    "blurb": "You'll name it, talk to it, and check on it twice a day. It'll love that.",
+    "plant_tags": [
+      "attention_lover",
+      "flowering",
+      "lush"
+    ],
+    "character": {
+      "description": "A kneeling caretaker at plant height, offering a pep talk and a mister, a little handwritten name tag tucked into the pot.",
+      "alt": "Person kneeling at plant height with a mister, giving a pep talk to a plant with a handwritten name tag.",
+      "palette_hint": "leafy green, warm cream, soft coral"
+    }
+  }
+]

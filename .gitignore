@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+__pycache__/
+*.pyc
+
+plant-quiz-data/

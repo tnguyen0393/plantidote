@@ -1,0 +1,104 @@
+{
+  "low-key-legend": {
+    "id": "low_key_legend",
+    "name": "The Low-Key Legend",
+    "blurb": "You thrive on benign neglect — travel days included — and so will your plants.",
+    "character_description": "A relaxed figure in a worn hoodie, slouched in a chair beside one sturdy plant that has clearly been ignored and is fine anyway. One hand is mid-casual wave, as if already leaving.",
+    "character_alt": "Relaxed person in a worn hoodie slouched beside a sturdy, unbothered plant, waving casually.",
+    "palette_hint": "muted olive, warm gray, dusty clay",
+    "accent": {
+      "name": "Apricot",
+      "fill": "#FFAB76",
+      "dark": "#8A3D0F",
+      "tint": "#F8D8BD",
+      "origin": "extension hue"
+    },
+    "plant": "snake plant",
+    "prop": "folded lavender hoodie"
+  },
+  "jungle-romantic": {
+    "id": "jungle_romantic",
+    "name": "The Jungle Romantic",
+    "blurb": "More leaves, more drama, more humidity. Your home is a rainforest in progress.",
+    "character_description": "A delighted person almost hidden in a cloud of broad leaves, arms open, slightly overdressed for a living room. A vine is making a bid for their shoulder.",
+    "character_alt": "Delighted person nearly hidden by broad leaves, arms open, a vine reaching toward their shoulder.",
+    "palette_hint": "deep emerald, moss, a flash of magenta",
+    "accent": {
+      "name": "Sky teal",
+      "fill": "#46BFC4",
+      "dark": "#0B5558",
+      "tint": "#AEE0DD",
+      "origin": "extension hue"
+    },
+    "plant": "broad split leaves (monstera-style)",
+    "prop": "curling vine with a blue bloom"
+  },
+  "sun-worshipper": {
+    "id": "sun_worshipper",
+    "name": "The Sun Worshipper",
+    "blurb": "You chase golden hour at the one bright window, and you want a plant that does too.",
+    "character_description": "A sun-flushed figure in a wide-brim hat, standing at a bright indoor window with chin lifted toward the light, a blooming pot on the sill.",
+    "character_alt": "Person in a wide-brim hat at a sunny indoor window, chin lifted to the light, a blooming pot on the sill.",
+    "palette_hint": "golden yellow, terracotta, sky blue",
+    "accent": {
+      "name": "Lime",
+      "fill": "#E1ED63",
+      "dark": "#565A26",
+      "tint": "#ECF2B6",
+      "origin": "brand lime / lime 38% + black 62%"
+    },
+    "plant": "sun-facing daisy-style blooms",
+    "prop": "wide-brim lavender hat"
+  },
+  "cozy-homebody": {
+    "id": "cozy_homebody",
+    "name": "The Cozy Homebody",
+    "blurb": "Soft light, soft blankets, soft leaves. Hygge, but make it green.",
+    "character_description": "Someone curled into a deep couch with a mug, socks on, a trailing plant framing the lamp-lit corner like a soft curtain.",
+    "character_alt": "Person curled on a couch with a mug in a lamp-lit corner, a trailing plant framing the scene.",
+    "palette_hint": "oatmeal, blush, soft sage",
+    "accent": {
+      "name": "Lavender",
+      "fill": "#D4B6FF",
+      "dark": "#483E57",
+      "tint": "#E7DCF4",
+      "origin": "brand lavender / lavender 34% + black 66%"
+    },
+    "plant": "trailing heart-leaf vine (pothos-style)",
+    "prop": "steaming mug"
+  },
+  "tiny-curator": {
+    "id": "tiny_curator",
+    "name": "The Tiny Curator",
+    "blurb": "Small space, big taste. Every plant is a little sculpture.",
+    "character_description": "A precise figure standing at a narrow shelf, adjusting one small architectural plant by a centimeter, a single object as its companion.",
+    "character_alt": "Person carefully adjusting a small architectural plant on a narrow shelf beside one decorative object.",
+    "palette_hint": "charcoal, cream, a single brass accent",
+    "accent": {
+      "name": "Periwinkle",
+      "fill": "#7588DB",
+      "dark": "#1A38CE",
+      "tint": "#C1CAE6",
+      "origin": "offwhite 42% + blue 58% / brand blue"
+    },
+    "plant": "tidy symmetric rosette (haworthia-style)",
+    "prop": "lime sphere on a plinth"
+  },
+  "helicopter-plant-parent": {
+    "id": "doting_parent",
+    "name": "The Helicopter Plant Parent",
+    "blurb": "You'll name it, talk to it, and check on it twice a day. It'll love that.",
+    "character_description": "A kneeling caretaker at plant height, offering a pep talk and a mister, a little handwritten name tag tucked into the pot.",
+    "character_alt": "Person kneeling at plant height with a mister, giving a pep talk to a plant with a handwritten name tag.",
+    "palette_hint": "leafy green, warm cream, soft coral",
+    "accent": {
+      "name": "Pink",
+      "fill": "#F59BC6",
+      "dark": "#8C1F56",
+      "tint": "#F4D2DD",
+      "origin": "extension hue"
+    },
+    "plant": "lush leaf mound with lavender blooms",
+    "prop": "mister bottle"
+  }
+}

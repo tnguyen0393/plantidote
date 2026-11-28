@@ -1,0 +1,1284 @@
+[
+  {
+    "id": "african-violet",
+    "common_name": "African violet",
+    "scientific_name": "Streptocarpus ionanthus",
+    "light": [
+      "bright_indirect",
+      "low"
+    ],
+    "care_level": "moderate",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "high",
+    "personality_tags": [
+      "low_light_tolerant",
+      "humidity_lover",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 9
+    },
+    "image": {
+      "src": "/images/plants/african-violet/hero.jpg",
+      "alt": "A potted African violet (a cultivated Streptocarpus ionanthus, labeled Saintpaulia) with fuzzy dark-green leaves and purple flowers.",
+      "width": 1024,
+      "height": 768,
+      "author": "Hobbykafe",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASaintpaulia_04.jpg",
+      "attribution_text": "Photo by Hobbykafe / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "aloe-vera",
+    "common_name": "Aloe",
+    "scientific_name": "Aloe vera",
+    "light": [
+      "full_sun",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Saponins, anthraquinones",
+      "clinical_signs": "Vomiting (not horses), lethargy, diarrhea. The gel is considered edible."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "low",
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "sun_lover"
+    ],
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "image": {
+      "src": "/images/plants/aloe-vera/hero.jpg",
+      "alt": "A potted aloe (Aloe vera) with a rosette of thick, toothed, gray-green succulent leaves.",
+      "width": 1200,
+      "height": 1600,
+      "author": "Tahir mq",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AAloe_vera_101.jpg",
+      "attribution_text": "Photo by Tahir mq / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "artillery-plant",
+    "common_name": "Artillery plant",
+    "scientific_name": "Pilea microphylla",
+    "light": [
+      "bright_indirect"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "high",
+    "personality_tags": [
+      "low_maintenance",
+      "humidity_lover",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "image": {
+      "src": "/images/plants/artillery-plant/hero.jpg",
+      "alt": "Dense sprays of tiny lime-green leaves and small pinkish flowers of artillery plant (Pilea microphylla).",
+      "width": 1600,
+      "height": 1067,
+      "author": "David J. Stang",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APilea_microphylla_9zz.jpg",
+      "attribution_text": "Photo by David J. Stang / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "baby-rubber-plant",
+    "common_name": "Baby rubber plant",
+    "scientific_name": "Peperomia obtusifolia",
+    "light": [
+      "bright_indirect",
+      "low",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "medium",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "image": {
+      "src": "/images/plants/baby-rubber-plant/hero.jpg",
+      "alt": "Glossy, rounded green leaves and thin flower spikes of baby rubber plant (Peperomia obtusifolia).",
+      "width": 1600,
+      "height": 914,
+      "author": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APeperomia_obtusifolia%2C_Conservatorio_bot%C3%A1nico%2C_Fort_Wayne%2C_Indiana%2C_Estados_Unidos%2C_2012-11-12%2C_DD_01.jpg",
+      "attribution_text": "Photo by Diego Delso / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "boston-fern",
+    "common_name": "Boston fern",
+    "scientific_name": "Nephrolepis exaltata",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "high",
+    "personality_tags": [
+      "low_maintenance",
+      "humidity_lover",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 36
+    },
+    "image": {
+      "src": "/images/plants/boston-fern/hero.jpg",
+      "alt": "An indoor Boston fern (Nephrolepis exaltata) with arching, finely divided green fronds.",
+      "width": 705,
+      "height": 599,
+      "author": "BotBln",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ANephrolepis_exaltata_indoor0705c.jpg",
+      "attribution_text": "Photo by BotBln / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "burros-tail",
+    "common_name": "Burro's tail",
+    "scientific_name": "Sedum morganianum",
+    "light": [
+      "full_sun",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "sun_lover",
+      "pet_friendly",
+      "trailing"
+    ],
+    "mature_size": {
+      "height_in_max": 48
+    },
+    "image": {
+      "src": "/images/plants/burros-tail/hero.jpg",
+      "alt": "A potted burro's tail (Sedum morganianum) on a windowsill, with trailing stems of plump, pale-green succulent leaves.",
+      "width": 1600,
+      "height": 1600,
+      "author": "Paradoxurus",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASedum_morganianum_%28donkey%27s_tail%29.jpg",
+      "attribution_text": "Photo by Paradoxurus / Wikimedia Commons / CC0"
+    }
+  },
+  {
+    "id": "cast-iron-plant",
+    "common_name": "Cast iron plant",
+    "scientific_name": "Aspidistra elatior",
+    "light": [
+      "partial_shade",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant",
+      "pet_friendly",
+      "outdoor_gardener"
+    ],
+    "mature_size": {
+      "height_in_max": 36
+    },
+    "image": {
+      "src": "/images/plants/cast-iron-plant/hero.jpg",
+      "alt": "A potted cast iron plant (Aspidistra elatior) with upright, lance-shaped dark-green leaves in a botanical garden greenhouse.",
+      "width": 1600,
+      "height": 1067,
+      "author": "Dandarmkd",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AAspidistra_elatior_-_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%BA%D0%B0_%D0%B3%D1%80%D0%B0%D0%B4%D0%B8%D0%BD%D0%B0_%D0%A1%D0%BA%D0%BE%D0%BF%D1%98%D0%B5_%281%29.jpg",
+      "attribution_text": "Photo by Dandarmkd / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "chinese-evergreen",
+    "common_name": "Chinese evergreen",
+    "scientific_name": "Aglaonema spp.",
+    "light": [
+      "low",
+      "bright_indirect"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Insoluble calcium oxalates",
+      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing"
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "high",
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "humidity_lover"
+    ],
+    "mature_size": {
+      "height_in_max": 20
+    },
+    "image": {
+      "src": "/images/plants/chinese-evergreen/hero.jpg",
+      "alt": "A potted Chinese evergreen (Aglaonema commutatum 'Silver Queen') with lance-shaped leaves mottled in silver-green and darker green.",
+      "width": 1600,
+      "height": 1200,
+      "author": "Digigalos",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AAglaonema_commutatum_%27Silver_Queen%27_01.jpg",
+      "attribution_text": "Photo by Digigalos / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "chinese-money-plant",
+    "common_name": "Chinese money plant",
+    "scientific_name": "Pilea peperomioides",
+    "light": [
+      "bright_indirect"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "image": {
+      "src": "/images/plants/chinese-money-plant/hero.jpg",
+      "alt": "A potted Chinese money plant (Pilea peperomioides) with round, coin-shaped leaves on a windowsill, beside a small offset.",
+      "width": 1200,
+      "height": 1600,
+      "author": "Husky",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APilea_peperomioides_Chinese_money_plant.jpg",
+      "attribution_text": "Photo by Husky / Wikimedia Commons / CC0"
+    }
+  },
+  {
+    "id": "christmas-cactus",
+    "common_name": "Christmas cactus",
+    "scientific_name": "Schlumbergera x buckleyi",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "high",
+    "personality_tags": [
+      "humidity_lover",
+      "pet_friendly",
+      "flowering",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "image": {
+      "src": "/images/plants/christmas-cactus/hero.jpg",
+      "alt": "A hanging pink flower of a Christmas cactus (Schlumbergera \u00d7 buckleyi), with rounded, segmented stems visible behind it.",
+      "width": 1067,
+      "height": 1600,
+      "author": "WayneRay",
+      "license": "Public domain (PD-self)",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Schlumbergera_buckleyi_WPC.jpg",
+      "attribution_text": "Photo by WayneRay / Wikimedia Commons / Public domain (PD-self)"
+    }
+  },
+  {
+    "id": "emerald-ripple-peperomia",
+    "common_name": "Emerald ripple peperomia",
+    "scientific_name": "Peperomia caperata",
+    "light": [
+      "bright_indirect",
+      "medium",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 8
+    },
+    "image": {
+      "src": "/images/plants/emerald-ripple-peperomia/hero.jpg",
+      "alt": "Corrugated, heart-shaped silver-green and reddish leaves of emerald ripple peperomia (Peperomia caperata).",
+      "width": 1600,
+      "height": 1063,
+      "author": "Lazaregagnidze",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APeperomia_caperata_Emerald_Ripple_Pepper_%E1%83%9E%E1%83%94%E1%83%9E%E1%83%94%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%98%E1%83%90.JPG",
+      "attribution_text": "Photo by Lazaregagnidze / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "fiddle-leaf-fig",
+    "common_name": "Fiddle-leaf fig",
+    "scientific_name": "Ficus lyrata",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Insoluble calcium oxalates",
+      "clinical_signs": "Oral irritation, burning of the mouth, tongue, and lips, drooling, vomiting, difficulty swallowing (NCSU). PPH: mouth and GI irritation; dermal irritation from sap."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "statement_size"
+    ],
+    "mature_size": {
+      "height_in_max": 120
+    },
+    "image": {
+      "src": "/images/plants/fiddle-leaf-fig/hero.jpg",
+      "alt": "A potted fiddle-leaf fig (Ficus lyrata) indoors, with large violin-shaped green leaves on upright woody stems.",
+      "width": 1064,
+      "height": 1600,
+      "author": "Morrisjm",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AFiddle_Leaf_Fig_in_pot.jpg",
+      "attribution_text": "Photo by Morrisjm / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "haworthia-retusa",
+    "common_name": "Cushion aloe",
+    "scientific_name": "Haworthia retusa",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 6
+    },
+    "image": {
+      "src": "/images/plants/haworthia-retusa/hero.jpg",
+      "alt": "A potted star haworthia or cushion aloe (Haworthia retusa) in a labeled Huntington Gardens pot, showing a compact rosette of thick, translucent-tipped leaves.",
+      "width": 1280,
+      "height": 812,
+      "author": "Eria Wei",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AHaworthia_retusa-HBG.jpg",
+      "attribution_text": "Photo by Eria Wei / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "haworthiopsis-attenuata",
+    "common_name": "Zebra haworthia",
+    "scientific_name": "Haworthiopsis attenuata",
+    "light": [
+      "bright_indirect",
+      "partial_shade",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "image": {
+      "src": "/images/plants/haworthiopsis-attenuata/hero.jpg",
+      "alt": "A potted zebra haworthia (Haworthiopsis attenuata) with pointed dark-green succulent leaves banded with white tubercles.",
+      "width": 1200,
+      "height": 1600,
+      "author": "Dandy1022",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AHaworthiopsis_attenuata_in_pot.jpg",
+      "attribution_text": "Photo by Dandy1022 / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "heartleaf-philodendron",
+    "common_name": "Heartleaf philodendron",
+    "scientific_name": "Philodendron hederaceum",
+    "light": [
+      "medium",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Insoluble calcium oxalates",
+      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing"
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "statement_size"
+    ],
+    "mature_size": {
+      "height_in_max": 72
+    },
+    "image": {
+      "src": "/images/plants/heartleaf-philodendron/hero.jpg",
+      "alt": "A dense mass of heart-shaped leaves and climbing stems of heartleaf philodendron (Philodendron hederaceum).",
+      "width": 1600,
+      "height": 1200,
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APhilodendron_hederaceum_kz01.jpg",
+      "attribution_text": "Photo by Krzysztof Ziarnek, Kenraiz / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "jade-plant",
+    "common_name": "Jade plant",
+    "scientific_name": "Crassula ovata",
+    "light": [
+      "full_sun",
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Unknown",
+      "clinical_signs": "Vomiting, depression, incoordination"
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "low",
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "sun_lover",
+      "statement_size"
+    ],
+    "mature_size": {
+      "height_in_max": 72
+    },
+    "image": {
+      "src": "/images/plants/jade-plant/hero.jpg",
+      "alt": "A potted jade plant (Crassula ovata) with a thick, branched trunk and pairs of glossy, rounded succulent leaves.",
+      "width": 1200,
+      "height": 1600,
+      "author": "BillieStarDoll92",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACrassula_ovata_potted_plant.jpg",
+      "attribution_text": "Photo by BillieStarDoll92 / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "lady-palm",
+    "common_name": "Lady palm",
+    "scientific_name": "Rhapis excelsa",
+    "light": [
+      "bright_indirect",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "medium",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "low",
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "pet_friendly",
+      "statement_size",
+      "lush"
+    ],
+    "mature_size": {
+      "height_in_max": 144
+    },
+    "image": {
+      "src": "/images/plants/lady-palm/hero.jpg",
+      "alt": "A multi-stemmed lady palm (Rhapis excelsa) with fan-shaped fronds, photographed indoors against a window.",
+      "width": 684,
+      "height": 1023,
+      "author": "Eric in SF",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ARhapis_excelsa.jpg",
+      "attribution_text": "Photo by Eric in SF / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "money-tree",
+    "common_name": "Money tree",
+    "scientific_name": "Pachira aquatica",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": "None",
+      "clinical_signs": "Nausea, vomiting and loose stool"
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "high",
+    "personality_tags": [
+      "humidity_lover",
+      "pet_friendly",
+      "statement_size",
+      "attention_lover"
+    ],
+    "mature_size": {
+      "height_in_max": 96
+    },
+    "image": {
+      "src": "/images/plants/money-tree/hero.jpg",
+      "alt": "A cultivated money tree (Pachira aquatica) with palmate leaves and a braided trunk, displayed as a houseplant in a garden center.",
+      "width": 900,
+      "height": 1600,
+      "author": "Mokkie",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Braided_Money_Tree_Plant_(Pachira_aquatica).jpg",
+      "attribution_text": "Photo by Mokkie / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "monstera",
+    "common_name": "Swiss cheese plant",
+    "scientific_name": "Monstera deliciosa",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "water_need": "medium",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Insoluble calcium oxalates",
+      "clinical_signs": "Oral irritation, intense burning and irritation of mouth, tongue and lips, excessive drooling, vomiting, difficulty swallowing."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "high",
+    "personality_tags": [
+      "humidity_lover",
+      "statement_size"
+    ],
+    "mature_size": {
+      "height_in_max": 96
+    },
+    "image": {
+      "src": "/images/plants/monstera/hero.jpg",
+      "alt": "A large potted Swiss cheese plant (Monstera deliciosa) with split, fenestrated leaves and hanging aerial roots, standing indoors beside a window.",
+      "width": 1600,
+      "height": 1200,
+      "author": "Smatu",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AMonstera_deliciosa_DSC02600.jpg",
+      "attribution_text": "Photo by Smatu / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "parlor-palm",
+    "common_name": "Parlor palm",
+    "scientific_name": "Chamaedorea elegans",
+    "light": [
+      "bright_indirect",
+      "low",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "medium",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "pet_friendly",
+      "statement_size"
+    ],
+    "mature_size": {
+      "height_in_max": 60
+    },
+    "image": {
+      "src": "/images/plants/parlor-palm/hero.jpg",
+      "alt": "A potted parlor palm (Chamaedorea elegans) with slender green fronds, sitting on a small indoor plant stand.",
+      "width": 1600,
+      "height": 1200,
+      "author": "Iman Fakhri",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AChamaedorea_elegans_-_Iman_Fakhri.jpg",
+      "attribution_text": "Photo by Iman Fakhri / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "peace-lily",
+    "common_name": "Peace lily",
+    "scientific_name": "Spathiphyllum spp.",
+    "light": [
+      "bright_indirect",
+      "low",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Insoluble calcium oxalates",
+      "clinical_signs": "Oral irritation, intense burning and irritation of mouth, tongue and lips, excessive drooling, vomiting, difficulty swallowing."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant"
+    ],
+    "mature_size": {
+      "height_in_max": 36
+    },
+    "image": {
+      "src": "/images/plants/peace-lily/hero.jpg",
+      "alt": "A potted peace lily (Spathiphyllum wallisii) with glossy dark-green leaves, photographed indoors without flowers.",
+      "width": 1600,
+      "height": 960,
+      "author": "DAR7",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASpathiphyllum_wallisii_2015_%281%29.jpg",
+      "attribution_text": "Photo by DAR7 / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "peacock-plant",
+    "common_name": "Peacock plant",
+    "scientific_name": "Goeppertia makoyana",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "high",
+    "personality_tags": [
+      "humidity_lover",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "image": {
+      "src": "/images/plants/peacock-plant/hero.jpg",
+      "alt": "A peacock plant (Goeppertia makoyana, labeled Calathea makoyana) showing oval leaves with a light-green herringbone pattern and a pink underside, beside a garden identification label.",
+      "width": 1200,
+      "height": 1600,
+      "author": "Cary Bass",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACalathea_makoyana.jpg",
+      "attribution_text": "Photo by Cary Bass / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "pearl-plant",
+    "common_name": "Pearl plant",
+    "scientific_name": "Tulista pumila",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "medium",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 8
+    },
+    "image": {
+      "src": "/images/plants/pearl-plant/hero.jpg",
+      "alt": "A potted pearl plant (Tulista pumila, labeled Haworthia pumila) with a rosette of pointed olive-green leaves covered in white tubercles and a flower stalk.",
+      "width": 978,
+      "height": 1600,
+      "author": "Consultaplantas",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AHaworthia_pumila_1e.jpg",
+      "attribution_text": "Photo by Consultaplantas / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "pothos",
+    "common_name": "Pothos",
+    "scientific_name": "Epipremnum aureum",
+    "light": [
+      "bright_indirect",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Insoluble calcium oxalates",
+      "clinical_signs": "Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing"
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant",
+      "statement_size"
+    ],
+    "mature_size": {
+      "height_in_max": 96
+    },
+    "image": {
+      "src": "/images/plants/pothos/hero.jpg",
+      "alt": "A potted golden pothos (Epipremnum aureum) with heart-shaped green leaves marked by yellow variegation, growing indoors near a window.",
+      "width": 1200,
+      "height": 1600,
+      "author": "Satirdan kahraman",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AEpipremnum_aureum_20210507_152551_01.jpg",
+      "attribution_text": "Photo by Satirdan kahraman / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "prayer-plant",
+    "common_name": "Prayer plant",
+    "scientific_name": "Maranta leuconeura",
+    "light": [
+      "bright_indirect",
+      "low",
+      "medium"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "high",
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "humidity_lover",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "image": {
+      "src": "/images/plants/prayer-plant/hero.jpg",
+      "alt": "A cluster of prayer plant (Maranta leuconeura) leaves with a pale-green background and darker, fishbone-like markings.",
+      "width": 1600,
+      "height": 1067,
+      "author": "David J. Stang",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AMaranta_leuconeura_10zz.jpg",
+      "attribution_text": "Photo by David J. Stang / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "red-edged-peperomia",
+    "common_name": "Red-edged peperomia",
+    "scientific_name": "Peperomia clusiifolia",
+    "light": [
+      "bright_indirect",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "image": {
+      "src": "/images/plants/red-edged-peperomia/hero.jpg",
+      "alt": "Glossy, succulent green leaves with reddish petioles and upright flower spikes of red-edged peperomia (Peperomia clusiifolia) growing indoors.",
+      "width": 1600,
+      "height": 1200,
+      "author": "Salix",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APeperomia_clusiifolia_-_auteuil.JPG",
+      "attribution_text": "Photo by Salix / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "snake-plant",
+    "common_name": "Snake plant",
+    "scientific_name": "Dracaena trifasciata",
+    "light": [
+      "partial_shade",
+      "bright_indirect",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Saponins",
+      "clinical_signs": "Nausea, vomiting, diarrhea."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "low",
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant"
+    ],
+    "mature_size": {
+      "height_in_max": 48
+    },
+    "image": {
+      "src": "/images/plants/snake-plant/hero.jpg",
+      "alt": "Upright mottled green-and-silver leaves of a snake plant (Dracaena trifasciata).",
+      "width": 1200,
+      "height": 1600,
+      "author": "\u56db\u89d2\u9285\u947c",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dracaena_trifasciata_177940020.jpg",
+      "attribution_text": "Photo by \u56db\u89d2\u9285\u947c / Wikimedia Commons / CC BY 4.0"
+    }
+  },
+  {
+    "id": "spider-plant",
+    "common_name": "Spider plant",
+    "scientific_name": "Chlorophytum comosum",
+    "light": [
+      "medium",
+      "bright_indirect",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "average",
+    "personality_tags": [
+      "low_light_tolerant",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "image": {
+      "src": "/images/plants/spider-plant/hero.jpg",
+      "alt": "A potted spider plant (Chlorophytum comosum) with long, arching green-and-cream striped leaves.",
+      "width": 963,
+      "height": 1280,
+      "author": "Nithyashree Balasupramaniyan",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AChlorophytum_comosum_in_a_pot.jpg",
+      "attribution_text": "Photo by Nithyashree Balasupramaniyan / Wikimedia Commons / CC0"
+    }
+  },
+  {
+    "id": "watermelon-peperomia",
+    "common_name": "Watermelon peperomia",
+    "scientific_name": "Peperomia argyreia",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "medium",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 8
+    },
+    "image": {
+      "src": "/images/plants/watermelon-peperomia/hero.jpg",
+      "alt": "Round, silver-striped leaves of watermelon peperomia (Peperomia argyreia).",
+      "width": 1600,
+      "height": 1067,
+      "author": "William Crochot (Medium69)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APeperomia_Argyreia_%28P%C3%A9p%C3%A9romia_d%27argent%29_-_71.jpg",
+      "attribution_text": "Photo by William Crochot (Medium69) / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "zz-plant",
+    "common_name": "ZZ plant",
+    "scientific_name": "Zamioculcas zamiifolia",
+    "light": [
+      "bright_indirect",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "calcium oxalate",
+      "clinical_signs": "Diarrhea and vomiting if leaves are consumed in quantity (NCSU). Lee County Extension: calcium oxalates cause intense oral pain, swelling, and stomach upset."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant"
+    ],
+    "mature_size": {
+      "height_in_max": 36
+    },
+    "image": {
+      "src": "/images/plants/zz-plant/hero.jpg",
+      "alt": "A potted ZZ plant (Zamioculcas zamiifolia) with glossy pinnate leaves and swollen stem bases on a greenhouse bench.",
+      "width": 1200,
+      "height": 1600,
+      "author": "Forest & Kim Starr",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Starr_080103-1155_Zamioculcas_zamiifolia.jpg",
+      "attribution_text": "Photo by Forest & Kim Starr / Wikimedia Commons / CC BY 3.0"
+    }
+  }
+]

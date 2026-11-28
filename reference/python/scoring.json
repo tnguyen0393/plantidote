@@ -1,0 +1,325 @@
+{
+  "launch_catalog_policy": {
+    "scope": "Indoor houseplants only. Outdoor-only plants are never in the launch catalog and never recommended.",
+    "challenging_plants": "Never recommended. allowed_care_levels never includes challenging.",
+    "easy_care_bias": "Soft score adds EASY_BONUS (2) when care_level==='easy' so picks lean forgiving, without relaxing hard filters.",
+    "incomplete_records": "A plant missing a required production field is ineligible. Fail closed. Do not infer water_interval_days from water_cadence, human_safety from pet_safety, or space_class from vine length.",
+    "unsourced_pet_safety": "Records with null pet_safety, or null cats/dogs, are ineligible for everyone."
+  },
+  "step_0_combine_answers": {
+    "rule": "Merge hard_constraints from all chosen answers using the most restrictive value.",
+    "merge": {
+      "user_light": "from q_light",
+      "provided_light": "lookup USER_LIGHT[light_answer] — see scoring.user_light_map. No placement dimension; launch is indoor-only. A full-sun window user can also place a plant further into the room, so provided_light includes every token.",
+      "allowed_care_levels": "from q_time, with challenging always removed",
+      "requires_non_toxic_cats": "OR",
+      "requires_non_toxic_dogs": "OR",
+      "requires_non_toxic_humans": "OR. Confirmed: both 'yes' and 'visiting' set this true.",
+      "max_size": "min by size_order (default large)",
+      "user_humidity": "from q_air profile; null if skipped. Optional question, kept.",
+      "allowed_water_needs": "Intersection across travel answers. never = [low, medium, high]; weekends = [low, medium]; week or 2+ weeks = [low].",
+      "long_absence_tip": "True when the user will be gone two weeks or more. Does not change eligibility. The result always includes a self-watering-pot or sitter tip."
+    },
+    "type_weights": "sum per result type across answers",
+    "tag_weights": "sum per tag across answers (pet_friendly and outdoor_gardener are ignored even if present)"
+  },
+  "user_light_map": {
+    "rule": "The plant is eligible if intersection(plant.light, provided_light) is non-empty. plant.light is the set of accepted indoor conditions. full_sun means a direct-sun window or sill.",
+    "map": {
+      "a_light_cave": [
+        "low"
+      ],
+      "a_light_soft": [
+        "low",
+        "medium",
+        "partial_shade"
+      ],
+      "a_light_bright": [
+        "bright_indirect",
+        "low",
+        "medium",
+        "partial_shade"
+      ],
+      "a_light_direct": [
+        "bright_indirect",
+        "full_sun",
+        "low",
+        "medium",
+        "partial_shade"
+      ]
+    }
+  },
+  "step_1_result_type": {
+    "rule": "result_type = argmax(summed type_weights)",
+    "tie_break": "earliest in result_types array order",
+    "note": "The six type names are locked. The personality type never filters plants. It only names the shareable result and feeds TYPE_BONUS in soft scoring."
+  },
+  "step_2_hard_filters": {
+    "rule": "A plant is ELIGIBLE only if it passes ALL filters. Missing or invalid data on an active safety or fit field FAILS CLOSED. Challenging plants always fail. Outdoor plants always fail.",
+    "filters": [
+      {
+        "id": "indoor_only",
+        "test": "plant is an indoor houseplant (schema v2: indoor_outdoor === 'indoor'). Outdoor-only records are not in the launch file."
+      },
+      {
+        "id": "light",
+        "test": "intersection(plant.light, provided_light) is non-empty"
+      },
+      {
+        "id": "care_level",
+        "test": "plant.care_level is in allowed_care_levels and is not challenging and is not null"
+      },
+      {
+        "id": "travel",
+        "test": "plant.water_need is in allowed_water_needs. water_need is required (low|medium|high), assigned from sourced qualitative language — never from an invented day count. water_interval_days is optional, informational, and MUST NOT be used by the matcher. Missing water_need fail-closes. Weekends allow low or medium; a week or longer allows low only. A two-week-or-longer trip still allows low-need plants (qualitative 'let soil dry out' does not license inventing a 14-day cutoff) and always adds a self-watering-pot or sitter tip."
+      },
+      {
+        "id": "pets",
+        "test": "pet_safety.cats and pet_safety.dogs must each be toxic|non_toxic (unsourced pet safety is never recommendable). Additionally, if requires_non_toxic_cats: cats === 'non_toxic'; if requires_non_toxic_dogs: dogs === 'non_toxic'."
+      },
+      {
+        "id": "kids",
+        "test": "if requires_non_toxic_humans: human_safety.humans === 'non_toxic'. Null = fail. Do not infer from pet_safety. Visiting kids DO trigger this filter."
+      },
+      {
+        "id": "space",
+        "test": "size_order(plant.space_class) <= size_order(max_size)"
+      }
+    ],
+    "not_filters_at_launch": [
+      "USDA hardiness zone (fields removed in plant-schema v2; launch is indoor-only)",
+      "humidity (soft score only)",
+      "personality type",
+      "indoor spot (q_place is personality/tags only)"
+    ]
+  },
+  "step_3_soft_score": {
+    "formula": "score = SUM(tag_weights[t] for t in plant.personality_tags if t is a matching tag) + TYPE_BONUS * |tags intersect result_type.plant_tags| + humidity_adjust + (EASY_BONUS if care_level==='easy')",
+    "TYPE_BONUS": 2,
+    "EASY_BONUS": 2,
+    "humidity_adjust": {
+      "scope": "Air humidity only (plant.humidity vs user_humidity from q_air). This is NOT water_need and is not a watering or travel term.",
+      "if user_humidity is null or plant.humidity is null": 0,
+      "exact match": 1,
+      "plant prefers 2 steps more humid than the user (high vs low)": -2,
+      "plant prefers drier air than the user": 0,
+      "otherwise": 0,
+      "asymmetry_rationale": "A plant that wants a much more humid room than the home can offer is a real placement misfit. A dry-air plant (a succulent) in a steamy room usually copes, so it is not penalized."
+    },
+    "note": "Soft score only ranks eligible plants. It can never exclude a plant or re-admit an excluded one. pet_friendly and outdoor_gardener are not matching tags. water_need is not a soft-score input.",
+    "water_need": "Not part of the soft score. The travel hard filter already removes plants whose water_need is above what the user's absences allow, so a 'thirstier than travel supports' plant never reaches soft scoring. There is also no soft penalty for a low-water plant when the user stays home or is a doting / helicopter waterer. Travel frequency is not watering style. Overwatering risk for a helicopter type is already handled by personality tag weights (attention_lover vs forgiving_of_neglect) and TYPE_BONUS. Do not add a water_need term to the soft score."
+  },
+  "step_4_rank_and_tie_break": {
+    "when_status_ok": [
+      "score DESC",
+      "care_level ASC (easy, then moderate)",
+      "mature_size.height_in_max ASC (missing sorts last)",
+      "id ASC (lexicographic)"
+    ],
+    "when_tough_room_partial": [
+      "care_level ASC",
+      "mature_size.height_in_max ASC",
+      "id ASC",
+      "soft score ignored — safest / smaller first"
+    ],
+    "deterministic": true
+  },
+  "step_5_result_set": {
+    "size": 5,
+    "show": "Shareable result-type card (name, blurb, character) + top 5 eligible plants, each with a sourced photo if present, a 'why it fits' line, care basics, and pet safety. Affiliate/FTC slots are owned by Affiliate & Compliance Ops, not this spec.",
+    "share_card_pick_names": 3,
+    "share_card_note": "The share card lists at most 3 pick common names, the type name, the one-liner, the character illustration, and the result URL. It never includes plant photos. The result page still shows the full eligible set (up to 5) with plant photos.",
+    "long_absence_tip": "If long_absence_tip is true, show on the result page (even when 5 low-need plants are returned): 'You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.'",
+    "share_card_includes_plant_photos": false
+  },
+  "step_6_fallback": {
+    "approved": true,
+    "approval_note": "Tien approved launching with the Tough room! fallback rather than waiting for a bigger catalog. Safety and fit rules are unchanged.",
+    "trigger": "eligible_count < 5",
+    "never": "NEVER relax or drop any hard filter. Never show an ineligible plant, not even as 'close enough'. Never invent missing care or safety data to fill the set. Never pad the list with placeholder, unsafe, or unfit plants. Never hint that the user should ignore pets or kids. Never recommend an outdoor plant. The number of plants shown must equal eligible_count (honest count; no 'and more', no dummy cards).",
+    "ordering": {
+      "when_partial": "Existing tough-room tie-break, unchanged: care_level ASC, mature_size.height_in_max ASC, id ASC. Soft score is ignored.",
+      "when_ok": "Unchanged ranking when eligible_count >= 5."
+    },
+    "engineer_payload": {
+      "description": "Besides the result type and the eligible plant list, the API / matcher must provide this fallback data so the note can be built without re-running filters in the UI.",
+      "fields": [
+        {
+          "name": "status",
+          "values": [
+            "ok",
+            "tough_room_partial",
+            "tough_room_empty"
+          ]
+        },
+        {
+          "name": "eligible_count",
+          "type": "integer",
+          "rule": "Must equal the length of the plants array shown."
+        },
+        {
+          "name": "plants",
+          "type": "array",
+          "rule": "Exactly the eligible plants, already in display order. Empty when status is tough_room_empty."
+        },
+        {
+          "name": "limiting_constraints",
+          "type": "array of {id, excluded_count, plain_words}",
+          "rule": "Hard filters (including safety) that excluded at least one catalog plant, ordered by excluded_count descending, then id. plain_words uses the map in wording.plain_words. Used for the 'why' line. Safety constraints may appear here so the note can be honest; they must never appear in unlock_hints."
+        },
+        {
+          "name": "unlock_hints",
+          "type": "array of {filter, would_unlock, tip_plain_words}",
+          "rule": "Computed when status is tough_room_partial OR tough_room_empty (not only when the pool is empty). When status is ok, unlock_hints is []. Non-safety filters only, in order [light, care_level, travel, space]. would_unlock is the count of plants whose ONLY failing filter is that one (they already pass every other hard filter, including pets and kids). Omit a filter when would_unlock is 0. Show up to the top 2 by would_unlock (ties: that order). NEVER include pets, kids, or indoor_only. indoor_only may appear in limiting_constraints, never here. Each hint includes tip_plain_words, rendered from wording.unlock_tip_templates using wording.number_agreement (would_unlock == 1 → singular)."
+        },
+        {
+          "name": "long_absence_tip",
+          "type": "boolean",
+          "rule": "Unchanged: true for two-week-or-longer travel, even when 5 plants are returned."
+        }
+      ]
+    },
+    "wording": {
+      "tone": "Playful, honest, never shaming, no fake padding. Talk like a friend who won't sell you a plant that would struggle. Do not apologize for the user's home. Do not use guilt ('you don't have time'). Do not invent a longer list.",
+      "required_elements": [
+        "A 'Tough room!' lead.",
+        "An honest count: say how many plants fit safely (the same number the page shows).",
+        "A plain-words why, based on the strictest limiting_constraints (use wording.plain_words). If several constraints are close, name up to two.",
+        "If unlock_hints is non-empty, one or two suggestions for what would open more options, for NON-safety constraints only (grow light or brighter spot, more care time, self-watering pot, more space). Those plants are still not shown.",
+        "Never suggest ignoring, loosening, or re-answering pet or kid safety to get more plants.",
+        "If pets or kids are a limiting constraint, it is okay to say that safety is why the list is short; it is not okay to offer a workaround that drops safety."
+      ],
+      "plain_words": {
+        "light": "your place doesn't get much light",
+        "care_level": "you're looking for something very low-maintenance",
+        "travel": "you're away from home a lot",
+        "space": "you're working with a small space",
+        "pets": "you have a pet who might nibble",
+        "kids": "kids (including visitors) might be around the plants",
+        "indoor_only": "we're matching indoor houseplants only"
+      },
+      "unlock_tip_templates": {
+        "light": {
+          "singular": "A grow light or a brighter spot would open up {would_unlock} plant that already meets your other must-haves.",
+          "plural": "A grow light or a brighter spot would open up {would_unlock} plants that already meet your other must-haves."
+        },
+        "care_level": {
+          "singular": "A little more weekly care time would open up {would_unlock} plant that already meets your other must-haves.",
+          "plural": "A little more weekly care time would open up {would_unlock} plants that already meet your other must-haves."
+        },
+        "travel": {
+          "singular": "A self-watering pot would open up {would_unlock} plant that already meets your other must-haves.",
+          "plural": "A self-watering pot would open up {would_unlock} plants that already meet your other must-haves."
+        },
+        "space": {
+          "singular": "A bit more room would open up {would_unlock} plant that already meets your other must-haves.",
+          "plural": "A bit more room would open up {would_unlock} plants that already meet your other must-haves."
+        }
+      },
+      "honest_count_rule": "The numeral in the note must match eligible_count and the number of plant cards on the page. Do not write 'a few' that disagrees with the list, and do not show more cards than the note claims. Use wording.number_agreement for every count-bearing phrase.",
+      "example_notes": [
+        {
+          "id": "partial_low_light",
+          "when": "status=tough_room_partial, eligible_count=2, top limiting constraint is light, unlock_hints includes light with would_unlock=6",
+          "text": "Tough room! {only_n_handle_setup} — {plain_light}, and we won't pretend otherwise. {unlock_light} We're not going to pad the list with plants that would struggle.",
+          "rendered_example": "Tough room! Only 2 plants on our list can safely handle this setup — your place doesn't get much light, and we won't pretend otherwise. A grow light or a brighter spot would open up 6 plants that already meet your other must-haves. We're not going to pad the list with plants that would struggle.",
+          "text_rendered_with": "only_n_handle_setup uses eligible_count_templates (here plural, eligible_count=2); unlock_light uses unlock_tip_templates.light (here plural, would_unlock=6)."
+        },
+        {
+          "id": "partial_travel",
+          "when": "status=tough_room_partial, eligible_count=3, top limiting constraint is travel, unlock_hints includes travel with would_unlock=4",
+          "text": "Tough room! {we_found_n_keep_up} {unlock_travel} We kept pet and kid safety exactly as you answered.",
+          "rendered_example": "Tough room! We found 3 plants that can safely keep up with how often you're away. A self-watering pot would open up 4 plants that already meet your other must-haves. We kept pet and kid safety exactly as you answered.",
+          "text_rendered_with": "we_found_n_keep_up uses eligible_count_templates (here plural, eligible_count=3); unlock_travel uses unlock_tip_templates.travel (here plural, would_unlock=4)."
+        },
+        {
+          "id": "partial_pets_plus_light",
+          "when": "status=tough_room_partial, eligible_count=1, pets is a limiting constraint, unlock_hints includes light with would_unlock=3 (plants that already pass pet safety and fail only light)",
+          "text": "Tough room! {only_n_pet_friendly} {unlock_light} We won't suggest ignoring the pet-safety bar.",
+          "rendered_example": "Tough room! Only 1 plant is safely pet-friendly for this home, and we're not going to pad the list. A grow light or a brighter spot would open up 3 plants that already meet your other must-haves. We won't suggest ignoring the pet-safety bar.",
+          "text_rendered_with": "only_n_pet_friendly uses eligible_count_templates (here singular, eligible_count=1); unlock_light uses unlock_tip_templates.light (here plural, would_unlock=3). Mixed counts: agreement is per count."
+        },
+        {
+          "id": "partial_singular_unlock",
+          "when": "status=tough_room_partial, eligible_count=3, unlock_hints includes light with would_unlock=1",
+          "text": "Tough room! {we_found_n_keep_up} {unlock_light} We're not going to pad the list with plants that would struggle.",
+          "text_rendered_with": "we_found_n_keep_up is plural (3); unlock_light is singular (would_unlock=1).",
+          "rendered_example": "Tough room! We found 3 plants that can safely keep up with how often you're away. A grow light or a brighter spot would open up 1 plant that already meets your other must-haves. We're not going to pad the list with plants that would struggle."
+        }
+      ],
+      "number_agreement": {
+        "rule": "When a template contains a count (would_unlock or eligible_count), use the singular form if and only if that count equals 1; otherwise use the plural form.",
+        "selection": "n == 1 → singular; n != 1 → plural",
+        "mixed_counts": "Agreement is per count, not per whole sentence. A note with eligible_count=1 and would_unlock=3 uses the singular eligible-count phrase and the plural unlock tip.",
+        "kids_only_sentence": "The kids-only Tough room sentence is deferred to the content editor and is not changed in v3.1."
+      },
+      "eligible_count_templates": {
+        "only_n_handle_setup": {
+          "singular": "Only {eligible_count} plant on our list can safely handle this setup",
+          "plural": "Only {eligible_count} plants on our list can safely handle this setup"
+        },
+        "we_found_n_keep_up": {
+          "singular": "We found {eligible_count} plant that can safely keep up with how often you're away.",
+          "plural": "We found {eligible_count} plants that can safely keep up with how often you're away."
+        },
+        "only_n_pet_friendly": {
+          "singular": "Only {eligible_count} plant is safely pet-friendly for this home, and we're not going to pad the list.",
+          "plural": "Only {eligible_count} plants are safely pet-friendly for this home, and we're not going to pad the list."
+        }
+      }
+    },
+    "partial": {
+      "status": "tough_room_partial",
+      "when": "1 <= eligible_count < 5",
+      "show": [
+        "The personality type card (name, blurb, character) — always.",
+        "Exactly eligible_count plant cards, in the existing tough-room tie-break order.",
+        "The honest Tough room! note, built from wording guidance and engineer_payload."
+      ],
+      "message_lead": "Tough room!"
+    },
+    "empty": {
+      "status": "tough_room_empty",
+      "when": "eligible_count == 0",
+      "show": [
+        "The personality type card (name, blurb, character) — always. The visitor still gets a 'which plant are you' result to share.",
+        "No plant cards. No leftover photos. No 'similar' or 'close enough' plants.",
+        "A Tough room! message.",
+        "Non-safety unlock tips with counts, if unlock_hints is non-empty (e.g. 'A grow light or a brighter spot would open up N plants that already meet your other must-haves.').",
+        "A 'check back, we're adding plants' line."
+      ],
+      "message_lead": "Tough room!",
+      "check_back_line": "Check back — we're adding plants.",
+      "example_notes": [
+        {
+          "id": "empty_with_light_unlock",
+          "when": "status=tough_room_empty, unlock_hints includes light with would_unlock=8",
+          "text": "Tough room! We don't have a plant that can safely handle this combo yet, and we'd rather show you none than set one up to fail. {unlock_light} Check back — we're adding plants.",
+          "rendered_example": "Tough room! We don't have a plant that can safely handle this combo yet, and we'd rather show you none than set one up to fail. A grow light or a brighter spot would open up 8 plants that already meet your other must-haves. Check back — we're adding plants.",
+          "text_rendered_with": "unlock_light uses unlock_tip_templates.light plural because would_unlock=8."
+        },
+        {
+          "id": "empty_safety_only",
+          "when": "status=tough_room_empty, unlock_hints is empty (no plant fails only a non-safety filter), pets or kids are limiting",
+          "text": "Tough room! Nothing on our list meets the safety bar for this home yet. We won't recommend a plant that doesn't, and we won't suggest changing your pet or kid answers just to get a list. Check back — we're adding plants.",
+          "rendered_example": "Tough room! Nothing on our list meets the safety bar for this home yet. We won't recommend a plant that doesn't, and we won't suggest changing your pet or kid answers just to get a list. Check back — we're adding plants."
+        },
+        {
+          "id": "empty_with_singular_light_unlock",
+          "when": "status=tough_room_empty, unlock_hints includes light with would_unlock=1",
+          "text": "Tough room! We don't have a plant that can safely handle this combo yet, and we'd rather show you none than set one up to fail. {unlock_light} Check back — we're adding plants.",
+          "text_rendered_with": "unlock_light uses unlock_tip_templates.light singular because would_unlock=1.",
+          "rendered_example": "Tough room! We don't have a plant that can safely handle this combo yet, and we'd rather show you none than set one up to fail. A grow light or a brighter spot would open up 1 plant that already meets your other must-haves. Check back — we're adding plants."
+        }
+      ],
+      "unlock_hints": "Same computation as engineer_payload.unlock_hints. For travel, the tip may mention a self-watering pot; those plants are still not shown. NEVER compute or display hints for pets or kids."
+    }
+  },
+  "v3_1_clarifications": {
+    "unlock_hints_when": "tough_room_partial and tough_room_empty, not only empty",
+    "indoor_only_in_unlock_hints": false,
+    "water_need_in_soft_score": false,
+    "humidity_adjust_is_air_humidity_not_water": true,
+    "number_agreement": "n == 1 → singular"
+  }
+}
