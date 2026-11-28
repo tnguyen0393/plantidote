@@ -63,6 +63,7 @@ Bloom Chaser (Poppy) and Plant Nerd (Spring green) use the final v4 artwork. The
 
 - Headings: Fraunces (`public/fonts/Fraunces.ttf`, SIL OFL 1.1).
 - Body and UI: Nunito Sans (`public/fonts/NunitoSans.ttf`, SIL OFL 1.1).
+- The OFL texts sit beside those files. Provenance for the art and the fonts is `public/art/LICENSES.md`.
 - Body size is 17px.
 
 Answer-tile alt text for the live quiz matches `src/data/answers_alt.json`, looked up by answer id. The result page still reads the quiz spec character alt from `src/data/types.json`. Artwork file alts are `art_alt` for characters and `card_alt` for cards. `art-types.json` has no `character_alt`.

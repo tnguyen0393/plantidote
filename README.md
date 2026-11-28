@@ -32,7 +32,7 @@ Answers travel in the `a` query on `/result/<type>/`, so a result link can be re
 
 ## Fonts and photos
 
-Fraunces and Nunito Sans are self-hosted from `public/fonts/` under the SIL Open Font License (`OFL-Fraunces.txt`, `OFL-NunitoSans.txt`). Plant photos keep their author, license link, and source link on every page that shows them.
+Fraunces and Nunito Sans are self-hosted from `public/fonts/` under the SIL Open Font License (`OFL-Fraunces.txt`, `OFL-NunitoSans.txt`). Art and font provenance is `public/art/LICENSES.md`. Plant photos keep their author, license link, and source link on every page that shows them.
 
 ## Docs
 
