@@ -11,6 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/`,
     `${SITE_URL}/quiz/`,
     `${SITE_URL}/plants/`,
+    `${SITE_URL}/about/`,
+    `${SITE_URL}/contact/`,
+    `${SITE_URL}/privacy/`,
+    `${SITE_URL}/disclosure/`,
     ...types.filter((type) => isLiveType(type)).map((type) => `${SITE_URL}/result/${slugForType(type.id)}/`),
     ...plants.map((plant) => `${SITE_URL}/plants/${plant.id}/`),
   ];

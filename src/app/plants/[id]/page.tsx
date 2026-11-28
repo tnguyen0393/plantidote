@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import AffiliateLink from "@/components/AffiliateLink";
-import Disclosure from "@/components/Disclosure";
+import AffiliateLinks from "@/components/AffiliateLinks";
 import PhotoCredit from "@/components/PhotoCredit";
 import SafetyChip from "@/components/SafetyChip";
 import imageMeta from "@/data/image-meta.json";
@@ -135,8 +134,7 @@ export default async function PlantPage({ params }: { params: Promise<Params> })
           </li>
         ))}
       </ul>
-      <Disclosure />
-      <AffiliateLink />
+      <AffiliateLinks />
     </main>
   );
 }

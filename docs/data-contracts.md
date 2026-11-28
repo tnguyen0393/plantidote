@@ -57,15 +57,21 @@ Answer tiles are resolved by answer id. A missing file renders the answer with i
 
 ## Affiliate slot
 
-`Disclosure` and `AffiliateLink` are placeholders. The visible line is "Affiliate links coming soon — disclosure placeholder".
+`AffiliateLinks` is the only affiliate component. It renders nothing unless it is given an active, direct product URL. Plant pages and result pages pass no offers, so the slot is empty. There is no “coming soon” line.
 
-When a real href is passed, `AffiliateLink` renders:
+When a page has an active link, the component renders this sentence in normal body text immediately above the first link:
+
+> This page contains affiliate links. If you buy through one, Plantidote may earn a commission, at no extra cost to you. [Full disclosure](/disclosure/).
+
+Then each link:
 
 ```html
-<a href="…" rel="sponsored nofollow" target="_blank">…</a>
+<a href="…" rel="sponsored nofollow noopener" target="_blank">…</a>
 ```
 
-with `Disclosure` beside it. Href values come from Affiliate & Compliance Ops. Do not cloak links or hardcode prices.
+`href` is the product URL itself. Do not proxy through `/go/`, `/out/`, or `/redirect/`. Do not hardcode prices. `pending_approval` offers are not rendered.
+
+The footer does not say the site earns a commission. `AFFILIATE_LINKS_LIVE` in `src/lib/affiliate.ts` turns on both that footer sentence and the live wording of the About money paragraph, only after the first program is approved. The Amazon Associates sentence stays off until `AMAZON_ASSOCIATES_ACTIVE` in the same file is turned on, and only once an Amazon link is live.
 
 ## Site URL
 

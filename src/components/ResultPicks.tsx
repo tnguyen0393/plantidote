@@ -11,9 +11,8 @@ import { score, type AnswerRecord, type PlantRecordV4, type TypeRecordV4 } from 
 import { slugForType } from "@/lib/site";
 import { lightLabel, waterLabel } from "@/lib/format";
 import { safetyLabel } from "@/lib/safety-label";
-import AffiliateLink from "./AffiliateLink";
+import AffiliateLinks from "./AffiliateLinks";
 import SafetyChip from "./SafetyChip";
-import Disclosure from "./Disclosure";
 import PhotoCredit from "./PhotoCredit";
 import ShareCards from "./ShareCards";
 
@@ -157,8 +156,7 @@ export default function ResultPicks({
               ))}
             </ol>
           ) : null}
-          <Disclosure />
-          <AffiliateLink />
+          <AffiliateLinks />
           <ShareCards slug={slug} name={type.name} blurb={type.blurb} picks={state.names} />
         </>
       ) : null}
