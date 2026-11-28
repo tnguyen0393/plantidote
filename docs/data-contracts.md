@@ -9,8 +9,8 @@ Launch data is indoor only. Question text, scoring rules, and plant facts are co
 | `/` | Landing. WebSite JSON-LD. Start link. Link to the plant catalog. |
 | `/quiz/` | One picture-choice question at a time. State stays in the browser. |
 | `/result/[type]/` | One static page per personality type. Personal picks are client-rendered from the `a` query. |
-| `/plants/` | Static catalog. One photo card per plant record (44). CollectionPage / ItemList JSON-LD. |
-| `/plants/[id]/` | Static detail page for every plant record (44). |
+| `/plants/` | Static catalog. One photo card per plant record (47). CollectionPage / ItemList JSON-LD. |
+| `/plants/[id]/` | Static detail page for every plant record (47). |
 
 `[type]` is the art slug, not the spec id:
 
@@ -27,7 +27,7 @@ Quiz answers are passed as `?a=` plus ten answer ids in question order, comma-se
 
 ## Plants
 
-`src/data/plants.json` is the catalog. Data validation uses `src/data/plant-schema.v2.2.json` (`plant-schema.v2.json` is kept). Detail pages and `/plants/` read it at build time. Pet and kid labels on the catalog use `safetyLabel` in `src/lib/safety-label.ts` and fail closed: `Pet-safe` only when both `pet_safety.cats` and `pet_safety.dogs` are `non_toxic`, `Kid-safe` only when `human_safety.humans` is `non_toxic`. The `pet_friendly` tag is not a safety label. There is no separate kids field; kid safety is `human_safety`.
+`src/data/plants.json` is the catalog. Data validation uses `src/data/plant-schema.v2.2.json`. `plant-schema.v2.1.json` and `plant-schema.v2.json` stay in the repo. Detail pages and `/plants/` read the catalog at build time. Pet and kid labels use `safetyLabel` in `src/lib/safety-label.ts` and fail closed: `Pet-safe` only when both `pet_safety.cats` and `pet_safety.dogs` are `non_toxic`, `Kid-safe` only when `human_safety.humans` is `non_toxic`. The `pet_friendly` tag is not a safety label. There is no separate kids field; kid safety is `human_safety`. Schema v2.1 adds the `collector` personality tag. Quiz spec v3.1 scoring ignores any personality tag outside its matching list, including `collector`.
 
 Optional `human_safety.basis`, `pet_safety.cats_basis`, and `pet_safety.dogs_basis` are each `sourced` or `fail_closed_default`. A missing basis is treated as `sourced`. `fail_closed_default` is valid only when the paired value is `toxic`, and that case is labeled "Kid safety not confirmed" or, when every toxic animal is `fail_closed_default`, "Pet safety not confirmed"; `sourced` keeps the toxic caution. Filters and the scorer do not read basis.
 

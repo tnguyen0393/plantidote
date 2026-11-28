@@ -7,6 +7,7 @@ import {
   ELIGIBLE_COUNT_TEMPLATES,
   UNLOCK_TIP_TEMPLATES,
   score,
+  softScore,
   type AnswerRecord,
   type PlantRecord,
   type TypeRecord,
@@ -249,6 +250,54 @@ test("count templates match quiz spec v3.1", () => {
   assert.ok(nomad);
   assert.equal(nomad.expected.status, "tough_room_partial");
   assert.equal(nomad.expected.eligible_count, 1);
+});
+
+test("unknown personality tags such as collector do not change v3.1 scores", () => {
+  const plants = readJson("src/data/plants.json") as PlantRecord[];
+  const tagged = plants.filter((plant) => plant.personality_tags?.includes("collector"));
+  assert.equal(tagged.length, 6);
+  const strip = (list: PlantRecord[]) =>
+    list.map((plant) => ({
+      ...plant,
+      personality_tags: (plant.personality_tags ?? []).filter(
+        (tag) => tag !== "collector" && tag !== "not_a_real_tag",
+      ),
+    }));
+  const answers = [
+    "a_light_direct",
+    "a_time_all",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_normal",
+    "a_love_smother",
+    "a_wk_market",
+  ];
+  const withUnknown = plants.map((plant) =>
+    plant.personality_tags?.includes("collector")
+      ? { ...plant, personality_tags: [...(plant.personality_tags ?? []), "not_a_real_tag"] }
+      : plant,
+  );
+  assert.deepEqual(
+    score(answers, withUnknown, "production", answerMap, types),
+    score(answers, strip(plants), "production", answerMap, types),
+  );
+  const sample = tagged[0];
+  const weights = { collector: 9, not_a_real_tag: 4, low_maintenance: 3 };
+  const bare = {
+    ...sample,
+    personality_tags: (sample.personality_tags ?? []).filter((tag) => tag !== "collector"),
+  };
+  const extra = {
+    ...sample,
+    personality_tags: [...(sample.personality_tags ?? []), "not_a_real_tag"],
+  };
+  assert.equal(
+    softScore(extra, weights, "low_key_legend", "average", types),
+    softScore(bare, weights, "low_key_legend", "average", types),
+  );
 });
 
 test("text on type accents and site colors clears WCAG AA", () => {

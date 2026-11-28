@@ -90,12 +90,26 @@
     ],
     "resized": true
   },
+  "cissus-rhombifolia": {
+    "original": [
+      1200,
+      900
+    ],
+    "resized": false
+  },
   "emerald-ripple-peperomia": {
     "original": [
       4288,
       2848
     ],
     "resized": true
+  },
+  "exacum-affine": {
+    "original": [
+      1200,
+      800
+    ],
+    "resized": false
   },
   "fiddle-leaf-fig": {
     "original": [
@@ -145,6 +159,13 @@
       1173
     ],
     "resized": true
+  },
+  "hoya-carnosa": {
+    "original": [
+      750,
+      1000
+    ],
+    "resized": false
   },
   "jade-plant": {
     "original": [

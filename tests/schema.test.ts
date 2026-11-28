@@ -12,7 +12,8 @@ test("plants.json validates against plant-schema v2.2 with 0 errors", () => {
   const schema = JSON.parse(
     fs.readFileSync(path.join(root, "src/data/plant-schema.v2.2.json"), "utf8"),
   ) as object;
-  const plants = JSON.parse(fs.readFileSync(path.join(root, "src/data/plants.json"), "utf8"));
+  const plants = JSON.parse(fs.readFileSync(path.join(root, "src/data/plants.json"), "utf8")) as unknown[];
+  assert.equal(plants.length, 47);
   const ajv = new Ajv({ allErrors: true, strict: false });
   addFormats(ajv);
   const validate = ajv.compile(schema);
