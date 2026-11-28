@@ -1,0 +1,3108 @@
+{
+  "spec_version": "3.1.0",
+  "status": "final",
+  "supersedes": "3.0.0",
+  "v3_files_kept_intact": true,
+  "product": {
+    "name": "Plantidote",
+    "hook": "A fun 'which plant are you' personality result plus practical, easy-care indoor plant picks.",
+    "audience": "Plant-care beginners. Picks lean easy-care and forgiving. Challenging plants are never recommended at launch.",
+    "catalog": "Indoor houseplants only. Outdoor plants are out of scope for launch.",
+    "stack_note": "Next.js on Cloudflare Pages, personal repo under tnguyen0393. Nothing in the Pathstream GitHub org."
+  },
+  "locked_decisions": {
+    "type_count": 6,
+    "type_names": [
+      "The Low-Key Legend",
+      "The Jungle Romantic",
+      "The Sun Worshipper",
+      "The Cozy Homebody",
+      "The Tiny Curator",
+      "The Helicopter Plant Parent"
+    ],
+    "type_names_locked": true,
+    "visiting_kids_trigger_human_safety_filter": true,
+    "result_set_size": 5,
+    "humidity_question_kept_optional": true,
+    "launch_indoor_only": true,
+    "usda_zone_question": "removed (not deferred): launch is indoor-only; zone and overwintering fields dropped from plant-schema v2",
+    "photo_policy": "Free, commercially usable licenses (Wikimedia Commons-style allowlist) with required attribution. NC and ND licenses are prohibited. Crops and resizes are allowed if noted in attribution (modifications field). No overlays on plant photos. The share card never includes plant photos.",
+    "share_card_pick_names": 3,
+    "tough_room_fallback_approved": true,
+    "tough_room_threshold": "Show all eligible plants when 1 <= eligible_count < 5, plus an honest Tough room! note. If 0, show the type and a Tough room! empty state. Never pad.",
+    "nd_licenses_allowed": false,
+    "nc_licenses_allowed": false,
+    "plant_photo_crop_and_resize_allowed": true,
+    "plant_photo_overlays_allowed": false,
+    "share_card_includes_plant_photos": false
+  },
+  "owner": "Quiz Designer",
+  "consumer": "Quiz Site Engineer; plant schema also consumed by Plant Data Curator",
+  "plant_data_source": {
+    "found": true,
+    "path": "/workspace/plant-quiz-data/plants.json",
+    "count": 30,
+    "indoor_or_both_count": 30,
+    "outdoor_only_excluded_from_launch": [],
+    "official_schema": "/workspace/plant-quiz/plant-schema.v2.json",
+    "prior_schema": "/workspace/plant-quiz/plant-schema.v1.json (kept, superseded for launch)",
+    "note": "plants.json was re-read and not edited. As of this v3.1 assembly the official catalog is 30 indoor records with required production fields filled, including water_need. Production matching is the official mode. v3.1 does not change hard filters or the soft-score formula (no water_need term was added)."
+  },
+  "enums": {
+    "light_tokens": [
+      "low",
+      "medium",
+      "bright_indirect",
+      "partial_shade",
+      "full_sun"
+    ],
+    "care_levels": [
+      "easy",
+      "moderate",
+      "challenging"
+    ],
+    "size_order": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "humidity_order": [
+      "low",
+      "average",
+      "high"
+    ],
+    "indoor_outdoor_launch": [
+      "indoor"
+    ],
+    "tag_vocabulary": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant",
+      "sun_lover",
+      "humidity_lover",
+      "pet_friendly",
+      "statement_size",
+      "compact",
+      "outdoor_gardener",
+      "trailing",
+      "flowering",
+      "lush",
+      "sculptural",
+      "attention_lover"
+    ],
+    "matching_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant",
+      "sun_lover",
+      "humidity_lover",
+      "statement_size",
+      "compact",
+      "trailing",
+      "flowering",
+      "lush",
+      "sculptural",
+      "attention_lover"
+    ],
+    "image_license_allowlist": [
+      "CC0-1.0",
+      "CC0 1.0",
+      "CC0",
+      "public-domain",
+      "Public domain",
+      "Public domain (PD-self)",
+      "PD-self",
+      "PDM",
+      "CC-PDDC",
+      "CC-BY-4.0",
+      "CC BY 4.0",
+      "CC-BY-3.0",
+      "CC BY 3.0",
+      "CC-BY-2.0",
+      "CC BY 2.0",
+      "CC-BY-SA-4.0",
+      "CC BY-SA 4.0",
+      "CC-BY-SA-3.0",
+      "CC BY-SA 3.0",
+      "CC-BY-SA-2.0",
+      "CC BY-SA 2.0"
+    ],
+    "image_license_excluded": [
+      "CC-BY-NC-4.0",
+      "CC BY-NC 4.0",
+      "CC-BY-NC-3.0",
+      "CC BY-NC 3.0",
+      "CC-BY-NC-2.0",
+      "CC BY-NC 2.0",
+      "CC-BY-NC-SA-4.0",
+      "CC BY-NC-SA 4.0",
+      "CC-BY-NC-SA-3.0",
+      "CC BY-NC-SA 3.0",
+      "CC-BY-NC-SA-2.0",
+      "CC BY-NC-SA 2.0",
+      "CC-BY-ND-4.0",
+      "CC BY-ND 4.0",
+      "CC-BY-ND-3.0",
+      "CC BY-ND 3.0",
+      "CC-BY-ND-2.0",
+      "CC BY-ND 2.0",
+      "CC-BY-NC-ND-4.0",
+      "CC BY-NC-ND 4.0",
+      "CC-BY-NC-ND-3.0",
+      "CC BY-NC-ND 3.0",
+      "CC-BY-NC-ND-2.0",
+      "CC BY-NC-ND 2.0"
+    ]
+  },
+  "ui": {
+    "one_question_per_screen": true,
+    "picture_choices": true,
+    "progress_indicator": true,
+    "back_button": true,
+    "all_questions_required_except": [
+      "q_air"
+    ],
+    "default_if_skipped": {
+      "q_air": "a_air_skip"
+    },
+    "visuals": {
+      "answer_options": "Every answer has visual.description (what the picture shows) and visual.alt. Art style is TBD by Ivy.",
+      "result_type_character": "Every result type has character.description, character.alt, and character.palette_hint. Art style is TBD by Ivy. The Sun Worshipper character is now at a sunny indoor window, not a patio.",
+      "plant_photos": "Real sourced photos from plant.images appear on the result page and plant guides, allowlisted licenses only, with attribution_text shown. Crops and resizes are allowed only if listed in images[].modifications and noted in attribution_text (e.g. 'cropped'). Overlays, compositing, and text or graphics on the plant photo are not allowed. The share card does not use plant photos.",
+      "result_card": {
+        "purpose": "A shareable social image of the 'which plant are you' result.",
+        "includes_plant_photos": false,
+        "must_include_from_this_spec": [
+          "the type's character illustration",
+          "result type name",
+          "result type one-liner (blurb)",
+          "common names of the top plant picks, up to 3",
+          "a URL (the result page URL)"
+        ],
+        "may_include": [
+          "Plantidote name or wordmark alongside the URL (branding assets TBD)"
+        ],
+        "must_not_include": [
+          "plant photos",
+          "overlays of plant photos under the character or names"
+        ],
+        "share_card_lists_at_most": 3,
+        "why_not_five_names": "Five pick names would crowd a social image. The result page still shows the full eligible set (up to 5).",
+        "why_no_plant_photos": "Locked by Ivy: the share card is the character, type name, one-liner, up to 3 pick names, and a URL — no plant photos, which also avoids share-alike and cropping issues on a social image.",
+        "art_style": "TBD by Ivy — not chosen in this spec"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "q_light",
+      "constraint_dimension": "light",
+      "prompt": "It's 2pm on a sunny day. Your place is giving…",
+      "answers": [
+        {
+          "id": "a_light_cave",
+          "label": "Cozy cave. I own lamps, not windows.",
+          "emoji": "🦇",
+          "visual": {
+            "description": "A dim living room with the curtains drawn, lit only by a floor lamp, an empty pot waiting in the shadows.",
+            "alt": "Dim living room lit by a lamp, curtains closed, empty plant pot in shadow."
+          },
+          "hard_constraints": {
+            "user_light": "low"
+          },
+          "type_weights": {
+            "cozy_homebody": 2
+          },
+          "tag_weights": {
+            "low_light_tolerant": 2
+          }
+        },
+        {
+          "id": "a_light_soft",
+          "label": "Soft glow. Some sun, mostly vibes.",
+          "emoji": "🌥️",
+          "visual": {
+            "description": "A quiet room behind sheer curtains, with a gentle overcast glow falling on a side table.",
+            "alt": "Room with sheer curtains and a soft overcast glow on a side table."
+          },
+          "hard_constraints": {
+            "user_light": "medium"
+          },
+          "type_weights": {
+            "cozy_homebody": 1,
+            "low_key_legend": 1
+          },
+          "tag_weights": {
+            "low_light_tolerant": 1
+          }
+        },
+        {
+          "id": "a_light_bright",
+          "label": "Bright and breezy, but the sun never hits me directly.",
+          "emoji": "🌤️",
+          "visual": {
+            "description": "A breezy room with a large window full of bright, even light and no harsh sunbeam, a plant stand in the glow.",
+            "alt": "Bright room with a large window, even light, and a plant stand, no direct sunbeam."
+          },
+          "hard_constraints": {
+            "user_light": "bright_indirect"
+          },
+          "type_weights": {
+            "jungle_romantic": 1,
+            "tiny_curator": 1
+          },
+          "tag_weights": {
+            "lush": 1
+          }
+        },
+        {
+          "id": "a_light_direct",
+          "label": "Full sun. I need sunglasses at the window.",
+          "emoji": "😎",
+          "visual": {
+            "description": "A sun-drenched windowsill, sunglasses on the ledge, a sharp beam of light cutting across the floor.",
+            "alt": "Sunny indoor windowsill with sunglasses on the ledge and a sharp beam of light on the floor."
+          },
+          "hard_constraints": {
+            "user_light": "full_sun"
+          },
+          "type_weights": {
+            "sun_worshipper": 3
+          },
+          "tag_weights": {
+            "sun_lover": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_time",
+      "constraint_dimension": "care_level",
+      "prompt": "Your relationship with chores, honestly:",
+      "answers": [
+        {
+          "id": "a_time_none",
+          "label": "Chores? I barely water myself.",
+          "emoji": "🫠",
+          "visual": {
+            "description": "A sink of untouched dishes and a watering can still in its shrink wrap, the owner strolling past.",
+            "alt": "Person walking past a sink of dishes and an unused watering can still in packaging."
+          },
+          "hard_constraints": {
+            "allowed_care_levels": [
+              "easy"
+            ]
+          },
+          "type_weights": {
+            "low_key_legend": 3
+          },
+          "tag_weights": {
+            "low_maintenance": 2,
+            "forgiving_of_neglect": 1
+          }
+        },
+        {
+          "id": "a_time_some",
+          "label": "A quick tidy on Sundays. Very civilized.",
+          "emoji": "🧹",
+          "visual": {
+            "description": "Someone making a short, tidy Sunday pass with a watering can, then hanging up an apron and leaving.",
+            "alt": "Person doing a brief Sunday watering, then hanging up an apron to leave."
+          },
+          "hard_constraints": {
+            "allowed_care_levels": [
+              "easy"
+            ]
+          },
+          "type_weights": {
+            "low_key_legend": 1,
+            "cozy_homebody": 1
+          },
+          "tag_weights": {
+            "low_maintenance": 1
+          }
+        },
+        {
+          "id": "a_time_lots",
+          "label": "I find chores therapeutic. Give me a project.",
+          "emoji": "🧘",
+          "visual": {
+            "description": "A calm person misting leaves with care, a small tray of tools neatly laid out beside them.",
+            "alt": "Calm person misting a plant with a tidy tray of care tools beside them."
+          },
+          "hard_constraints": {
+            "allowed_care_levels": [
+              "easy",
+              "moderate"
+            ]
+          },
+          "type_weights": {
+            "doting_parent": 2,
+            "jungle_romantic": 1
+          },
+          "tag_weights": {
+            "attention_lover": 1
+          }
+        },
+        {
+          "id": "a_time_all",
+          "label": "I alphabetize my spice rack for fun.",
+          "emoji": "🧂",
+          "visual": {
+            "description": "A perfectly lined-up spice rack and a person checking a plant with the same precision, notebook in hand.",
+            "alt": "Person with a notebook inspecting a plant next to a perfectly alphabetized spice rack."
+          },
+          "hard_constraints": {
+            "allowed_care_levels": [
+              "easy",
+              "moderate"
+            ]
+          },
+          "type_weights": {
+            "doting_parent": 3
+          },
+          "tag_weights": {
+            "attention_lover": 2,
+            "flowering": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_travel",
+      "constraint_dimension": "travel",
+      "prompt": "How often is your suitcase out of the closet?",
+      "answers": [
+        {
+          "id": "a_travel_never",
+          "label": "Never. My couch has my shape.",
+          "emoji": "🛋️",
+          "visual": {
+            "description": "A well-loved couch with a permanent sit-spot, a suitcase boxed away in a closet.",
+            "alt": "Sagging favorite couch and a suitcase stored away in a closet."
+          },
+          "hard_constraints": {
+            "allowed_water_needs": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "long_absence_tip": false
+          },
+          "type_weights": {
+            "doting_parent": 1,
+            "cozy_homebody": 1
+          },
+          "tag_weights": {
+            "attention_lover": 1
+          }
+        },
+        {
+          "id": "a_travel_weekends",
+          "label": "A weekend away now and then.",
+          "emoji": "🎒",
+          "visual": {
+            "description": "A small backpack by the door and a plant left with a hopeful wave, keys in hand.",
+            "alt": "Person with keys and a weekend backpack waving goodbye to a plant by the door."
+          },
+          "hard_constraints": {
+            "allowed_water_needs": [
+              "low",
+              "medium"
+            ],
+            "long_absence_tip": false
+          },
+          "type_weights": {
+            "cozy_homebody": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_travel_weekly",
+          "label": "I'm gone a week at a time. Regularly.",
+          "emoji": "🧳",
+          "visual": {
+            "description": "A rolling suitcase mid-pack and a plant sitting independently on the sill, no sitter in sight.",
+            "alt": "Packed rolling suitcase and a plant left on the windowsill without a sitter."
+          },
+          "hard_constraints": {
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": false
+          },
+          "type_weights": {
+            "low_key_legend": 2
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 1
+          }
+        },
+        {
+          "id": "a_travel_nomad",
+          "label": "My passport has more stamps than my plants have leaves.",
+          "emoji": "✈️",
+          "visual": {
+            "description": "An open passport thick with stamps, a boarding pass, and one sturdy plant holding down an empty apartment.",
+            "alt": "Open stamped passport and boarding pass beside a single sturdy plant in an empty apartment."
+          },
+          "hard_constraints": {
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": true
+          },
+          "type_weights": {
+            "low_key_legend": 3
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 2,
+            "low_maintenance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_pets",
+      "constraint_dimension": "pets",
+      "prompt": "Who else is on the lease (officially or not)?",
+      "answers": [
+        {
+          "id": "a_pets_none",
+          "label": "Just me and my thoughts.",
+          "emoji": "🧍",
+          "visual": {
+            "description": "A quiet apartment with one pair of shoes by the door and no pet bowls in sight.",
+            "alt": "Quiet apartment with a single pair of shoes by the door and no pet bowls."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "tiny_curator": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_pets_cat",
+          "label": "A cat who thinks every leaf is a salad.",
+          "emoji": "🐈",
+          "visual": {
+            "description": "A cat mid-pounce toward a leafy plant, the owner gently intercepting.",
+            "alt": "Cat leaping toward a leafy plant while a person reaches in to redirect it."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_cats": true
+          },
+          "type_weights": {
+            "cozy_homebody": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_pets_dog",
+          "label": "A dog who 'tastes' everything first.",
+          "emoji": "🐕",
+          "visual": {
+            "description": "A cheerful dog sniffing a pot at nose height, soil already slightly disturbed.",
+            "alt": "Dog sniffing a potted plant at nose height with a little soil disturbed."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_dogs": true
+          },
+          "type_weights": {
+            "sun_worshipper": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_pets_zoo",
+          "label": "A full-on zoo. Cats, dogs, chaos.",
+          "emoji": "🦜",
+          "visual": {
+            "description": "A cat on the sofa, a dog on the rug, and a trailing plant just barely out of reach of both.",
+            "alt": "Cat on a sofa and dog on a rug in a lively room, a trailing plant kept just out of reach."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_cats": true,
+            "requires_non_toxic_dogs": true
+          },
+          "type_weights": {
+            "doting_parent": 1
+          },
+          "tag_weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q_kids",
+      "constraint_dimension": "kids",
+      "prompt": "Any tiny humans who put things in their mouths?",
+      "answers": [
+        {
+          "id": "a_kids_no",
+          "label": "Nope, everyone here chews with their mouth closed.",
+          "emoji": "🙅",
+          "visual": {
+            "description": "A calm adult-only living room, plants at an easy arm's reach, no toys on the floor.",
+            "alt": "Calm adult living room with plants within easy reach and no children's toys."
+          },
+          "hard_constraints": {},
+          "type_weights": {},
+          "tag_weights": {}
+        },
+        {
+          "id": "a_kids_yes",
+          "label": "Yes, and they're fast.",
+          "emoji": "🧒",
+          "visual": {
+            "description": "A small child mid-dash toward a low shelf of plants, a grown-up already in motion.",
+            "alt": "Young child running toward plants on a low shelf as an adult moves to intercept."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_humans": true
+          },
+          "type_weights": {
+            "doting_parent": 1
+          },
+          "tag_weights": {}
+        },
+        {
+          "id": "a_kids_visit",
+          "label": "Only when the nieces and nephews raid the place.",
+          "emoji": "🍭",
+          "visual": {
+            "description": "A tote of toys dropped by the door and a visiting child eyeing a leaf, weekend-guest energy.",
+            "alt": "Tote of toys by the door and a visiting child looking closely at a plant leaf."
+          },
+          "hard_constraints": {
+            "requires_non_toxic_humans": true
+          },
+          "type_weights": {},
+          "tag_weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q_place",
+      "constraint_dimension": "indoor_spot",
+      "prompt": "Where in your place does this plant get to live?",
+      "answers": [
+        {
+          "id": "a_place_sill",
+          "label": "A sunny windowsill. Prime real estate.",
+          "emoji": "🪟",
+          "visual": {
+            "description": "A bright indoor windowsill with a pot soaking up the view, sun catching the glass.",
+            "alt": "Bright indoor windowsill with a potted plant in the sun, city or sky visible outside."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "sun_worshipper": 3
+          },
+          "tag_weights": {
+            "sun_lover": 1,
+            "compact": 1
+          }
+        },
+        {
+          "id": "a_place_desk",
+          "label": "On my desk or a shelf, close at hand.",
+          "emoji": "🖥️",
+          "visual": {
+            "description": "A tidy desk or narrow shelf with one small plant beside a notebook and a lamp.",
+            "alt": "Small plant on a tidy desk or shelf beside a notebook and a lamp."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "tiny_curator": 2
+          },
+          "tag_weights": {
+            "compact": 1,
+            "sculptural": 1
+          }
+        },
+        {
+          "id": "a_place_floor",
+          "label": "A floor corner or stand. I'm going big.",
+          "emoji": "🪴",
+          "visual": {
+            "description": "A floor-standing plant in an indoor corner or on a plant stand, leaves reaching up into the room.",
+            "alt": "Floor-standing indoor plant in a corner or on a stand, leaves reaching upward."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "jungle_romantic": 2
+          },
+          "tag_weights": {
+            "statement_size": 2,
+            "lush": 1
+          }
+        },
+        {
+          "id": "a_place_hang",
+          "label": "Trailing off a bookcase or hanging in a corner.",
+          "emoji": "📚",
+          "visual": {
+            "description": "A trailing plant spilling from a high bookcase or hanging planter in a cozy indoor corner.",
+            "alt": "Trailing plant spilling from a bookcase or hanging planter in a cozy indoor corner."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "cozy_homebody": 2
+          },
+          "tag_weights": {
+            "trailing": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_space",
+      "constraint_dimension": "space",
+      "prompt": "Your square footage energy:",
+      "answers": [
+        {
+          "id": "a_space_shoebox",
+          "label": "Shoebox chic. Every inch is spoken for.",
+          "emoji": "📦",
+          "visual": {
+            "description": "A tiny room where a desk, a chair, and one small pot are carefully negotiated into place.",
+            "alt": "Tiny room with a desk, a chair, and one small potted plant carefully fitted in."
+          },
+          "hard_constraints": {
+            "max_size": "small"
+          },
+          "type_weights": {
+            "tiny_curator": 3
+          },
+          "tag_weights": {
+            "compact": 2,
+            "sculptural": 1
+          }
+        },
+        {
+          "id": "a_space_cozy",
+          "label": "Cozy, with room for one dramatic corner.",
+          "emoji": "🪴",
+          "visual": {
+            "description": "A modest room with a clearly claimed plant corner and a trailing vine starting to show off.",
+            "alt": "Modest room with a dedicated plant corner and a trailing vine."
+          },
+          "hard_constraints": {
+            "max_size": "medium"
+          },
+          "type_weights": {
+            "cozy_homebody": 1
+          },
+          "tag_weights": {
+            "trailing": 1
+          }
+        },
+        {
+          "id": "a_space_loft",
+          "label": "Loft life. My echo has an echo.",
+          "emoji": "🏛️",
+          "visual": {
+            "description": "A tall, roomy space with a floor-standing plant and plenty of empty air above it.",
+            "alt": "Tall roomy loft with a floor-standing plant and lots of open space above it."
+          },
+          "hard_constraints": {
+            "max_size": "large"
+          },
+          "type_weights": {
+            "jungle_romantic": 2
+          },
+          "tag_weights": {
+            "statement_size": 2,
+            "lush": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_air",
+      "constraint_dimension": "humidity",
+      "optional": true,
+      "prompt": "Lick your finger and hold it up. The air feels…",
+      "answers": [
+        {
+          "id": "a_air_dry",
+          "label": "Desert dry. My lips are cracked.",
+          "emoji": "🏜️",
+          "visual": {
+            "description": "A sunlit, dry room, a person dabbing chapped lips, no steam in sight.",
+            "alt": "Dry sunlit room with a person dabbing chapped lips and no steam in the air."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "low_key_legend": 1
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 1
+          },
+          "profile": {
+            "user_humidity": "low"
+          }
+        },
+        {
+          "id": "a_air_normal",
+          "label": "Normal? I've never thought about air.",
+          "emoji": "🤷",
+          "visual": {
+            "description": "An ordinary living room, a shrugged figure, nothing notably dry or steamy about the air.",
+            "alt": "Ordinary living room with a person shrugging, the air looking neither dry nor steamy."
+          },
+          "hard_constraints": {},
+          "type_weights": {},
+          "tag_weights": {},
+          "profile": {
+            "user_humidity": "average"
+          }
+        },
+        {
+          "id": "a_air_steamy",
+          "label": "Steamy. My hair has opinions.",
+          "emoji": "💦",
+          "visual": {
+            "description": "A steamed-up bathroom or a lush, humid corner, curly hair gaining volume in the air.",
+            "alt": "Steamy bathroom or humid corner where a person's hair is gaining volume."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "jungle_romantic": 3
+          },
+          "tag_weights": {
+            "humidity_lover": 2,
+            "lush": 1
+          },
+          "profile": {
+            "user_humidity": "high"
+          }
+        },
+        {
+          "id": "a_air_skip",
+          "label": "Skip, I'm not licking anything.",
+          "emoji": "⏭️",
+          "visual": {
+            "description": "A hand waving the question off, no weather or moisture cues in the frame.",
+            "alt": "A hand waving off the question, with no dryness or humidity cues shown."
+          },
+          "hard_constraints": {},
+          "type_weights": {},
+          "tag_weights": {},
+          "profile": {
+            "user_humidity": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_love",
+      "constraint_dimension": "care_style",
+      "prompt": "When you love something, you…",
+      "answers": [
+        {
+          "id": "a_love_smother",
+          "label": "Smother it. Daily check-ins. Pep talks.",
+          "emoji": "🥰",
+          "visual": {
+            "description": "Someone kneeling at plant level, talking to a leaf, a spray bottle already in hand.",
+            "alt": "Person kneeling and talking to a plant leaf, spray bottle in hand."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "doting_parent": 3
+          },
+          "tag_weights": {
+            "attention_lover": 2,
+            "flowering": 1
+          }
+        },
+        {
+          "id": "a_love_space",
+          "label": "Give it space. Love is trusting it'll be fine.",
+          "emoji": "🕊️",
+          "visual": {
+            "description": "A person leaving a room with a casual backwards wave, the plant looking perfectly unbothered.",
+            "alt": "Person leaving a room with a casual wave, the plant looking unbothered."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "low_key_legend": 2
+          },
+          "tag_weights": {
+            "forgiving_of_neglect": 1,
+            "low_maintenance": 1
+          }
+        },
+        {
+          "id": "a_love_show",
+          "label": "Show it off. Everyone needs to see it.",
+          "emoji": "📸",
+          "visual": {
+            "description": "Someone framing a dramatic plant in a phone camera, already angling for the best light.",
+            "alt": "Person photographing a dramatic plant, angling a phone to catch the best light."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "jungle_romantic": 1,
+            "sun_worshipper": 1
+          },
+          "tag_weights": {
+            "statement_size": 1,
+            "flowering": 1
+          }
+        },
+        {
+          "id": "a_love_curate",
+          "label": "Arrange it just right. Aesthetics matter.",
+          "emoji": "📐",
+          "visual": {
+            "description": "A carefully styled shelf, one sculptural plant placed with exacting attention next to a single object.",
+            "alt": "Styled shelf with one sculptural plant placed carefully beside one decorative object."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "tiny_curator": 3
+          },
+          "tag_weights": {
+            "sculptural": 2,
+            "compact": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_weekend",
+      "constraint_dimension": "vibe",
+      "prompt": "Pick your ideal Saturday:",
+      "answers": [
+        {
+          "id": "a_wk_blanket",
+          "label": "Blanket, tea, and a show I've seen six times.",
+          "emoji": "🍵",
+          "visual": {
+            "description": "A person wrapped in a blanket with tea, a familiar show on, a leafy plant at the edge of the couch.",
+            "alt": "Person in a blanket with tea and a familiar show on, a leafy plant beside the couch."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "cozy_homebody": 3
+          },
+          "tag_weights": {
+            "low_light_tolerant": 1,
+            "trailing": 1
+          }
+        },
+        {
+          "id": "a_wk_market",
+          "label": "Farmers market, then brunch, then a nap.",
+          "emoji": "🧺",
+          "visual": {
+            "description": "A sunny market stall of flowers and produce, a basket on an arm, brunch plates waiting later.",
+            "alt": "Sunny farmers market stall of flowers and produce with a basket on someone's arm."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "sun_worshipper": 2
+          },
+          "tag_weights": {
+            "flowering": 1,
+            "sun_lover": 1
+          }
+        },
+        {
+          "id": "a_wk_trip",
+          "label": "Spontaneous road trip. Tell no one.",
+          "emoji": "🚗",
+          "visual": {
+            "description": "A packed car at dawn, a handwritten note on the table, the highway starting to glow.",
+            "alt": "Packed car at dawn and a handwritten note on a table as the highway begins to glow."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "low_key_legend": 3
+          },
+          "tag_weights": {
+            "low_maintenance": 1,
+            "forgiving_of_neglect": 1
+          }
+        },
+        {
+          "id": "a_wk_jungle",
+          "label": "Getting lost in a botanical garden on purpose.",
+          "emoji": "🌺",
+          "visual": {
+            "description": "A person disappearing down a path into dense leaves and a burst of tropical color.",
+            "alt": "Person walking into a dense botanical-garden path with lush leaves and tropical color."
+          },
+          "hard_constraints": {},
+          "type_weights": {
+            "jungle_romantic": 3
+          },
+          "tag_weights": {
+            "lush": 1,
+            "humidity_lover": 1
+          }
+        }
+      ]
+    }
+  ],
+  "result_types": [
+    {
+      "id": "low_key_legend",
+      "name": "The Low-Key Legend",
+      "emoji": "🗿",
+      "blurb": "You thrive on benign neglect — travel days included — and so will your plants.",
+      "plant_tags": [
+        "low_maintenance",
+        "forgiving_of_neglect"
+      ],
+      "character": {
+        "description": "A relaxed figure in a worn hoodie, slouched in a chair beside one sturdy plant that has clearly been ignored and is fine anyway. One hand is mid-casual wave, as if already leaving.",
+        "alt": "Relaxed person in a worn hoodie slouched beside a sturdy, unbothered plant, waving casually.",
+        "palette_hint": "muted olive, warm gray, dusty clay"
+      }
+    },
+    {
+      "id": "jungle_romantic",
+      "name": "The Jungle Romantic",
+      "emoji": "🌴",
+      "blurb": "More leaves, more drama, more humidity. Your home is a rainforest in progress.",
+      "plant_tags": [
+        "humidity_lover",
+        "lush",
+        "statement_size"
+      ],
+      "character": {
+        "description": "A delighted person almost hidden in a cloud of broad leaves, arms open, slightly overdressed for a living room. A vine is making a bid for their shoulder.",
+        "alt": "Delighted person nearly hidden by broad leaves, arms open, a vine reaching toward their shoulder.",
+        "palette_hint": "deep emerald, moss, a flash of magenta"
+      }
+    },
+    {
+      "id": "sun_worshipper",
+      "name": "The Sun Worshipper",
+      "emoji": "🌞",
+      "blurb": "You chase golden hour at the one bright window, and you want a plant that does too.",
+      "plant_tags": [
+        "sun_lover",
+        "flowering"
+      ],
+      "character": {
+        "description": "A sun-flushed figure in a wide-brim hat, standing at a bright indoor window with chin lifted toward the light, a blooming pot on the sill.",
+        "alt": "Person in a wide-brim hat at a sunny indoor window, chin lifted to the light, a blooming pot on the sill.",
+        "palette_hint": "golden yellow, terracotta, sky blue"
+      }
+    },
+    {
+      "id": "cozy_homebody",
+      "name": "The Cozy Homebody",
+      "emoji": "🛋️",
+      "blurb": "Soft light, soft blankets, soft leaves. Hygge, but make it green.",
+      "plant_tags": [
+        "low_light_tolerant",
+        "low_maintenance"
+      ],
+      "character": {
+        "description": "Someone curled into a deep couch with a mug, socks on, a trailing plant framing the lamp-lit corner like a soft curtain.",
+        "alt": "Person curled on a couch with a mug in a lamp-lit corner, a trailing plant framing the scene.",
+        "palette_hint": "oatmeal, blush, soft sage"
+      }
+    },
+    {
+      "id": "tiny_curator",
+      "name": "The Tiny Curator",
+      "emoji": "🖼️",
+      "blurb": "Small space, big taste. Every plant is a little sculpture.",
+      "plant_tags": [
+        "compact",
+        "sculptural"
+      ],
+      "character": {
+        "description": "A precise figure standing at a narrow shelf, adjusting one small architectural plant by a centimeter, a single object as its companion.",
+        "alt": "Person carefully adjusting a small architectural plant on a narrow shelf beside one decorative object.",
+        "palette_hint": "charcoal, cream, a single brass accent"
+      }
+    },
+    {
+      "id": "doting_parent",
+      "name": "The Helicopter Plant Parent",
+      "emoji": "🚁",
+      "blurb": "You'll name it, talk to it, and check on it twice a day. It'll love that.",
+      "plant_tags": [
+        "attention_lover",
+        "flowering",
+        "lush"
+      ],
+      "character": {
+        "description": "A kneeling caretaker at plant height, offering a pep talk and a mister, a little handwritten name tag tucked into the pot.",
+        "alt": "Person kneeling at plant height with a mister, giving a pep talk to a plant with a handwritten name tag.",
+        "palette_hint": "leafy green, warm cream, soft coral"
+      }
+    }
+  ],
+  "result_type_count_rationale": "The six type names are locked, as Tien approved, subject to an indoor-only coverage check. All six still work as indoor personalities: The Sun Worshipper is reframed around a bright window or sunny sill (not a yard or patio) and does not depend on outdoor plants. No type existed only because of outdoor picks. The coverage check shows the limitation is the catalog, not the type set: even in the projected view, some hard-constraint paths (especially pet-safe + low light, and shoebox/compact) cannot fill 5 picks, and The Tiny Curator is the type most often tied to those thin paths. Recommendation: keep all six names and have the Curator fill nulls and add plants in the gap categories, rather than merging or renaming a locked type.",
+  "scoring": {
+    "launch_catalog_policy": {
+      "scope": "Indoor houseplants only. Outdoor-only plants are never in the launch catalog and never recommended.",
+      "challenging_plants": "Never recommended. allowed_care_levels never includes challenging.",
+      "easy_care_bias": "Soft score adds EASY_BONUS (2) when care_level==='easy' so picks lean forgiving, without relaxing hard filters.",
+      "incomplete_records": "A plant missing a required production field is ineligible. Fail closed. Do not infer water_interval_days from water_cadence, human_safety from pet_safety, or space_class from vine length.",
+      "unsourced_pet_safety": "Records with null pet_safety, or null cats/dogs, are ineligible for everyone."
+    },
+    "step_0_combine_answers": {
+      "rule": "Merge hard_constraints from all chosen answers using the most restrictive value.",
+      "merge": {
+        "user_light": "from q_light",
+        "provided_light": "lookup USER_LIGHT[light_answer] — see scoring.user_light_map. No placement dimension; launch is indoor-only. A full-sun window user can also place a plant further into the room, so provided_light includes every token.",
+        "allowed_care_levels": "from q_time, with challenging always removed",
+        "requires_non_toxic_cats": "OR",
+        "requires_non_toxic_dogs": "OR",
+        "requires_non_toxic_humans": "OR. Confirmed: both 'yes' and 'visiting' set this true.",
+        "max_size": "min by size_order (default large)",
+        "user_humidity": "from q_air profile; null if skipped. Optional question, kept.",
+        "allowed_water_needs": "Intersection across travel answers. never = [low, medium, high]; weekends = [low, medium]; week or 2+ weeks = [low].",
+        "long_absence_tip": "True when the user will be gone two weeks or more. Does not change eligibility. The result always includes a self-watering-pot or sitter tip."
+      },
+      "type_weights": "sum per result type across answers",
+      "tag_weights": "sum per tag across answers (pet_friendly and outdoor_gardener are ignored even if present)"
+    },
+    "user_light_map": {
+      "rule": "The plant is eligible if intersection(plant.light, provided_light) is non-empty. plant.light is the set of accepted indoor conditions. full_sun means a direct-sun window or sill.",
+      "map": {
+        "a_light_cave": [
+          "low"
+        ],
+        "a_light_soft": [
+          "low",
+          "medium",
+          "partial_shade"
+        ],
+        "a_light_bright": [
+          "bright_indirect",
+          "low",
+          "medium",
+          "partial_shade"
+        ],
+        "a_light_direct": [
+          "bright_indirect",
+          "full_sun",
+          "low",
+          "medium",
+          "partial_shade"
+        ]
+      }
+    },
+    "step_1_result_type": {
+      "rule": "result_type = argmax(summed type_weights)",
+      "tie_break": "earliest in result_types array order",
+      "note": "The six type names are locked. The personality type never filters plants. It only names the shareable result and feeds TYPE_BONUS in soft scoring."
+    },
+    "step_2_hard_filters": {
+      "rule": "A plant is ELIGIBLE only if it passes ALL filters. Missing or invalid data on an active safety or fit field FAILS CLOSED. Challenging plants always fail. Outdoor plants always fail.",
+      "filters": [
+        {
+          "id": "indoor_only",
+          "test": "plant is an indoor houseplant (schema v2: indoor_outdoor === 'indoor'). Outdoor-only records are not in the launch file."
+        },
+        {
+          "id": "light",
+          "test": "intersection(plant.light, provided_light) is non-empty"
+        },
+        {
+          "id": "care_level",
+          "test": "plant.care_level is in allowed_care_levels and is not challenging and is not null"
+        },
+        {
+          "id": "travel",
+          "test": "plant.water_need is in allowed_water_needs. water_need is required (low|medium|high), assigned from sourced qualitative language — never from an invented day count. water_interval_days is optional, informational, and MUST NOT be used by the matcher. Missing water_need fail-closes. Weekends allow low or medium; a week or longer allows low only. A two-week-or-longer trip still allows low-need plants (qualitative 'let soil dry out' does not license inventing a 14-day cutoff) and always adds a self-watering-pot or sitter tip."
+        },
+        {
+          "id": "pets",
+          "test": "pet_safety.cats and pet_safety.dogs must each be toxic|non_toxic (unsourced pet safety is never recommendable). Additionally, if requires_non_toxic_cats: cats === 'non_toxic'; if requires_non_toxic_dogs: dogs === 'non_toxic'."
+        },
+        {
+          "id": "kids",
+          "test": "if requires_non_toxic_humans: human_safety.humans === 'non_toxic'. Null = fail. Do not infer from pet_safety. Visiting kids DO trigger this filter."
+        },
+        {
+          "id": "space",
+          "test": "size_order(plant.space_class) <= size_order(max_size)"
+        }
+      ],
+      "not_filters_at_launch": [
+        "USDA hardiness zone (fields removed in plant-schema v2; launch is indoor-only)",
+        "humidity (soft score only)",
+        "personality type",
+        "indoor spot (q_place is personality/tags only)"
+      ]
+    },
+    "step_3_soft_score": {
+      "formula": "score = SUM(tag_weights[t] for t in plant.personality_tags if t is a matching tag) + TYPE_BONUS * |tags intersect result_type.plant_tags| + humidity_adjust + (EASY_BONUS if care_level==='easy')",
+      "TYPE_BONUS": 2,
+      "EASY_BONUS": 2,
+      "humidity_adjust": {
+        "scope": "Air humidity only (plant.humidity vs user_humidity from q_air). This is NOT water_need and is not a watering or travel term.",
+        "if user_humidity is null or plant.humidity is null": 0,
+        "exact match": 1,
+        "plant prefers 2 steps more humid than the user (high vs low)": -2,
+        "plant prefers drier air than the user": 0,
+        "otherwise": 0,
+        "asymmetry_rationale": "A plant that wants a much more humid room than the home can offer is a real placement misfit. A dry-air plant (a succulent) in a steamy room usually copes, so it is not penalized."
+      },
+      "note": "Soft score only ranks eligible plants. It can never exclude a plant or re-admit an excluded one. pet_friendly and outdoor_gardener are not matching tags. water_need is not a soft-score input.",
+      "water_need": "Not part of the soft score. The travel hard filter already removes plants whose water_need is above what the user's absences allow, so a 'thirstier than travel supports' plant never reaches soft scoring. There is also no soft penalty for a low-water plant when the user stays home or is a doting / helicopter waterer. Travel frequency is not watering style. Overwatering risk for a helicopter type is already handled by personality tag weights (attention_lover vs forgiving_of_neglect) and TYPE_BONUS. Do not add a water_need term to the soft score."
+    },
+    "step_4_rank_and_tie_break": {
+      "when_status_ok": [
+        "score DESC",
+        "care_level ASC (easy, then moderate)",
+        "mature_size.height_in_max ASC (missing sorts last)",
+        "id ASC (lexicographic)"
+      ],
+      "when_tough_room_partial": [
+        "care_level ASC",
+        "mature_size.height_in_max ASC",
+        "id ASC",
+        "soft score ignored — safest / smaller first"
+      ],
+      "deterministic": true
+    },
+    "step_5_result_set": {
+      "size": 5,
+      "show": "Shareable result-type card (name, blurb, character) + top 5 eligible plants, each with a sourced photo if present, a 'why it fits' line, care basics, and pet safety. Affiliate/FTC slots are owned by Affiliate & Compliance Ops, not this spec.",
+      "share_card_pick_names": 3,
+      "share_card_note": "The share card lists at most 3 pick common names, the type name, the one-liner, the character illustration, and the result URL. It never includes plant photos. The result page still shows the full eligible set (up to 5) with plant photos.",
+      "long_absence_tip": "If long_absence_tip is true, show on the result page (even when 5 low-need plants are returned): 'You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.'",
+      "share_card_includes_plant_photos": false
+    },
+    "step_6_fallback": {
+      "approved": true,
+      "approval_note": "Tien approved launching with the Tough room! fallback rather than waiting for a bigger catalog. Safety and fit rules are unchanged.",
+      "trigger": "eligible_count < 5",
+      "never": "NEVER relax or drop any hard filter. Never show an ineligible plant, not even as 'close enough'. Never invent missing care or safety data to fill the set. Never pad the list with placeholder, unsafe, or unfit plants. Never hint that the user should ignore pets or kids. Never recommend an outdoor plant. The number of plants shown must equal eligible_count (honest count; no 'and more', no dummy cards).",
+      "ordering": {
+        "when_partial": "Existing tough-room tie-break, unchanged: care_level ASC, mature_size.height_in_max ASC, id ASC. Soft score is ignored.",
+        "when_ok": "Unchanged ranking when eligible_count >= 5."
+      },
+      "engineer_payload": {
+        "description": "Besides the result type and the eligible plant list, the API / matcher must provide this fallback data so the note can be built without re-running filters in the UI.",
+        "fields": [
+          {
+            "name": "status",
+            "values": [
+              "ok",
+              "tough_room_partial",
+              "tough_room_empty"
+            ]
+          },
+          {
+            "name": "eligible_count",
+            "type": "integer",
+            "rule": "Must equal the length of the plants array shown."
+          },
+          {
+            "name": "plants",
+            "type": "array",
+            "rule": "Exactly the eligible plants, already in display order. Empty when status is tough_room_empty."
+          },
+          {
+            "name": "limiting_constraints",
+            "type": "array of {id, excluded_count, plain_words}",
+            "rule": "Hard filters (including safety) that excluded at least one catalog plant, ordered by excluded_count descending, then id. plain_words uses the map in wording.plain_words. Used for the 'why' line. Safety constraints may appear here so the note can be honest; they must never appear in unlock_hints."
+          },
+          {
+            "name": "unlock_hints",
+            "type": "array of {filter, would_unlock, tip_plain_words}",
+            "rule": "Computed when status is tough_room_partial OR tough_room_empty (not only when the pool is empty). When status is ok, unlock_hints is []. Non-safety filters only, in order [light, care_level, travel, space]. would_unlock is the count of plants whose ONLY failing filter is that one (they already pass every other hard filter, including pets and kids). Omit a filter when would_unlock is 0. Show up to the top 2 by would_unlock (ties: that order). NEVER include pets, kids, or indoor_only. indoor_only may appear in limiting_constraints, never here. Each hint includes tip_plain_words, rendered from wording.unlock_tip_templates using wording.number_agreement (would_unlock == 1 → singular)."
+          },
+          {
+            "name": "long_absence_tip",
+            "type": "boolean",
+            "rule": "Unchanged: true for two-week-or-longer travel, even when 5 plants are returned."
+          }
+        ]
+      },
+      "wording": {
+        "tone": "Playful, honest, never shaming, no fake padding. Talk like a friend who won't sell you a plant that would struggle. Do not apologize for the user's home. Do not use guilt ('you don't have time'). Do not invent a longer list.",
+        "required_elements": [
+          "A 'Tough room!' lead.",
+          "An honest count: say how many plants fit safely (the same number the page shows).",
+          "A plain-words why, based on the strictest limiting_constraints (use wording.plain_words). If several constraints are close, name up to two.",
+          "If unlock_hints is non-empty, one or two suggestions for what would open more options, for NON-safety constraints only (grow light or brighter spot, more care time, self-watering pot, more space). Those plants are still not shown.",
+          "Never suggest ignoring, loosening, or re-answering pet or kid safety to get more plants.",
+          "If pets or kids are a limiting constraint, it is okay to say that safety is why the list is short; it is not okay to offer a workaround that drops safety."
+        ],
+        "plain_words": {
+          "light": "your place doesn't get much light",
+          "care_level": "you're looking for something very low-maintenance",
+          "travel": "you're away from home a lot",
+          "space": "you're working with a small space",
+          "pets": "you have a pet who might nibble",
+          "kids": "kids (including visitors) might be around the plants",
+          "indoor_only": "we're matching indoor houseplants only"
+        },
+        "unlock_tip_templates": {
+          "light": {
+            "singular": "A grow light or a brighter spot would open up {would_unlock} plant that already meets your other must-haves.",
+            "plural": "A grow light or a brighter spot would open up {would_unlock} plants that already meet your other must-haves."
+          },
+          "care_level": {
+            "singular": "A little more weekly care time would open up {would_unlock} plant that already meets your other must-haves.",
+            "plural": "A little more weekly care time would open up {would_unlock} plants that already meet your other must-haves."
+          },
+          "travel": {
+            "singular": "A self-watering pot would open up {would_unlock} plant that already meets your other must-haves.",
+            "plural": "A self-watering pot would open up {would_unlock} plants that already meet your other must-haves."
+          },
+          "space": {
+            "singular": "A bit more room would open up {would_unlock} plant that already meets your other must-haves.",
+            "plural": "A bit more room would open up {would_unlock} plants that already meet your other must-haves."
+          }
+        },
+        "honest_count_rule": "The numeral in the note must match eligible_count and the number of plant cards on the page. Do not write 'a few' that disagrees with the list, and do not show more cards than the note claims. Use wording.number_agreement for every count-bearing phrase.",
+        "example_notes": [
+          {
+            "id": "partial_low_light",
+            "when": "status=tough_room_partial, eligible_count=2, top limiting constraint is light, unlock_hints includes light with would_unlock=6",
+            "text": "Tough room! {only_n_handle_setup} — {plain_light}, and we won't pretend otherwise. {unlock_light} We're not going to pad the list with plants that would struggle.",
+            "rendered_example": "Tough room! Only 2 plants on our list can safely handle this setup — your place doesn't get much light, and we won't pretend otherwise. A grow light or a brighter spot would open up 6 plants that already meet your other must-haves. We're not going to pad the list with plants that would struggle.",
+            "text_rendered_with": "only_n_handle_setup uses eligible_count_templates (here plural, eligible_count=2); unlock_light uses unlock_tip_templates.light (here plural, would_unlock=6)."
+          },
+          {
+            "id": "partial_travel",
+            "when": "status=tough_room_partial, eligible_count=3, top limiting constraint is travel, unlock_hints includes travel with would_unlock=4",
+            "text": "Tough room! {we_found_n_keep_up} {unlock_travel} We kept pet and kid safety exactly as you answered.",
+            "rendered_example": "Tough room! We found 3 plants that can safely keep up with how often you're away. A self-watering pot would open up 4 plants that already meet your other must-haves. We kept pet and kid safety exactly as you answered.",
+            "text_rendered_with": "we_found_n_keep_up uses eligible_count_templates (here plural, eligible_count=3); unlock_travel uses unlock_tip_templates.travel (here plural, would_unlock=4)."
+          },
+          {
+            "id": "partial_pets_plus_light",
+            "when": "status=tough_room_partial, eligible_count=1, pets is a limiting constraint, unlock_hints includes light with would_unlock=3 (plants that already pass pet safety and fail only light)",
+            "text": "Tough room! {only_n_pet_friendly} {unlock_light} We won't suggest ignoring the pet-safety bar.",
+            "rendered_example": "Tough room! Only 1 plant is safely pet-friendly for this home, and we're not going to pad the list. A grow light or a brighter spot would open up 3 plants that already meet your other must-haves. We won't suggest ignoring the pet-safety bar.",
+            "text_rendered_with": "only_n_pet_friendly uses eligible_count_templates (here singular, eligible_count=1); unlock_light uses unlock_tip_templates.light (here plural, would_unlock=3). Mixed counts: agreement is per count."
+          },
+          {
+            "id": "partial_singular_unlock",
+            "when": "status=tough_room_partial, eligible_count=3, unlock_hints includes light with would_unlock=1",
+            "text": "Tough room! {we_found_n_keep_up} {unlock_light} We're not going to pad the list with plants that would struggle.",
+            "text_rendered_with": "we_found_n_keep_up is plural (3); unlock_light is singular (would_unlock=1).",
+            "rendered_example": "Tough room! We found 3 plants that can safely keep up with how often you're away. A grow light or a brighter spot would open up 1 plant that already meets your other must-haves. We're not going to pad the list with plants that would struggle."
+          }
+        ],
+        "number_agreement": {
+          "rule": "When a template contains a count (would_unlock or eligible_count), use the singular form if and only if that count equals 1; otherwise use the plural form.",
+          "selection": "n == 1 → singular; n != 1 → plural",
+          "mixed_counts": "Agreement is per count, not per whole sentence. A note with eligible_count=1 and would_unlock=3 uses the singular eligible-count phrase and the plural unlock tip.",
+          "kids_only_sentence": "The kids-only Tough room sentence is deferred to the content editor and is not changed in v3.1."
+        },
+        "eligible_count_templates": {
+          "only_n_handle_setup": {
+            "singular": "Only {eligible_count} plant on our list can safely handle this setup",
+            "plural": "Only {eligible_count} plants on our list can safely handle this setup"
+          },
+          "we_found_n_keep_up": {
+            "singular": "We found {eligible_count} plant that can safely keep up with how often you're away.",
+            "plural": "We found {eligible_count} plants that can safely keep up with how often you're away."
+          },
+          "only_n_pet_friendly": {
+            "singular": "Only {eligible_count} plant is safely pet-friendly for this home, and we're not going to pad the list.",
+            "plural": "Only {eligible_count} plants are safely pet-friendly for this home, and we're not going to pad the list."
+          }
+        }
+      },
+      "partial": {
+        "status": "tough_room_partial",
+        "when": "1 <= eligible_count < 5",
+        "show": [
+          "The personality type card (name, blurb, character) — always.",
+          "Exactly eligible_count plant cards, in the existing tough-room tie-break order.",
+          "The honest Tough room! note, built from wording guidance and engineer_payload."
+        ],
+        "message_lead": "Tough room!"
+      },
+      "empty": {
+        "status": "tough_room_empty",
+        "when": "eligible_count == 0",
+        "show": [
+          "The personality type card (name, blurb, character) — always. The visitor still gets a 'which plant are you' result to share.",
+          "No plant cards. No leftover photos. No 'similar' or 'close enough' plants.",
+          "A Tough room! message.",
+          "Non-safety unlock tips with counts, if unlock_hints is non-empty (e.g. 'A grow light or a brighter spot would open up N plants that already meet your other must-haves.').",
+          "A 'check back, we're adding plants' line."
+        ],
+        "message_lead": "Tough room!",
+        "check_back_line": "Check back — we're adding plants.",
+        "example_notes": [
+          {
+            "id": "empty_with_light_unlock",
+            "when": "status=tough_room_empty, unlock_hints includes light with would_unlock=8",
+            "text": "Tough room! We don't have a plant that can safely handle this combo yet, and we'd rather show you none than set one up to fail. {unlock_light} Check back — we're adding plants.",
+            "rendered_example": "Tough room! We don't have a plant that can safely handle this combo yet, and we'd rather show you none than set one up to fail. A grow light or a brighter spot would open up 8 plants that already meet your other must-haves. Check back — we're adding plants.",
+            "text_rendered_with": "unlock_light uses unlock_tip_templates.light plural because would_unlock=8."
+          },
+          {
+            "id": "empty_safety_only",
+            "when": "status=tough_room_empty, unlock_hints is empty (no plant fails only a non-safety filter), pets or kids are limiting",
+            "text": "Tough room! Nothing on our list meets the safety bar for this home yet. We won't recommend a plant that doesn't, and we won't suggest changing your pet or kid answers just to get a list. Check back — we're adding plants.",
+            "rendered_example": "Tough room! Nothing on our list meets the safety bar for this home yet. We won't recommend a plant that doesn't, and we won't suggest changing your pet or kid answers just to get a list. Check back — we're adding plants."
+          },
+          {
+            "id": "empty_with_singular_light_unlock",
+            "when": "status=tough_room_empty, unlock_hints includes light with would_unlock=1",
+            "text": "Tough room! We don't have a plant that can safely handle this combo yet, and we'd rather show you none than set one up to fail. {unlock_light} Check back — we're adding plants.",
+            "text_rendered_with": "unlock_light uses unlock_tip_templates.light singular because would_unlock=1.",
+            "rendered_example": "Tough room! We don't have a plant that can safely handle this combo yet, and we'd rather show you none than set one up to fail. A grow light or a brighter spot would open up 1 plant that already meets your other must-haves. Check back — we're adding plants."
+          }
+        ],
+        "unlock_hints": "Same computation as engineer_payload.unlock_hints. For travel, the tip may mention a self-watering pot; those plants are still not shown. NEVER compute or display hints for pets or kids."
+      }
+    },
+    "v3_1_clarifications": {
+      "unlock_hints_when": "tough_room_partial and tough_room_empty, not only empty",
+      "indoor_only_in_unlock_hints": false,
+      "water_need_in_soft_score": false,
+      "humidity_adjust_is_air_humidity_not_water": true,
+      "number_agreement": "n == 1 → singular"
+    }
+  },
+  "validation": {
+    "invariants": [
+      "INV-1: If requires_non_toxic_cats, no returned plant has pet_safety.cats !== 'non_toxic' (null fails).",
+      "INV-2: If requires_non_toxic_dogs, no returned plant has pet_safety.dogs !== 'non_toxic'.",
+      "INV-3: If requires_non_toxic_humans, no returned plant has human_safety.humans !== 'non_toxic'. Never infer this from pet_safety. Visiting kids trigger this filter.",
+      "INV-4: Every returned plant has a non-empty intersection of plant.light and provided_light.",
+      "INV-5: No returned plant has care_level challenging, null, or outside allowed_care_levels.",
+      "INV-6: No returned plant has a water_need outside allowed_water_needs, and none is missing water_need in production. water_interval_days is never used to include or exclude a plant.",
+      "INV-7: Every returned plant is an indoor houseplant. Outdoor-only plants are never recommended.",
+      "INV-8: No returned plant has space_class above max_size.",
+      "INV-9: Fallback never returns an ineligible plant and never relaxes a hard filter.",
+      "INV-10: Same answers + same plants.json => identical output, including order.",
+      "INV-11: Every answer id is unique; every type_weights key exists in result_types; every matching tag_weights key and result_types.plant_tags value exists in enums.matching_tags.",
+      "INV-12: Result list length = min(5, eligible_count).",
+      "INV-13: USDA zone and overwintering are not used. Those fields are not in plant-schema v2.",
+      "INV-14: If 1 <= eligible_count < 5, status is tough_room_partial, the plants array length equals eligible_count, every plant passes all hard filters, and a Tough room! note is present. The numeral in the note matches eligible_count.",
+      "INV-15: If eligible_count == 0, status is tough_room_empty, the plants array is empty, the result still includes the personality type (name, blurb, character), the message includes 'Tough room!' and a check-back line, and no plant card is rendered.",
+      "INV-16: unlock_hints is computed when status is tough_room_partial or tough_room_empty (not only when empty). When status is ok, unlock_hints is []. It contains only filters in [light, care_level, travel, space]. No pets, kids, or indoor_only hint is ever present. Each would_unlock count equals the number of catalog plants whose only failing filter is that one. Each hint includes tip_plain_words with number agreement (would_unlock == 1 → singular).",
+      "INV-17: The share card payload and image include no plant photos — only the character, type name, one-liner, up to 3 pick names, and a URL.",
+      "INV-18: Unlock tip text and any count-bearing note template use the singular form when the relevant count equals 1, and the plural form otherwise. Agreement is per count. Safety rules and the kids-only Tough room sentence are unchanged."
+    ],
+    "fallback_tests": [
+      "For a fixture path with 1-4 eligible plants: assert status=tough_room_partial, len(plants)==eligible_count, order follows the tough-room tie-break, every plant passes INV-1..INV-8, unlock_hints is computed (non-safety only, tip_plain_words present, number agreement), and the note's count matches.",
+      "For a fixture path with 0 eligible plants (ex_tough_room_empty on fixtures_empty_path.json): assert status=tough_room_empty, plants==[], type and character are still returned, unlock_hints is computed, unlock_hints have no pets/kids/indoor_only keys, tip_plain_words uses singular when would_unlock==1, and a check-back line is included in the empty copy.",
+      "For a pet-owner path, assert no unlock_hints entry has filter=='pets' or 'kids' or 'indoor_only', and no note string tells the user to ignore or re-answer safety questions. Safety filters may appear in limiting_constraints.",
+      "Property test: for every answer combination, plants shown is a subset of plants passing all hard filters, and len(plants)==min(5, eligible_count) when status is ok, else len(plants)==eligible_count.",
+      "Soft score: humidity_adjust is air humidity, not water_need. A plant two steps more humid than the room scores -2; a drier-air plant is not penalized. A low-water plant is not soft-penalized for a never-away or helicopter user."
+    ],
+    "fallback_tests_runner": "v3-src/fallback_tests.py",
+    "invariants_runner": "v3-src/validate_invariants.py",
+    "property_test_suggestion": "Enumerate all answer combinations (4^8 * 3^2 = 589,824) and assert INV-1..INV-18, including fallback_tests. Runners: v3-src/fallback_tests.py and v3-src/validate_invariants.py.",
+    "fixture_plants_NOTE": "FICTIONAL test fixtures only. Not real plants. Not care facts. Used to lock the production algorithm, including travel, kids, space_class, and the top-5 / tough-room threshold.",
+    "fixture_plants": [
+      {
+        "id": "fixture_a",
+        "common_name": "FIXTURE A (not a real plant)",
+        "light": [
+          "low"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "small",
+        "humidity": "low",
+        "personality_tags": [
+          "low_maintenance",
+          "forgiving_of_neglect",
+          "compact"
+        ],
+        "water_need": "low",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_b",
+        "common_name": "FIXTURE B (not a real plant)",
+        "light": [
+          "low"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "toxic"
+        },
+        "pet_safety": {
+          "cats": "toxic",
+          "dogs": "toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "average",
+        "personality_tags": [
+          "low_maintenance",
+          "low_light_tolerant",
+          "sculptural",
+          "statement_size"
+        ],
+        "water_need": "low",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_c",
+        "common_name": "FIXTURE C (not a real plant)",
+        "light": [
+          "low",
+          "medium"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "average",
+        "personality_tags": [
+          "trailing",
+          "low_light_tolerant",
+          "low_maintenance"
+        ],
+        "water_need": "medium",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_d",
+        "common_name": "FIXTURE D (not a real plant)",
+        "light": [
+          "bright_indirect",
+          "partial_shade"
+        ],
+        "care_level": "moderate",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "large",
+        "humidity": "high",
+        "personality_tags": [
+          "lush",
+          "humidity_lover",
+          "statement_size"
+        ],
+        "water_need": "high",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_e",
+        "common_name": "FIXTURE E (not a real plant)",
+        "light": [
+          "bright_indirect"
+        ],
+        "care_level": "moderate",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "toxic",
+          "dogs": "toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "high",
+        "personality_tags": [
+          "lush",
+          "attention_lover",
+          "flowering"
+        ],
+        "water_need": "high",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_f",
+        "common_name": "FIXTURE F (not a real plant)",
+        "light": [
+          "full_sun"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "small",
+        "humidity": "low",
+        "personality_tags": [
+          "sun_lover",
+          "forgiving_of_neglect",
+          "sculptural",
+          "compact"
+        ],
+        "water_need": "low",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_g",
+        "common_name": "FIXTURE G (not a real plant)",
+        "light": [
+          "full_sun",
+          "bright_indirect"
+        ],
+        "care_level": "moderate",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "average",
+        "personality_tags": [
+          "sun_lover",
+          "flowering",
+          "attention_lover"
+        ],
+        "water_need": "medium",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_h",
+        "common_name": "FIXTURE H (not a real plant)",
+        "light": [
+          "medium"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "toxic"
+        },
+        "pet_safety": {
+          "cats": "toxic",
+          "dogs": "toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "small",
+        "humidity": "average",
+        "personality_tags": [
+          "compact",
+          "sculptural"
+        ],
+        "water_need": "medium",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_j",
+        "common_name": "FIXTURE J (not a real plant)",
+        "light": [
+          "low",
+          "medium",
+          "bright_indirect"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "small",
+        "humidity": "average",
+        "personality_tags": [
+          "low_light_tolerant",
+          "compact",
+          "low_maintenance"
+        ],
+        "water_need": "medium",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_k",
+        "common_name": "FIXTURE K (not a real plant)",
+        "light": [
+          "low"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "low",
+        "personality_tags": [
+          "forgiving_of_neglect",
+          "low_maintenance",
+          "low_light_tolerant"
+        ],
+        "water_need": "low",
+        "water_interval_days": null
+      }
+    ],
+    "worked_examples_fixtures": [
+      {
+        "id": "ex_cat_cave_weekly",
+        "description": "Cat owner, low light, away a week at a time, easy-care only, indoor desk in a shoebox, dry air, gives plants space, road-trip Saturday.",
+        "answers": [
+          "a_light_cave",
+          "a_time_none",
+          "a_travel_weekly",
+          "a_pets_cat",
+          "a_kids_no",
+          "a_place_desk",
+          "a_space_shoebox",
+          "a_air_dry",
+          "a_love_space",
+          "a_wk_trip"
+        ],
+        "expected": {
+          "result_type": "low_key_legend",
+          "type_weights": {
+            "low_key_legend": 11,
+            "jungle_romantic": 0,
+            "sun_worshipper": 0,
+            "cozy_homebody": 3,
+            "tiny_curator": 5,
+            "doting_parent": 0
+          },
+          "combined_hard_constraints": {
+            "user_light": "low",
+            "allowed_care_levels": [
+              "easy"
+            ],
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": false,
+            "requires_non_toxic_cats": true,
+            "requires_non_toxic_dogs": false,
+            "requires_non_toxic_humans": false,
+            "max_size": "small",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "low"
+            ]
+          },
+          "eligible_count": 1,
+          "status": "tough_room_partial",
+          "top_plants": [
+            "fixture_a"
+          ],
+          "plants": [
+            "fixture_a"
+          ],
+          "scores": {
+            "fixture_a": 19
+          },
+          "unlock_hints": [
+            {
+              "filter": "light",
+              "would_unlock": 1,
+              "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+            },
+            {
+              "filter": "travel",
+              "would_unlock": 1,
+              "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+            }
+          ],
+          "limiting_constraints": [
+            {
+              "id": "space",
+              "excluded_count": 6,
+              "plain_words": "you're working with a small space"
+            },
+            {
+              "id": "travel",
+              "excluded_count": 6,
+              "plain_words": "you're away from home a lot"
+            },
+            {
+              "id": "light",
+              "excluded_count": 5,
+              "plain_words": "your place doesn't get much light"
+            },
+            {
+              "id": "care_level",
+              "excluded_count": 3,
+              "plain_words": "you're looking for something very low-maintenance"
+            },
+            {
+              "id": "pets",
+              "excluded_count": 3,
+              "plain_words": "you have a pet who might nibble"
+            }
+          ],
+          "long_absence_tip": false,
+          "long_absence_tip_message": null,
+          "mode": "production"
+        },
+        "plant_source": "fictional_fixtures_only",
+        "catalog_ids": [
+          "fixture_a",
+          "fixture_b",
+          "fixture_c",
+          "fixture_d",
+          "fixture_e",
+          "fixture_f",
+          "fixture_g",
+          "fixture_h",
+          "fixture_j",
+          "fixture_k"
+        ]
+      },
+      {
+        "id": "ex_sunny_window_doting",
+        "description": "Sunny window, lots of time, stays home, no pets, no kids, windowsill, loft, average humidity, smothers plants, market Saturday.",
+        "answers": [
+          "a_light_direct",
+          "a_time_all",
+          "a_travel_never",
+          "a_pets_none",
+          "a_kids_no",
+          "a_place_sill",
+          "a_space_loft",
+          "a_air_normal",
+          "a_love_smother",
+          "a_wk_market"
+        ],
+        "expected": {
+          "result_type": "sun_worshipper",
+          "type_weights": {
+            "low_key_legend": 0,
+            "jungle_romantic": 2,
+            "sun_worshipper": 8,
+            "cozy_homebody": 1,
+            "tiny_curator": 1,
+            "doting_parent": 7
+          },
+          "combined_hard_constraints": {
+            "user_light": "full_sun",
+            "allowed_care_levels": [
+              "easy",
+              "moderate"
+            ],
+            "allowed_water_needs": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "long_absence_tip": false,
+            "requires_non_toxic_cats": false,
+            "requires_non_toxic_dogs": false,
+            "requires_non_toxic_humans": false,
+            "max_size": "large",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "bright_indirect",
+              "full_sun",
+              "low",
+              "medium",
+              "partial_shade"
+            ]
+          },
+          "eligible_count": 10,
+          "status": "ok",
+          "top_plants": [
+            "fixture_g",
+            "fixture_e",
+            "fixture_f",
+            "fixture_b",
+            "fixture_h"
+          ],
+          "plants": [
+            "fixture_g",
+            "fixture_e",
+            "fixture_f",
+            "fixture_b",
+            "fixture_h"
+          ],
+          "scores": {
+            "fixture_g": 17,
+            "fixture_e": 11,
+            "fixture_f": 9,
+            "fixture_b": 5,
+            "fixture_h": 4,
+            "fixture_j": 4,
+            "fixture_a": 3,
+            "fixture_c": 3,
+            "fixture_d": 3,
+            "fixture_k": 2
+          },
+          "unlock_hints": [],
+          "limiting_constraints": [],
+          "long_absence_tip": false,
+          "long_absence_tip_message": null,
+          "mode": "production"
+        },
+        "plant_source": "fictional_fixtures_only",
+        "catalog_ids": [
+          "fixture_a",
+          "fixture_b",
+          "fixture_c",
+          "fixture_d",
+          "fixture_e",
+          "fixture_f",
+          "fixture_g",
+          "fixture_h",
+          "fixture_j",
+          "fixture_k"
+        ]
+      },
+      {
+        "id": "ex_jungle_bright_dog",
+        "description": "Bright indirect, likes projects, weekends away, dog, floor stand, loft, steamy, show-off, botanical-garden Saturday.",
+        "answers": [
+          "a_light_bright",
+          "a_time_lots",
+          "a_travel_weekends",
+          "a_pets_dog",
+          "a_kids_no",
+          "a_place_floor",
+          "a_space_loft",
+          "a_air_steamy",
+          "a_love_show",
+          "a_wk_jungle"
+        ],
+        "expected": {
+          "result_type": "jungle_romantic",
+          "type_weights": {
+            "low_key_legend": 0,
+            "jungle_romantic": 13,
+            "sun_worshipper": 2,
+            "cozy_homebody": 1,
+            "tiny_curator": 1,
+            "doting_parent": 2
+          },
+          "combined_hard_constraints": {
+            "user_light": "bright_indirect",
+            "allowed_care_levels": [
+              "easy",
+              "moderate"
+            ],
+            "allowed_water_needs": [
+              "low",
+              "medium"
+            ],
+            "long_absence_tip": false,
+            "requires_non_toxic_cats": false,
+            "requires_non_toxic_dogs": true,
+            "requires_non_toxic_humans": false,
+            "max_size": "large",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "bright_indirect",
+              "low",
+              "medium",
+              "partial_shade"
+            ]
+          },
+          "eligible_count": 5,
+          "status": "ok",
+          "top_plants": [
+            "fixture_a",
+            "fixture_c",
+            "fixture_j",
+            "fixture_k",
+            "fixture_g"
+          ],
+          "plants": [
+            "fixture_a",
+            "fixture_c",
+            "fixture_j",
+            "fixture_k",
+            "fixture_g"
+          ],
+          "scores": {
+            "fixture_a": 2,
+            "fixture_c": 2,
+            "fixture_j": 2,
+            "fixture_k": 2,
+            "fixture_g": 2
+          },
+          "unlock_hints": [],
+          "limiting_constraints": [
+            {
+              "id": "pets",
+              "excluded_count": 3,
+              "plain_words": "you have a pet who might nibble"
+            },
+            {
+              "id": "travel",
+              "excluded_count": 2,
+              "plain_words": "you're away from home a lot"
+            },
+            {
+              "id": "light",
+              "excluded_count": 1,
+              "plain_words": "your place doesn't get much light"
+            }
+          ],
+          "long_absence_tip": false,
+          "long_absence_tip_message": null,
+          "mode": "production"
+        },
+        "plant_source": "fictional_fixtures_only",
+        "catalog_ids": [
+          "fixture_a",
+          "fixture_b",
+          "fixture_c",
+          "fixture_d",
+          "fixture_e",
+          "fixture_f",
+          "fixture_g",
+          "fixture_h",
+          "fixture_j",
+          "fixture_k"
+        ]
+      },
+      {
+        "id": "ex_tough_room_partial",
+        "description": "Cave light, zero spare time, weekly travel, zoo of pets, kids, desk, shoebox: only fixture_a survives (under the top-5 threshold). Unlock hints are filled because this is a Tough room! result.",
+        "answers": [
+          "a_light_cave",
+          "a_time_none",
+          "a_travel_weekly",
+          "a_pets_zoo",
+          "a_kids_yes",
+          "a_place_desk",
+          "a_space_shoebox",
+          "a_air_skip",
+          "a_love_curate",
+          "a_wk_blanket"
+        ],
+        "expected": {
+          "result_type": "tiny_curator",
+          "type_weights": {
+            "low_key_legend": 5,
+            "jungle_romantic": 0,
+            "sun_worshipper": 0,
+            "cozy_homebody": 5,
+            "tiny_curator": 8,
+            "doting_parent": 2
+          },
+          "combined_hard_constraints": {
+            "user_light": "low",
+            "allowed_care_levels": [
+              "easy"
+            ],
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": false,
+            "requires_non_toxic_cats": true,
+            "requires_non_toxic_dogs": true,
+            "requires_non_toxic_humans": true,
+            "max_size": "small",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "low"
+            ]
+          },
+          "eligible_count": 1,
+          "status": "tough_room_partial",
+          "top_plants": [
+            "fixture_a"
+          ],
+          "plants": [
+            "fixture_a"
+          ],
+          "scores": {
+            "fixture_a": 12
+          },
+          "unlock_hints": [
+            {
+              "filter": "light",
+              "would_unlock": 1,
+              "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+            },
+            {
+              "filter": "travel",
+              "would_unlock": 1,
+              "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+            }
+          ],
+          "limiting_constraints": [
+            {
+              "id": "space",
+              "excluded_count": 6,
+              "plain_words": "you're working with a small space"
+            },
+            {
+              "id": "travel",
+              "excluded_count": 6,
+              "plain_words": "you're away from home a lot"
+            },
+            {
+              "id": "light",
+              "excluded_count": 5,
+              "plain_words": "your place doesn't get much light"
+            },
+            {
+              "id": "care_level",
+              "excluded_count": 3,
+              "plain_words": "you're looking for something very low-maintenance"
+            },
+            {
+              "id": "pets",
+              "excluded_count": 3,
+              "plain_words": "you have a pet who might nibble"
+            },
+            {
+              "id": "kids",
+              "excluded_count": 2,
+              "plain_words": "kids (including visitors) might be around the plants"
+            }
+          ],
+          "long_absence_tip": false,
+          "long_absence_tip_message": null,
+          "mode": "production"
+        },
+        "plant_source": "fictional_fixtures_only",
+        "catalog_ids": [
+          "fixture_a",
+          "fixture_b",
+          "fixture_c",
+          "fixture_d",
+          "fixture_e",
+          "fixture_f",
+          "fixture_g",
+          "fixture_h",
+          "fixture_j",
+          "fixture_k"
+        ]
+      },
+      {
+        "id": "ex_tough_room_partial_nomad",
+        "description": "Same tight path as the former misnamed empty example, on the FULL fixture set: cave light, nomad travel, cat, visiting kids, indoor shoebox. fixture_a survives, so status is tough_room_partial with 1 plant. long_absence_tip is on. Kept so the 1-plant + long-absence path stays locked.",
+        "answers": [
+          "a_light_cave",
+          "a_time_some",
+          "a_travel_nomad",
+          "a_pets_cat",
+          "a_kids_visit",
+          "a_place_desk",
+          "a_space_shoebox",
+          "a_air_normal",
+          "a_love_curate",
+          "a_wk_blanket"
+        ],
+        "expected": {
+          "result_type": "tiny_curator",
+          "type_weights": {
+            "low_key_legend": 4,
+            "jungle_romantic": 0,
+            "sun_worshipper": 0,
+            "cozy_homebody": 7,
+            "tiny_curator": 8,
+            "doting_parent": 0
+          },
+          "combined_hard_constraints": {
+            "user_light": "low",
+            "allowed_care_levels": [
+              "easy"
+            ],
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": true,
+            "requires_non_toxic_cats": true,
+            "requires_non_toxic_dogs": false,
+            "requires_non_toxic_humans": true,
+            "max_size": "small",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "low"
+            ]
+          },
+          "eligible_count": 1,
+          "status": "tough_room_partial",
+          "top_plants": [
+            "fixture_a"
+          ],
+          "plants": [
+            "fixture_a"
+          ],
+          "scores": {
+            "fixture_a": 12
+          },
+          "unlock_hints": [
+            {
+              "filter": "light",
+              "would_unlock": 1,
+              "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+            },
+            {
+              "filter": "travel",
+              "would_unlock": 1,
+              "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+            }
+          ],
+          "limiting_constraints": [
+            {
+              "id": "space",
+              "excluded_count": 6,
+              "plain_words": "you're working with a small space"
+            },
+            {
+              "id": "travel",
+              "excluded_count": 6,
+              "plain_words": "you're away from home a lot"
+            },
+            {
+              "id": "light",
+              "excluded_count": 5,
+              "plain_words": "your place doesn't get much light"
+            },
+            {
+              "id": "care_level",
+              "excluded_count": 3,
+              "plain_words": "you're looking for something very low-maintenance"
+            },
+            {
+              "id": "pets",
+              "excluded_count": 3,
+              "plain_words": "you have a pet who might nibble"
+            },
+            {
+              "id": "kids",
+              "excluded_count": 2,
+              "plain_words": "kids (including visitors) might be around the plants"
+            }
+          ],
+          "long_absence_tip": true,
+          "long_absence_tip_message": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
+          "mode": "production"
+        },
+        "plant_source": "fictional_fixtures_only",
+        "catalog_ids": [
+          "fixture_a",
+          "fixture_b",
+          "fixture_c",
+          "fixture_d",
+          "fixture_e",
+          "fixture_f",
+          "fixture_g",
+          "fixture_h",
+          "fixture_j",
+          "fixture_k"
+        ]
+      },
+      {
+        "id": "ex_tough_room_empty",
+        "description": "Cave light, nomad travel, cat, visiting kids, indoor shoebox, run against fictional fixtures minus fixture_a. On the full fixture set this path returns fixture_a (see ex_tough_room_partial_nomad). On the current 30-plant production catalog this path returns 3 plants (emerald-ripple-peperomia, haworthiopsis-attenuata, red-edged-peperomia) — the catalog now has 0% zero-match paths. This reduced fixture catalog exists only to lock the empty-state payload (type still returned, plants=[], unlock hints, long_absence_tip, check-back line). Production matching never drops a passing plant.",
+        "answers": [
+          "a_light_cave",
+          "a_time_some",
+          "a_travel_nomad",
+          "a_pets_cat",
+          "a_kids_visit",
+          "a_place_desk",
+          "a_space_shoebox",
+          "a_air_normal",
+          "a_love_curate",
+          "a_wk_blanket"
+        ],
+        "expected": {
+          "result_type": "tiny_curator",
+          "type_weights": {
+            "low_key_legend": 4,
+            "jungle_romantic": 0,
+            "sun_worshipper": 0,
+            "cozy_homebody": 7,
+            "tiny_curator": 8,
+            "doting_parent": 0
+          },
+          "combined_hard_constraints": {
+            "user_light": "low",
+            "allowed_care_levels": [
+              "easy"
+            ],
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": true,
+            "requires_non_toxic_cats": true,
+            "requires_non_toxic_dogs": false,
+            "requires_non_toxic_humans": true,
+            "max_size": "small",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "low"
+            ]
+          },
+          "eligible_count": 0,
+          "status": "tough_room_empty",
+          "top_plants": [],
+          "plants": [],
+          "scores": {},
+          "unlock_hints": [
+            {
+              "filter": "light",
+              "would_unlock": 1,
+              "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+            },
+            {
+              "filter": "travel",
+              "would_unlock": 1,
+              "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+            }
+          ],
+          "limiting_constraints": [
+            {
+              "id": "space",
+              "excluded_count": 6,
+              "plain_words": "you're working with a small space"
+            },
+            {
+              "id": "travel",
+              "excluded_count": 6,
+              "plain_words": "you're away from home a lot"
+            },
+            {
+              "id": "light",
+              "excluded_count": 5,
+              "plain_words": "your place doesn't get much light"
+            },
+            {
+              "id": "care_level",
+              "excluded_count": 3,
+              "plain_words": "you're looking for something very low-maintenance"
+            },
+            {
+              "id": "pets",
+              "excluded_count": 3,
+              "plain_words": "you have a pet who might nibble"
+            },
+            {
+              "id": "kids",
+              "excluded_count": 2,
+              "plain_words": "kids (including visitors) might be around the plants"
+            }
+          ],
+          "long_absence_tip": true,
+          "long_absence_tip_message": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
+          "mode": "production"
+        },
+        "plant_source": "fictional_fixtures_except_fixture_a (v3-src/fixtures_empty_path.json). Test-only catalog for the empty-state payload. Not a production filter.",
+        "catalog_ids": [
+          "fixture_b",
+          "fixture_c",
+          "fixture_d",
+          "fixture_e",
+          "fixture_f",
+          "fixture_g",
+          "fixture_h",
+          "fixture_j",
+          "fixture_k"
+        ]
+      }
+    ],
+    "worked_examples_preview_NOTE": "Computed in production mode against the current plants.json (30 indoor records with required fields, including water_need). The file was re-read and not edited. These are not fixture tests; they will change if the Curator grows the catalog.",
+    "worked_examples_preview_against_current_catalog": [
+      {
+        "id": "preview_cat_cave_stayhome",
+        "description": "PRODUCTION. Cat, cave light, easy-care only, stays home, indoor desk, shoebox, dry air, gives space, cozy Saturday.",
+        "answers": [
+          "a_light_cave",
+          "a_time_none",
+          "a_travel_never",
+          "a_pets_cat",
+          "a_kids_no",
+          "a_place_desk",
+          "a_space_shoebox",
+          "a_air_dry",
+          "a_love_space",
+          "a_wk_blanket"
+        ],
+        "expected": {
+          "result_type": "cozy_homebody",
+          "type_weights": {
+            "low_key_legend": 6,
+            "jungle_romantic": 0,
+            "sun_worshipper": 0,
+            "cozy_homebody": 7,
+            "tiny_curator": 5,
+            "doting_parent": 1
+          },
+          "combined_hard_constraints": {
+            "user_light": "low",
+            "allowed_care_levels": [
+              "easy"
+            ],
+            "allowed_water_needs": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "long_absence_tip": false,
+            "requires_non_toxic_cats": true,
+            "requires_non_toxic_dogs": false,
+            "requires_non_toxic_humans": false,
+            "max_size": "small",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "low"
+            ]
+          },
+          "eligible_count": 6,
+          "status": "ok",
+          "top_plants": [
+            "haworthiopsis-attenuata",
+            "emerald-ripple-peperomia",
+            "baby-rubber-plant",
+            "red-edged-peperomia",
+            "prayer-plant"
+          ],
+          "plants": [
+            "haworthiopsis-attenuata",
+            "emerald-ripple-peperomia",
+            "baby-rubber-plant",
+            "red-edged-peperomia",
+            "prayer-plant"
+          ],
+          "scores": {
+            "haworthiopsis-attenuata": 18,
+            "emerald-ripple-peperomia": 15,
+            "baby-rubber-plant": 15,
+            "red-edged-peperomia": 15,
+            "prayer-plant": 13,
+            "spider-plant": 7
+          },
+          "unlock_hints": [],
+          "limiting_constraints": [
+            {
+              "id": "light",
+              "excluded_count": 14,
+              "plain_words": "your place doesn't get much light"
+            },
+            {
+              "id": "space",
+              "excluded_count": 14,
+              "plain_words": "you're working with a small space"
+            },
+            {
+              "id": "pets",
+              "excluded_count": 10,
+              "plain_words": "you have a pet who might nibble"
+            },
+            {
+              "id": "care_level",
+              "excluded_count": 4,
+              "plain_words": "you're looking for something very low-maintenance"
+            }
+          ],
+          "long_absence_tip": false,
+          "long_absence_tip_message": null,
+          "mode": "production"
+        },
+        "plant_source": "plants.json at /workspace/plant-quiz-data/plants.json (30 indoor records; production mode)"
+      },
+      {
+        "id": "preview_sunny_sill",
+        "description": "PRODUCTION. Full sun at the window, lots of time, stays home, no pets, no kids, sill, loft, market Saturday.",
+        "answers": [
+          "a_light_direct",
+          "a_time_all",
+          "a_travel_never",
+          "a_pets_none",
+          "a_kids_no",
+          "a_place_sill",
+          "a_space_loft",
+          "a_air_normal",
+          "a_love_smother",
+          "a_wk_market"
+        ],
+        "expected": {
+          "result_type": "sun_worshipper",
+          "type_weights": {
+            "low_key_legend": 0,
+            "jungle_romantic": 2,
+            "sun_worshipper": 8,
+            "cozy_homebody": 1,
+            "tiny_curator": 1,
+            "doting_parent": 7
+          },
+          "combined_hard_constraints": {
+            "user_light": "full_sun",
+            "allowed_care_levels": [
+              "easy",
+              "moderate"
+            ],
+            "allowed_water_needs": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "long_absence_tip": false,
+            "requires_non_toxic_cats": false,
+            "requires_non_toxic_dogs": false,
+            "requires_non_toxic_humans": false,
+            "max_size": "large",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "bright_indirect",
+              "full_sun",
+              "low",
+              "medium",
+              "partial_shade"
+            ]
+          },
+          "eligible_count": 30,
+          "status": "ok",
+          "top_plants": [
+            "jade-plant",
+            "aloe-vera",
+            "christmas-cactus",
+            "burros-tail",
+            "money-tree"
+          ],
+          "plants": [
+            "jade-plant",
+            "aloe-vera",
+            "christmas-cactus",
+            "burros-tail",
+            "money-tree"
+          ],
+          "scores": {
+            "jade-plant": 10,
+            "aloe-vera": 8,
+            "christmas-cactus": 8,
+            "burros-tail": 8,
+            "money-tree": 7,
+            "parlor-palm": 5,
+            "heartleaf-philodendron": 5,
+            "fiddle-leaf-fig": 5,
+            "lady-palm": 5,
+            "haworthia-retusa": 4,
+            "chinese-money-plant": 4,
+            "haworthiopsis-attenuata": 4,
+            "pothos": 4,
+            "emerald-ripple-peperomia": 3,
+            "pearl-plant": 3,
+            "watermelon-peperomia": 3,
+            "artillery-plant": 3,
+            "baby-rubber-plant": 3,
+            "prayer-plant": 3,
+            "red-edged-peperomia": 3,
+            "spider-plant": 3,
+            "chinese-evergreen": 2,
+            "boston-fern": 2,
+            "cast-iron-plant": 2,
+            "peace-lily": 2,
+            "zz-plant": 2,
+            "snake-plant": 2,
+            "monstera": 2,
+            "african-violet": 1,
+            "peacock-plant": 0
+          },
+          "unlock_hints": [],
+          "limiting_constraints": [],
+          "long_absence_tip": false,
+          "long_absence_tip_message": null,
+          "mode": "production"
+        },
+        "plant_source": "plants.json at /workspace/plant-quiz-data/plants.json (30 indoor records; production mode)"
+      },
+      {
+        "id": "preview_jungle_dog",
+        "description": "PRODUCTION. Bright indirect, project energy, dog, floor stand, loft, steamy, botanical Saturday, stays home.",
+        "answers": [
+          "a_light_bright",
+          "a_time_lots",
+          "a_travel_never",
+          "a_pets_dog",
+          "a_kids_no",
+          "a_place_floor",
+          "a_space_loft",
+          "a_air_steamy",
+          "a_love_show",
+          "a_wk_jungle"
+        ],
+        "expected": {
+          "result_type": "jungle_romantic",
+          "type_weights": {
+            "low_key_legend": 0,
+            "jungle_romantic": 13,
+            "sun_worshipper": 2,
+            "cozy_homebody": 1,
+            "tiny_curator": 1,
+            "doting_parent": 3
+          },
+          "combined_hard_constraints": {
+            "user_light": "bright_indirect",
+            "allowed_care_levels": [
+              "easy",
+              "moderate"
+            ],
+            "allowed_water_needs": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "long_absence_tip": false,
+            "requires_non_toxic_cats": false,
+            "requires_non_toxic_dogs": true,
+            "requires_non_toxic_humans": false,
+            "max_size": "large",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "bright_indirect",
+              "low",
+              "medium",
+              "partial_shade"
+            ]
+          },
+          "eligible_count": 20,
+          "status": "ok",
+          "top_plants": [
+            "lady-palm",
+            "money-tree",
+            "christmas-cactus",
+            "parlor-palm",
+            "artillery-plant"
+          ],
+          "plants": [
+            "lady-palm",
+            "money-tree",
+            "christmas-cactus",
+            "parlor-palm",
+            "artillery-plant"
+          ],
+          "scores": {
+            "lady-palm": 16,
+            "money-tree": 15,
+            "christmas-cactus": 9,
+            "parlor-palm": 9,
+            "artillery-plant": 8,
+            "prayer-plant": 8,
+            "boston-fern": 8,
+            "african-violet": 6,
+            "peacock-plant": 6,
+            "haworthia-retusa": 2,
+            "emerald-ripple-peperomia": 2,
+            "pearl-plant": 2,
+            "watermelon-peperomia": 2,
+            "baby-rubber-plant": 2,
+            "chinese-money-plant": 2,
+            "haworthiopsis-attenuata": 2,
+            "red-edged-peperomia": 2,
+            "spider-plant": 2,
+            "cast-iron-plant": 2,
+            "burros-tail": 2
+          },
+          "unlock_hints": [],
+          "limiting_constraints": [
+            {
+              "id": "pets",
+              "excluded_count": 10,
+              "plain_words": "you have a pet who might nibble"
+            }
+          ],
+          "long_absence_tip": false,
+          "long_absence_tip_message": null,
+          "mode": "production"
+        },
+        "plant_source": "plants.json at /workspace/plant-quiz-data/plants.json (30 indoor records; production mode)"
+      },
+      {
+        "id": "preview_tight_nomad_shoebox_pets_kids",
+        "description": "PRODUCTION. The tight path that used to be a zero-match gap: cave light, nomad travel, cat, visiting kids, shoebox. On the 30-plant catalog this is tough_room_partial with 3 plants, not empty.",
+        "answers": [
+          "a_light_cave",
+          "a_time_some",
+          "a_travel_nomad",
+          "a_pets_cat",
+          "a_kids_visit",
+          "a_place_desk",
+          "a_space_shoebox",
+          "a_air_normal",
+          "a_love_curate",
+          "a_wk_blanket"
+        ],
+        "expected": {
+          "result_type": "tiny_curator",
+          "type_weights": {
+            "low_key_legend": 4,
+            "jungle_romantic": 0,
+            "sun_worshipper": 0,
+            "cozy_homebody": 7,
+            "tiny_curator": 8,
+            "doting_parent": 0
+          },
+          "combined_hard_constraints": {
+            "user_light": "low",
+            "allowed_care_levels": [
+              "easy"
+            ],
+            "allowed_water_needs": [
+              "low"
+            ],
+            "long_absence_tip": true,
+            "requires_non_toxic_cats": true,
+            "requires_non_toxic_dogs": false,
+            "requires_non_toxic_humans": true,
+            "max_size": "small",
+            "exclude_challenging": true,
+            "indoor_only": true,
+            "provided_light": [
+              "low"
+            ]
+          },
+          "eligible_count": 3,
+          "status": "tough_room_partial",
+          "top_plants": [
+            "emerald-ripple-peperomia",
+            "haworthiopsis-attenuata",
+            "red-edged-peperomia"
+          ],
+          "plants": [
+            "emerald-ripple-peperomia",
+            "haworthiopsis-attenuata",
+            "red-edged-peperomia"
+          ],
+          "scores": {
+            "emerald-ripple-peperomia": 13,
+            "haworthiopsis-attenuata": 16,
+            "red-edged-peperomia": 13
+          },
+          "unlock_hints": [
+            {
+              "filter": "travel",
+              "would_unlock": 3,
+              "tip_plain_words": "A self-watering pot would open up 3 plants that already meet your other must-haves."
+            },
+            {
+              "filter": "light",
+              "would_unlock": 1,
+              "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+            }
+          ],
+          "limiting_constraints": [
+            {
+              "id": "travel",
+              "excluded_count": 20,
+              "plain_words": "you're away from home a lot"
+            },
+            {
+              "id": "light",
+              "excluded_count": 14,
+              "plain_words": "your place doesn't get much light"
+            },
+            {
+              "id": "space",
+              "excluded_count": 14,
+              "plain_words": "you're working with a small space"
+            },
+            {
+              "id": "kids",
+              "excluded_count": 10,
+              "plain_words": "kids (including visitors) might be around the plants"
+            },
+            {
+              "id": "pets",
+              "excluded_count": 10,
+              "plain_words": "you have a pet who might nibble"
+            },
+            {
+              "id": "care_level",
+              "excluded_count": 4,
+              "plain_words": "you're looking for something very low-maintenance"
+            }
+          ],
+          "long_absence_tip": true,
+          "long_absence_tip_message": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
+          "mode": "production"
+        },
+        "plant_source": "plants.json at /workspace/plant-quiz-data/plants.json (30 indoor records; production mode)"
+      }
+    ],
+    "production_against_current_catalog_note": {
+      "example": "preview_cat_cave_stayhome run in production mode",
+      "eligible_count": 6,
+      "status": "ok",
+      "top_plants": [
+        "haworthiopsis-attenuata",
+        "emerald-ripple-peperomia",
+        "baby-rubber-plant",
+        "red-edged-peperomia",
+        "prayer-plant"
+      ],
+      "explanation": "The current 30-plant catalog has required production fields filled, so production matching returns a real pool. This path is a Tough room! or ok result depending on the answers, not an all-empty fail-closed snapshot."
+    },
+    "coverage": {
+      "rerun_for_v3_1": false,
+      "reason": "v3.1 rulings do not change hard filters or the soft-score formula, so eligible-count buckets are unchanged.",
+      "confirmed_on_current_catalog": {
+        "path": "/workspace/plant-quiz-data/plants.json",
+        "plant_count": 30,
+        "combinations": 589824,
+        "ge5": 440320,
+        "from1to4": 149504,
+        "zero": 0,
+        "pct_ge5": 74.65,
+        "pct_1to4": 25.35,
+        "pct_zero": 0.0,
+        "note": "Confirmed while investigating ex_tough_room_empty. Matches plant-quiz-data/coverage/coverage_after_batch2.md. Not a new official coverage pass. Zero-match share is 0% on the current 30-plant catalog, so no production empty example exists. The suggested tight path (shoebox + week-or-longer travel + pets, even with cave light and kids) returns 3 plants: emerald-ripple-peperomia, haworthiopsis-attenuata, red-edged-peperomia."
+      },
+      "stale_v3_file": "v3-src/coverage_results.json is from an earlier 4-plant era and was not copied into v3.1."
+    },
+    "fixture_empty_path_NOTE": "v3-src/fixtures_empty_path.json is the 10 fictional fixtures minus fixture_a. It is a test-only catalog used by ex_tough_room_empty because neither the full fixture set nor the current production catalog has a zero-match answer path. The scorer was not changed to force an empty result, and no safety filter was loosened.",
+    "fixture_empty_path_plants": [
+      {
+        "id": "fixture_b",
+        "common_name": "FIXTURE B (not a real plant)",
+        "light": [
+          "low"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "toxic"
+        },
+        "pet_safety": {
+          "cats": "toxic",
+          "dogs": "toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "average",
+        "personality_tags": [
+          "low_maintenance",
+          "low_light_tolerant",
+          "sculptural",
+          "statement_size"
+        ],
+        "water_need": "low",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_c",
+        "common_name": "FIXTURE C (not a real plant)",
+        "light": [
+          "low",
+          "medium"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "average",
+        "personality_tags": [
+          "trailing",
+          "low_light_tolerant",
+          "low_maintenance"
+        ],
+        "water_need": "medium",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_d",
+        "common_name": "FIXTURE D (not a real plant)",
+        "light": [
+          "bright_indirect",
+          "partial_shade"
+        ],
+        "care_level": "moderate",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "large",
+        "humidity": "high",
+        "personality_tags": [
+          "lush",
+          "humidity_lover",
+          "statement_size"
+        ],
+        "water_need": "high",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_e",
+        "common_name": "FIXTURE E (not a real plant)",
+        "light": [
+          "bright_indirect"
+        ],
+        "care_level": "moderate",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "toxic",
+          "dogs": "toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "high",
+        "personality_tags": [
+          "lush",
+          "attention_lover",
+          "flowering"
+        ],
+        "water_need": "high",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_f",
+        "common_name": "FIXTURE F (not a real plant)",
+        "light": [
+          "full_sun"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "small",
+        "humidity": "low",
+        "personality_tags": [
+          "sun_lover",
+          "forgiving_of_neglect",
+          "sculptural",
+          "compact"
+        ],
+        "water_need": "low",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_g",
+        "common_name": "FIXTURE G (not a real plant)",
+        "light": [
+          "full_sun",
+          "bright_indirect"
+        ],
+        "care_level": "moderate",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "average",
+        "personality_tags": [
+          "sun_lover",
+          "flowering",
+          "attention_lover"
+        ],
+        "water_need": "medium",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_h",
+        "common_name": "FIXTURE H (not a real plant)",
+        "light": [
+          "medium"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "toxic"
+        },
+        "pet_safety": {
+          "cats": "toxic",
+          "dogs": "toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "small",
+        "humidity": "average",
+        "personality_tags": [
+          "compact",
+          "sculptural"
+        ],
+        "water_need": "medium",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_j",
+        "common_name": "FIXTURE J (not a real plant)",
+        "light": [
+          "low",
+          "medium",
+          "bright_indirect"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "small",
+        "humidity": "average",
+        "personality_tags": [
+          "low_light_tolerant",
+          "compact",
+          "low_maintenance"
+        ],
+        "water_need": "medium",
+        "water_interval_days": null
+      },
+      {
+        "id": "fixture_k",
+        "common_name": "FIXTURE K (not a real plant)",
+        "light": [
+          "low"
+        ],
+        "care_level": "easy",
+        "human_safety": {
+          "humans": "non_toxic"
+        },
+        "pet_safety": {
+          "cats": "non_toxic",
+          "dogs": "non_toxic"
+        },
+        "indoor_outdoor": "indoor",
+        "space_class": "medium",
+        "humidity": "low",
+        "personality_tags": [
+          "forgiving_of_neglect",
+          "low_maintenance",
+          "low_light_tolerant"
+        ],
+        "water_need": "low",
+        "water_interval_days": null
+      }
+    ]
+  },
+  "open_questions": {
+    "for_tien": [
+      "No remaining product calls from the v2 list: 6 types are locked (subject to the indoor coverage check in this spec — recommendation is to keep all 6 and fill catalog gaps), visiting kids trigger the filter, top 5 picks, humidity question kept, launch is indoor-only."
+    ],
+    "for_curator": [
+      "Launch catalog is indoor houseplants only. Omit outdoor-only records (already in plants.outdoor-setaside.json). Recode indoor_outdoor 'both' to 'indoor' for remaining houseplants. Drop usda_hardiness_zones and overwintering.",
+      "Add required water_need (low|medium|high) using the mapping table in plant-schema.v2.md / quiz-spec.v3.json. Do not invent day counts. Keep water_interval_days optional and only when a source actually states a number.",
+      "Please review conflict-resolved assignments (wetter level, conservative for travel), especially pothos, peace-lily, african-violet, and prayer-plant, plus parlor-palm (moist-preference notes were not treated as high) and string-of-pearls (desiccation caveat was not treated as high).",
+      "Fill nulls the matcher fail-closes on: care_level (spider-plant), pet_safety (rubber-plant, string-of-pearls, fiddle-leaf-fig, prayer-plant), and human_safety on every launch plant (kids paths cannot be certified without it).",
+      "Add sourced space_class. Migrate the 21 records in plants.indoor-omitted.json. Even after that, the indoor set cannot reliably fill 5 picks for pet-safe + low light, shoebox + pets, or week-plus travel + pets."
+    ],
+    "for_ivy_licensing_and_style": [
+      "What art style, medium, and level of realism should the question-choice pictures and six result-type characters use? Still not chosen.",
+      "Who reviews alt text, and what aspect ratios or file formats are needed for quiz choices, characters, plant heroes on the result page, and the share card?",
+      "Coverage gaps remain (pet-safe low light, compact pet-safe, low water_need that is also pet-safe). Tien approved launching with Tough room! rather than waiting; the Curator should still fill those gaps."
+    ]
+  },
+  "water_need_mapping": {
+    "field": "water_need",
+    "required": true,
+    "values": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "water_interval_days": "optional, nullable, informational only; never used for matching; never invent",
+    "conflict_rule": "If sources (including cadence enum vs description) disagree, assign the WETTER level (high > medium > low). That is conservative for the travel filter.",
+    "travel_filter": {
+      "never": "any water_need",
+      "weekend": "low or medium (high excluded)",
+      "week": "low only",
+      "two_weeks_or_more": "low only, plus a self-watering-pot or sitter tip on every result. The pool is not emptied for long trips, because qualitative language does not license inventing a 14-day cutoff."
+    },
+    "table": [
+      {
+        "level": "low",
+        "maps_from": [
+          "cadence let_soil_dry_out",
+          "let soil dry out completely / dry out between waterings",
+          "drought tolerant / water sparingly / infrequent watering / extended drought",
+          "water very moderately / water when the soil is dry / prefers dry soil"
+        ]
+      },
+      {
+        "level": "medium",
+        "maps_from": [
+          "cadence let_top_inch_dry",
+          "let the top inch / top 1-2 in / top half / top quarter to one-third dry",
+          "allow the surface or top to dry / dry on top but not throughout / dry slightly between waterings"
+        ]
+      },
+      {
+        "level": "high",
+        "maps_from": [
+          "cadence keep_evenly_moist",
+          "keep evenly or consistently moist / keep the soil moist",
+          "do not allow soils to dry out / never allowed to dry out",
+          "grows best in or prefers moist soil (as a watering instruction)"
+        ]
+      }
+    ],
+    "do_not_map_as_high": [
+      "The phrase 'grows more lushly in moist soil' or 'best growth occurs in moist locations' is a preference note, not a keep-moist instruction.",
+      "The phrase 'never allow the plant to completely dry out' is a desiccation caveat, not high, when the same record also says drought tolerant / infrequent watering / dry out between waterings.",
+      "The phrase 'water regularly' alone is not a level."
+    ],
+    "engine": "v3-src/water_need_map.py",
+    "projected_assignments": "See validation.coverage.projected_water_need_assignments. Labeled projected; the Curator should confirm, especially conflict rows."
+  },
+  "v3_1_rulings": {
+    "keeps_v3_intact": true,
+    "safety_filters_unchanged": true,
+    "kids_only_tough_room_sentence": "Unchanged; deferred to the content editor.",
+    "rulings": [
+      {
+        "id": 1,
+        "topic": "ex_tough_room_empty",
+        "decision": "Fix the example, not the scorer."
+      },
+      {
+        "id": 2,
+        "topic": "unlock_hints",
+        "decision": "Compute hints for both tough_room_partial and tough_room_empty. Never pets, kids, or indoor_only."
+      },
+      {
+        "id": 3,
+        "topic": "soft_score_water",
+        "decision": "The -2 term is humidity_adjust (air humidity), not water_need. Keep that asymmetry. Do not add a water_need soft penalty."
+      },
+      {
+        "id": 4,
+        "topic": "unlock_tip_number_agreement",
+        "decision": "n == 1 → singular form of every count-bearing template; otherwise plural."
+      }
+    ]
+  }
+}

@@ -1,7 +1,10 @@
 
+from collections import Counter
 from constants import (
     CARE_ORDER, SIZE, HUM_ORDER, USER_LIGHT, MATCHING_TAGS,
     TYPE_BONUS, EASY_BONUS, RESULT_SET_SIZE,
+    UNLOCK_FILTER_ORDER, UNLOCK_HINT_MAX, PLAIN_WORDS,
+    LONG_ABSENCE_TIP_MESSAGE, render_unlock_tip,
 )
 
 LAUNCH_INDOOR_VALUES = {"indoor", "both"}  # current catalog; schema v2 recodes both -> indoor
@@ -132,6 +135,13 @@ def fail_reasons(p, hc, mode):
 
 
 def soft_score(p, tags, rtype, hum, types):
+    """Soft score ranks eligible plants only. It never excludes or re-admits.
+
+    humidity_adjust is AIR humidity (plant.humidity vs user_humidity), not water_need.
+    A plant that prefers two steps more humid air than the room (high vs low)
+    scores -2. A drier-air plant in a more humid room is not penalized.
+    water_need is not part of the soft score.
+    """
     ptags = [t for t in (p.get("personality_tags") or []) if t in MATCHING_TAGS]
     s = sum(tags.get(t, 0) for t in ptags)
     type_tags = next(t for t in types if t["id"] == rtype)["plant_tags"]
@@ -142,6 +152,44 @@ def soft_score(p, tags, rtype, hum, types):
     if p.get("care_level") == "easy":
         s += EASY_BONUS
     return s
+
+
+def compute_unlock_hints(plants, hc, mode):
+    """Non-safety only. Count plants whose only failing filter is that one.
+
+    Called for tough_room_partial and tough_room_empty. Never includes
+    pets, kids, or indoor_only. Omit zeros. Top UNLOCK_HINT_MAX by
+    would_unlock, ties broken by UNLOCK_FILTER_ORDER.
+    """
+    hints = []
+    for f in UNLOCK_FILTER_ORDER:
+        n_unlock = sum(1 for raw in plants if fail_reasons(raw, hc, mode)[0] == [f])
+        if n_unlock:
+            hints.append({
+                "filter": f,
+                "would_unlock": n_unlock,
+                "tip_plain_words": render_unlock_tip(f, n_unlock),
+            })
+    return sorted(hints, key=lambda h: (-h["would_unlock"], UNLOCK_FILTER_ORDER.index(h["filter"])))[:UNLOCK_HINT_MAX]
+
+
+def compute_limiting_constraints(plants, hc, mode):
+    """Hard filters (including safety) that excluded at least one catalog plant."""
+    counts = Counter()
+    for raw in plants:
+        reasons, _ = fail_reasons(raw, hc, mode)
+        for r in reasons:
+            counts[r] += 1
+    out = []
+    for fid, n in counts.items():
+        if n:
+            out.append({
+                "id": fid,
+                "excluded_count": n,
+                "plain_words": PLAIN_WORDS[fid],
+            })
+    out.sort(key=lambda x: (-x["excluded_count"], x["id"]))
+    return out
 
 
 def run(answer_ids, plants, mode, amap, types):
@@ -165,15 +213,11 @@ def run(answer_ids, plants, mode, amap, types):
         return (care_i, hmax, p["id"])
 
     ranked = sorted(pool, key=sort_key)
-    top = [p["id"] for p in ranked[:RESULT_SET_SIZE]]
-    hints = []
-    if status == "tough_room_empty" and mode == "production":
-        order = ["light", "care_level", "travel", "space", "indoor_only"]
-        for f in order:
-            n_unlock = sum(1 for raw in plants if fail_reasons(raw, hc, mode)[0] == [f])
-            if n_unlock:
-                hints.append({"filter": f, "would_unlock": n_unlock})
-        hints = sorted(hints, key=lambda h: (-h["would_unlock"], order.index(h["filter"])))[:2]
+    shown = [p["id"] for p in ranked[:RESULT_SET_SIZE]]
+    if status in ("tough_room_partial", "tough_room_empty"):
+        hints = compute_unlock_hints(plants, hc, mode)
+    else:
+        hints = []
     scores = {p["id"]: soft_score(p, tags, rtype, hum, types) for p in ranked}
     return {
         "result_type": rtype,
@@ -181,13 +225,14 @@ def run(answer_ids, plants, mode, amap, types):
         "combined_hard_constraints": hc,
         "eligible_count": n,
         "status": status,
-        "top_plants": top,
+        "top_plants": shown,
+        "plants": shown,
         "scores": scores,
         "unlock_hints": hints,
+        "limiting_constraints": compute_limiting_constraints(plants, hc, mode),
         "long_absence_tip": bool(hc.get("long_absence_tip")),
         "long_absence_tip_message": (
-            "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter."
-            if hc.get("long_absence_tip") else None
+            LONG_ABSENCE_TIP_MESSAGE if hc.get("long_absence_tip") else None
         ),
         "mode": mode,
     }

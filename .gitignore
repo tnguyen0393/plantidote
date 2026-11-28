@@ -6,3 +6,5 @@ out
 tsconfig.tsbuildinfo
 __pycache__/
 *.pyc
+
+plant-quiz-data/

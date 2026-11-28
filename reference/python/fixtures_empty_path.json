@@ -1,0 +1,233 @@
+[
+  {
+    "id": "fixture_b",
+    "common_name": "FIXTURE B (not a real plant)",
+    "light": [
+      "low"
+    ],
+    "care_level": "easy",
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "low_light_tolerant",
+      "sculptural",
+      "statement_size"
+    ],
+    "water_need": "low",
+    "water_interval_days": null
+  },
+  {
+    "id": "fixture_c",
+    "common_name": "FIXTURE C (not a real plant)",
+    "light": [
+      "low",
+      "medium"
+    ],
+    "care_level": "easy",
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "average",
+    "personality_tags": [
+      "trailing",
+      "low_light_tolerant",
+      "low_maintenance"
+    ],
+    "water_need": "medium",
+    "water_interval_days": null
+  },
+  {
+    "id": "fixture_d",
+    "common_name": "FIXTURE D (not a real plant)",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "high",
+    "personality_tags": [
+      "lush",
+      "humidity_lover",
+      "statement_size"
+    ],
+    "water_need": "high",
+    "water_interval_days": null
+  },
+  {
+    "id": "fixture_e",
+    "common_name": "FIXTURE E (not a real plant)",
+    "light": [
+      "bright_indirect"
+    ],
+    "care_level": "moderate",
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "high",
+    "personality_tags": [
+      "lush",
+      "attention_lover",
+      "flowering"
+    ],
+    "water_need": "high",
+    "water_interval_days": null
+  },
+  {
+    "id": "fixture_f",
+    "common_name": "FIXTURE F (not a real plant)",
+    "light": [
+      "full_sun"
+    ],
+    "care_level": "easy",
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "low",
+    "personality_tags": [
+      "sun_lover",
+      "forgiving_of_neglect",
+      "sculptural",
+      "compact"
+    ],
+    "water_need": "low",
+    "water_interval_days": null
+  },
+  {
+    "id": "fixture_g",
+    "common_name": "FIXTURE G (not a real plant)",
+    "light": [
+      "full_sun",
+      "bright_indirect"
+    ],
+    "care_level": "moderate",
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "average",
+    "personality_tags": [
+      "sun_lover",
+      "flowering",
+      "attention_lover"
+    ],
+    "water_need": "medium",
+    "water_interval_days": null
+  },
+  {
+    "id": "fixture_h",
+    "common_name": "FIXTURE H (not a real plant)",
+    "light": [
+      "medium"
+    ],
+    "care_level": "easy",
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "average",
+    "personality_tags": [
+      "compact",
+      "sculptural"
+    ],
+    "water_need": "medium",
+    "water_interval_days": null
+  },
+  {
+    "id": "fixture_j",
+    "common_name": "FIXTURE J (not a real plant)",
+    "light": [
+      "low",
+      "medium",
+      "bright_indirect"
+    ],
+    "care_level": "easy",
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "average",
+    "personality_tags": [
+      "low_light_tolerant",
+      "compact",
+      "low_maintenance"
+    ],
+    "water_need": "medium",
+    "water_interval_days": null
+  },
+  {
+    "id": "fixture_k",
+    "common_name": "FIXTURE K (not a real plant)",
+    "light": [
+      "low"
+    ],
+    "care_level": "easy",
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "low",
+    "personality_tags": [
+      "forgiving_of_neglect",
+      "low_maintenance",
+      "low_light_tolerant"
+    ],
+    "water_need": "low",
+    "water_interval_days": null
+  }
+]

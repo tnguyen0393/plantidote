@@ -50,10 +50,51 @@
         "top_plants": [
           "fixture_a"
         ],
+        "plants": [
+          "fixture_a"
+        ],
         "scores": {
           "fixture_a": 19
         },
-        "unlock_hints": [],
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "care_level",
+            "excluded_count": 3,
+            "plain_words": "you're looking for something very low-maintenance"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          }
+        ],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"
@@ -120,6 +161,13 @@
           "fixture_b",
           "fixture_h"
         ],
+        "plants": [
+          "fixture_g",
+          "fixture_e",
+          "fixture_f",
+          "fixture_b",
+          "fixture_h"
+        ],
         "scores": {
           "fixture_g": 17,
           "fixture_e": 11,
@@ -133,6 +181,7 @@
           "fixture_k": 2
         },
         "unlock_hints": [],
+        "limiting_constraints": [],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"
@@ -197,6 +246,13 @@
           "fixture_k",
           "fixture_g"
         ],
+        "plants": [
+          "fixture_a",
+          "fixture_c",
+          "fixture_j",
+          "fixture_k",
+          "fixture_g"
+        ],
         "scores": {
           "fixture_a": 2,
           "fixture_c": 2,
@@ -205,6 +261,23 @@
           "fixture_g": 2
         },
         "unlock_hints": [],
+        "limiting_constraints": [
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 2,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 1,
+            "plain_words": "your place doesn't get much light"
+          }
+        ],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"
@@ -260,17 +333,63 @@
         "top_plants": [
           "fixture_a"
         ],
+        "plants": [
+          "fixture_a"
+        ],
         "scores": {
           "fixture_a": 12
         },
-        "unlock_hints": [],
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "care_level",
+            "excluded_count": 3,
+            "plain_words": "you're looking for something very low-maintenance"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "kids",
+            "excluded_count": 2,
+            "plain_words": "kids (including visitors) might be around the plants"
+          }
+        ],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"
       }
     },
     {
-      "id": "ex_tough_room_empty",
+      "id": "ex_tough_room_partial_nomad",
       "mode": "production",
       "plants": "fixtures",
       "answers": [
@@ -319,10 +438,155 @@
         "top_plants": [
           "fixture_a"
         ],
+        "plants": [
+          "fixture_a"
+        ],
         "scores": {
           "fixture_a": 12
         },
-        "unlock_hints": [],
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "care_level",
+            "excluded_count": 3,
+            "plain_words": "you're looking for something very low-maintenance"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "kids",
+            "excluded_count": 2,
+            "plain_words": "kids (including visitors) might be around the plants"
+          }
+        ],
+        "long_absence_tip": true,
+        "long_absence_tip_message": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
+        "mode": "production"
+      }
+    },
+    {
+      "id": "ex_tough_room_empty",
+      "mode": "production",
+      "plants": "fixtures_empty_path",
+      "answers": [
+        "a_light_cave",
+        "a_time_some",
+        "a_travel_nomad",
+        "a_pets_cat",
+        "a_kids_visit",
+        "a_place_desk",
+        "a_space_shoebox",
+        "a_air_normal",
+        "a_love_curate",
+        "a_wk_blanket"
+      ],
+      "expected": {
+        "result_type": "tiny_curator",
+        "type_weights": {
+          "low_key_legend": 4,
+          "jungle_romantic": 0,
+          "sun_worshipper": 0,
+          "cozy_homebody": 7,
+          "tiny_curator": 8,
+          "doting_parent": 0
+        },
+        "combined_hard_constraints": {
+          "user_light": "low",
+          "allowed_care_levels": [
+            "easy"
+          ],
+          "allowed_water_needs": [
+            "low"
+          ],
+          "long_absence_tip": true,
+          "requires_non_toxic_cats": true,
+          "requires_non_toxic_dogs": false,
+          "requires_non_toxic_humans": true,
+          "max_size": "small",
+          "exclude_challenging": true,
+          "indoor_only": true,
+          "provided_light": [
+            "low"
+          ]
+        },
+        "eligible_count": 0,
+        "status": "tough_room_empty",
+        "top_plants": [],
+        "plants": [],
+        "scores": {},
+        "unlock_hints": [
+          {
+            "filter": "light",
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+          },
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "space",
+            "excluded_count": 6,
+            "plain_words": "you're working with a small space"
+          },
+          {
+            "id": "travel",
+            "excluded_count": 6,
+            "plain_words": "you're away from home a lot"
+          },
+          {
+            "id": "light",
+            "excluded_count": 5,
+            "plain_words": "your place doesn't get much light"
+          },
+          {
+            "id": "care_level",
+            "excluded_count": 3,
+            "plain_words": "you're looking for something very low-maintenance"
+          },
+          {
+            "id": "pets",
+            "excluded_count": 3,
+            "plain_words": "you have a pet who might nibble"
+          },
+          {
+            "id": "kids",
+            "excluded_count": 2,
+            "plain_words": "kids (including visitors) might be around the plants"
+          }
+        ],
         "long_absence_tip": true,
         "long_absence_tip_message": "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.",
         "mode": "production"
@@ -409,8 +673,16 @@
         "eligible_count": 0,
         "status": "tough_room_empty",
         "top_plants": [],
+        "plants": [],
         "scores": {},
         "unlock_hints": [],
+        "limiting_constraints": [
+          {
+            "id": "pets",
+            "excluded_count": 1,
+            "plain_words": "you have a pet who might nibble"
+          }
+        ],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"
@@ -500,11 +772,20 @@
         "eligible_count": 0,
         "status": "tough_room_empty",
         "top_plants": [],
+        "plants": [],
         "scores": {},
         "unlock_hints": [
           {
             "filter": "travel",
-            "would_unlock": 1
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "travel",
+            "excluded_count": 1,
+            "plain_words": "you're away from home a lot"
           }
         ],
         "long_absence_tip": false,
@@ -594,8 +875,16 @@
         "eligible_count": 0,
         "status": "tough_room_empty",
         "top_plants": [],
+        "plants": [],
         "scores": {},
         "unlock_hints": [],
+        "limiting_constraints": [
+          {
+            "id": "kids",
+            "excluded_count": 1,
+            "plain_words": "kids (including visitors) might be around the plants"
+          }
+        ],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"
@@ -685,10 +974,14 @@
         "top_plants": [
           "no-human"
         ],
+        "plants": [
+          "no-human"
+        ],
         "scores": {
           "no-human": 3
         },
         "unlock_hints": [],
+        "limiting_constraints": [],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"
@@ -778,11 +1071,14 @@
         "eligible_count": 0,
         "status": "tough_room_empty",
         "top_plants": [],
+        "plants": [],
         "scores": {},
-        "unlock_hints": [
+        "unlock_hints": [],
+        "limiting_constraints": [
           {
-            "filter": "indoor_only",
-            "would_unlock": 1
+            "id": "indoor_only",
+            "excluded_count": 1,
+            "plain_words": "we're matching indoor houseplants only"
           }
         ],
         "long_absence_tip": false,
@@ -876,10 +1172,14 @@
         "top_plants": [
           "both"
         ],
+        "plants": [
+          "both"
+        ],
         "scores": {
           "both": 3
         },
         "unlock_hints": [],
+        "limiting_constraints": [],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"
@@ -969,11 +1269,20 @@
         "eligible_count": 0,
         "status": "tough_room_empty",
         "top_plants": [],
+        "plants": [],
         "scores": {},
         "unlock_hints": [
           {
             "filter": "care_level",
-            "would_unlock": 1
+            "would_unlock": 1,
+            "tip_plain_words": "A little more weekly care time would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "care_level",
+            "excluded_count": 1,
+            "plain_words": "you're looking for something very low-maintenance"
           }
         ],
         "long_absence_tip": false,
@@ -1067,10 +1376,14 @@
         "top_plants": [
           "unmap"
         ],
+        "plants": [
+          "unmap"
+        ],
         "scores": {
           "unmap": 3
         },
         "unlock_hints": [],
+        "limiting_constraints": [],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "projected"
@@ -1158,8 +1471,22 @@
         "eligible_count": 0,
         "status": "tough_room_empty",
         "top_plants": [],
+        "plants": [],
         "scores": {},
-        "unlock_hints": [],
+        "unlock_hints": [
+          {
+            "filter": "travel",
+            "would_unlock": 1,
+            "tip_plain_words": "A self-watering pot would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "travel",
+            "excluded_count": 1,
+            "plain_words": "you're away from home a lot"
+          }
+        ],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "projected"
@@ -1264,15 +1591,30 @@
         "eligible_count": 0,
         "status": "tough_room_empty",
         "top_plants": [],
+        "plants": [],
         "scores": {},
         "unlock_hints": [
           {
             "filter": "light",
-            "would_unlock": 1
+            "would_unlock": 1,
+            "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
           },
           {
             "filter": "care_level",
-            "would_unlock": 1
+            "would_unlock": 1,
+            "tip_plain_words": "A little more weekly care time would open up 1 plant that already meets your other must-haves."
+          }
+        ],
+        "limiting_constraints": [
+          {
+            "id": "care_level",
+            "excluded_count": 1,
+            "plain_words": "you're looking for something very low-maintenance"
+          },
+          {
+            "id": "light",
+            "excluded_count": 1,
+            "plain_words": "your place doesn't get much light"
           }
         ],
         "long_absence_tip": false,
@@ -1395,11 +1737,16 @@
           "wet",
           "dry"
         ],
+        "plants": [
+          "wet",
+          "dry"
+        ],
         "scores": {
           "wet": 4,
           "dry": 7
         },
         "unlock_hints": [],
+        "limiting_constraints": [],
         "long_absence_tip": false,
         "long_absence_tip_message": null,
         "mode": "production"

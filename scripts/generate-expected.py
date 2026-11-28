@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate tests/expected.json with reference/python/scorer.py.
+"""Regenerate tests/expected.json with reference/python/scorer.py (quiz spec v3.1).
 
-fixtures.json is a plant catalog, not a list of cases. The cases are the spec's
-worked examples (run against that catalog) plus fail-closed edges.
+Worked examples come from reference/quiz-spec.v3.1.json. ex_tough_room_empty
+uses fixtures_empty_path.json (fixtures without fixture_a).
 """
 from __future__ import annotations
 
@@ -17,15 +17,15 @@ from scorer import run  # noqa: E402
 questions = json.loads((ROOT / "src/data/questions.json").read_text())
 types = json.loads((ROOT / "src/data/types.json").read_text())
 fixtures = json.loads((ROOT / "src/data/fixtures.json").read_text())
+empty_path = json.loads((ROOT / "reference/python/fixtures_empty_path.json").read_text())
+spec = json.loads((ROOT / "reference/quiz-spec.v3.1.json").read_text())
 amap = {a["id"]: a for q in questions for a in q["answers"]}
 
-WORKED = [
-    ("ex_cat_cave_weekly", ["a_light_cave", "a_time_none", "a_travel_weekly", "a_pets_cat", "a_kids_no", "a_place_desk", "a_space_shoebox", "a_air_dry", "a_love_space", "a_wk_trip"]),
-    ("ex_sunny_window_doting", ["a_light_direct", "a_time_all", "a_travel_never", "a_pets_none", "a_kids_no", "a_place_sill", "a_space_loft", "a_air_normal", "a_love_smother", "a_wk_market"]),
-    ("ex_jungle_bright_dog", ["a_light_bright", "a_time_lots", "a_travel_weekends", "a_pets_dog", "a_kids_no", "a_place_floor", "a_space_loft", "a_air_steamy", "a_love_show", "a_wk_jungle"]),
-    ("ex_tough_room_partial", ["a_light_cave", "a_time_none", "a_travel_weekly", "a_pets_zoo", "a_kids_yes", "a_place_desk", "a_space_shoebox", "a_air_skip", "a_love_curate", "a_wk_blanket"]),
-    ("ex_tough_room_empty", ["a_light_cave", "a_time_some", "a_travel_nomad", "a_pets_cat", "a_kids_visit", "a_place_desk", "a_space_shoebox", "a_air_normal", "a_love_curate", "a_wk_blanket"]),
-]
+WORKED = []
+for example in spec["validation"]["worked_examples_fixtures"]:
+    catalog = empty_path if example["id"] == "ex_tough_room_empty" else fixtures
+    label = "fixtures_empty_path" if example["id"] == "ex_tough_room_empty" else "fixtures"
+    WORKED.append((example["id"], example["answers"], catalog, label))
 
 PERMISSIVE = ["a_light_direct", "a_time_all", "a_travel_never", "a_pets_none", "a_kids_no", "a_place_sill", "a_space_loft", "a_air_normal", "a_love_smother", "a_wk_market"]
 CAVE = ["a_light_cave", "a_time_none", "a_travel_never", "a_pets_none", "a_kids_no", "a_place_desk", "a_space_shoebox", "a_air_skip", "a_love_curate", "a_wk_blanket"]
@@ -50,13 +50,13 @@ def plant(**over):
 
 
 cases = []
-for cid, answers in WORKED:
+for cid, answers, catalog, label in WORKED:
     cases.append({
         "id": cid,
         "mode": "production",
-        "plants": "fixtures",
+        "plants": label,
         "answers": answers,
-        "expected": run(answers, fixtures, "production", amap, types),
+        "expected": run(answers, catalog, "production", amap, types),
     })
 
 edges = [

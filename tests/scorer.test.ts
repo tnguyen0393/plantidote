@@ -3,7 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fallbackNote } from "../src/lib/fallback-copy.ts";
-import { score, type AnswerRecord, type PlantRecord, type TypeRecord } from "../src/lib/scorer.ts";
+import {
+  ELIGIBLE_COUNT_TEMPLATES,
+  UNLOCK_TIP_TEMPLATES,
+  score,
+  type AnswerRecord,
+  type PlantRecord,
+  type TypeRecord,
+} from "../src/lib/scorer.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -14,11 +21,12 @@ function readJson(rel: string) {
 const questions = readJson("src/data/questions.json");
 const types = readJson("src/data/types.json") as TypeRecord[];
 const fixtures = readJson("src/data/fixtures.json") as PlantRecord[];
+const emptyPath = readJson("reference/python/fixtures_empty_path.json") as PlantRecord[];
 const expected = readJson("tests/expected.json") as {
   cases: {
     id: string;
     mode: "production" | "projected";
-    plants: "fixtures" | PlantRecord[];
+    plants: "fixtures" | "fixtures_empty_path" | PlantRecord[];
     answers: string[];
     expected: ReturnType<typeof score>;
   }[];
@@ -30,11 +38,15 @@ for (const question of questions) {
 }
 
 test("every fixture case matches the Python reference", () => {
-  assert.ok(expected.cases.length >= 5);
-  const fixtureCases = expected.cases.filter((item) => item.plants === "fixtures");
-  assert.equal(fixtureCases.length, 5);
+  assert.ok(expected.cases.some((item) => item.id === "ex_tough_room_empty"));
+  assert.ok(expected.cases.some((item) => item.id === "ex_tough_room_partial_nomad"));
   for (const item of expected.cases) {
-    const plants = item.plants === "fixtures" ? fixtures : item.plants;
+    const plants =
+      item.plants === "fixtures"
+        ? fixtures
+        : item.plants === "fixtures_empty_path"
+          ? emptyPath
+          : item.plants;
     const actual = score(item.answers, plants, item.mode, answerMap, types);
     assert.deepStrictEqual(actual, item.expected, item.id);
   }
@@ -44,10 +56,12 @@ test("partial fixture note states the honest count and does not drop safety", ()
   const item = expected.cases.find((entry) => entry.id === "ex_cat_cave_weekly");
   assert.ok(item);
   const result = score(item.answers, fixtures, "production", answerMap, types);
-  const note = fallbackNote(result, fixtures);
+  const note = fallbackNote(result);
   assert.ok(note);
   assert.match(note, /Tough room!/);
-  assert.match(note, /Only 1 plant/);
+  assert.match(note, /Only 1 plant is safely pet-friendly/);
+  assert.match(note, /1 plant that already meets your other must-haves/);
+  assert.doesNotMatch(note, /1 plants/);
   assert.match(note, /won't suggest ignoring the pet-safety bar/);
   assert.equal(result.top_plants.length, result.eligible_count);
   assert.doesNotMatch(note, /re-answer|ignore your pet/i);
@@ -141,6 +155,24 @@ test("answer alt text matches answers_alt.json", () => {
     }
   }
   assert.deepEqual([...seen].sort(), Object.keys(alts).sort());
+});
+
+test("count templates match quiz spec v3.1", () => {
+  const spec = readJson("reference/quiz-spec.v3.1.json") as {
+    scoring: { step_6_fallback: { wording: { unlock_tip_templates: unknown; eligible_count_templates: unknown } } };
+  };
+  const wording = spec.scoring.step_6_fallback.wording;
+  assert.deepEqual(UNLOCK_TIP_TEMPLATES, wording.unlock_tip_templates);
+  assert.deepEqual(ELIGIBLE_COUNT_TEMPLATES, wording.eligible_count_templates);
+  const empty = expected.cases.find((item) => item.id === "ex_tough_room_empty");
+  assert.ok(empty);
+  assert.equal(empty.plants, "fixtures_empty_path");
+  assert.equal(empty.expected.status, "tough_room_empty");
+  assert.deepEqual(empty.expected.plants, []);
+  const nomad = expected.cases.find((item) => item.id === "ex_tough_room_partial_nomad");
+  assert.ok(nomad);
+  assert.equal(nomad.expected.status, "tough_room_partial");
+  assert.equal(nomad.expected.eligible_count, 1);
 });
 
 test("text on type accents and site colors clears WCAG AA", () => {

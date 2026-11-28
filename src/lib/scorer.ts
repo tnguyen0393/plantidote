@@ -1,7 +1,7 @@
 /**
- * Faithful port of reference/python/scorer.py (quiz spec v3).
- * Do not "fix" behavior that disagrees with the spec markdown; the Python
- * reference wins and those gaps are documented in the PR.
+ * Faithful port of reference/python/scorer.py (quiz spec v3.1).
+ * humidity_adjust compares plant humidity to the room. It is not water_need.
+ * A plant two steps more humid than the room scores -2. A drier plant is not penalized.
  */
 
 export const CARE_ORDER: Record<string, number> = {
@@ -105,7 +105,89 @@ export type HardConstraints = {
   provided_light: string[];
 };
 
-export type UnlockHint = { filter: string; would_unlock: number };
+export const UNLOCK_FILTER_ORDER = ["light", "care_level", "travel", "space"] as const;
+export const UNLOCK_HINT_MAX = 2;
+export const CHECK_BACK_LINE = "Check back — we're adding plants.";
+export const LONG_ABSENCE_TIP_MESSAGE =
+  "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter.";
+
+export const PLAIN_WORDS: Record<string, string> = {
+  light: "your place doesn't get much light",
+  care_level: "you're looking for something very low-maintenance",
+  travel: "you're away from home a lot",
+  space: "you're working with a small space",
+  pets: "you have a pet who might nibble",
+  kids: "kids (including visitors) might be around the plants",
+  indoor_only: "we're matching indoor houseplants only",
+};
+
+type CountForms = { singular: string; plural: string };
+
+export const UNLOCK_TIP_TEMPLATES: Record<string, CountForms> = {
+  light: {
+    singular:
+      "A grow light or a brighter spot would open up {would_unlock} plant that already meets your other must-haves.",
+    plural:
+      "A grow light or a brighter spot would open up {would_unlock} plants that already meet your other must-haves.",
+  },
+  care_level: {
+    singular:
+      "A little more weekly care time would open up {would_unlock} plant that already meets your other must-haves.",
+    plural:
+      "A little more weekly care time would open up {would_unlock} plants that already meet your other must-haves.",
+  },
+  travel: {
+    singular:
+      "A self-watering pot would open up {would_unlock} plant that already meets your other must-haves.",
+    plural:
+      "A self-watering pot would open up {would_unlock} plants that already meet your other must-haves.",
+  },
+  space: {
+    singular:
+      "A bit more room would open up {would_unlock} plant that already meets your other must-haves.",
+    plural:
+      "A bit more room would open up {would_unlock} plants that already meet your other must-haves.",
+  },
+};
+
+export const ELIGIBLE_COUNT_TEMPLATES: Record<string, CountForms> = {
+  only_n_handle_setup: {
+    singular: "Only {eligible_count} plant on our list can safely handle this setup",
+    plural: "Only {eligible_count} plants on our list can safely handle this setup",
+  },
+  we_found_n_keep_up: {
+    singular: "We found {eligible_count} plant that can safely keep up with how often you're away.",
+    plural: "We found {eligible_count} plants that can safely keep up with how often you're away.",
+  },
+  only_n_pet_friendly: {
+    singular:
+      "Only {eligible_count} plant is safely pet-friendly for this home, and we're not going to pad the list.",
+    plural:
+      "Only {eligible_count} plants are safely pet-friendly for this home, and we're not going to pad the list.",
+  },
+};
+
+export function numberForm(n: number): "singular" | "plural" {
+  return n === 1 ? "singular" : "plural";
+}
+
+export function renderTemplate(forms: CountForms, n: number, values: Record<string, number>): string {
+  let text = forms[numberForm(n)];
+  for (const [key, value] of Object.entries(values)) text = text.replaceAll(`{${key}}`, String(value));
+  return text;
+}
+
+export function renderUnlockTip(filterId: string, wouldUnlock: number): string {
+  return renderTemplate(UNLOCK_TIP_TEMPLATES[filterId], wouldUnlock, { would_unlock: wouldUnlock });
+}
+
+export type UnlockHint = { filter: string; would_unlock: number; tip_plain_words: string };
+
+export type LimitingConstraint = {
+  id: string;
+  excluded_count: number;
+  plain_words: string;
+};
 
 export type ScoreResult = {
   result_type: string;
@@ -114,8 +196,10 @@ export type ScoreResult = {
   eligible_count: number;
   status: "ok" | "tough_room_partial" | "tough_room_empty";
   top_plants: string[];
+  plants: string[];
   scores: Record<string, number>;
   unlock_hints: UnlockHint[];
+  limiting_constraints: LimitingConstraint[];
   long_absence_tip: boolean;
   long_absence_tip_message: string | null;
   mode: Mode;
@@ -345,26 +429,8 @@ export function score(
       return 0;
     });
 
-  const top = ranked.slice(0, RESULT_SET_SIZE).map((row) => row.p.id);
-  let hints: UnlockHint[] = [];
-  if (status === "tough_room_empty" && mode === "production") {
-    const order = ["light", "care_level", "travel", "space", "indoor_only"];
-    for (const filter of order) {
-      let wouldUnlock = 0;
-      for (const raw of plants) {
-        const reasons = failReasons(raw, hc, mode);
-        if (reasons.length === 1 && reasons[0] === filter) wouldUnlock += 1;
-      }
-      if (wouldUnlock) hints.push({ filter, would_unlock: wouldUnlock });
-    }
-    hints = hints
-      .sort(
-        (a, b) =>
-          b.would_unlock - a.would_unlock || order.indexOf(a.filter) - order.indexOf(b.filter),
-      )
-      .slice(0, 2);
-  }
-
+  const shown = ranked.slice(0, RESULT_SET_SIZE).map((row) => row.p.id);
+  const hints = status === "ok" ? [] : computeUnlockHints(plants, hc, mode);
   const scores: Record<string, number> = {};
   for (const row of ranked) scores[row.p.id] = row.score;
 
@@ -374,13 +440,64 @@ export function score(
     combined_hard_constraints: hc,
     eligible_count: n,
     status,
-    top_plants: top,
+    top_plants: shown,
+    plants: shown,
     scores,
     unlock_hints: hints,
+    limiting_constraints: computeLimitingConstraints(plants, hc, mode),
     long_absence_tip: Boolean(hc.long_absence_tip),
-    long_absence_tip_message: hc.long_absence_tip
-      ? "You'll be gone a while. Even a low-water plant will do better with a self-watering pot or a sitter."
-      : null,
+    long_absence_tip_message: hc.long_absence_tip ? LONG_ABSENCE_TIP_MESSAGE : null,
     mode,
   };
+}
+
+export function computeUnlockHints(
+  plants: PlantRecord[],
+  hc: HardConstraints,
+  mode: Mode,
+): UnlockHint[] {
+  const hints: UnlockHint[] = [];
+  for (const filter of UNLOCK_FILTER_ORDER) {
+    let wouldUnlock = 0;
+    for (const raw of plants) {
+      const reasons = failReasons(raw, hc, mode);
+      if (reasons.length === 1 && reasons[0] === filter) wouldUnlock += 1;
+    }
+    if (wouldUnlock) {
+      hints.push({
+        filter,
+        would_unlock: wouldUnlock,
+        tip_plain_words: renderUnlockTip(filter, wouldUnlock),
+      });
+    }
+  }
+  return hints
+    .sort(
+      (a, b) =>
+        b.would_unlock - a.would_unlock ||
+        UNLOCK_FILTER_ORDER.indexOf(a.filter as (typeof UNLOCK_FILTER_ORDER)[number]) -
+          UNLOCK_FILTER_ORDER.indexOf(b.filter as (typeof UNLOCK_FILTER_ORDER)[number]),
+    )
+    .slice(0, UNLOCK_HINT_MAX);
+}
+
+export function computeLimitingConstraints(
+  plants: PlantRecord[],
+  hc: HardConstraints,
+  mode: Mode,
+): LimitingConstraint[] {
+  const counts = new Map<string, number>();
+  for (const raw of plants) {
+    for (const reason of failReasons(raw, hc, mode)) {
+      counts.set(reason, (counts.get(reason) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .filter(([, excluded]) => excluded > 0)
+    .map(([id, excluded_count]) => ({
+      id,
+      excluded_count,
+      plain_words: PLAIN_WORDS[id],
+    }))
+    .sort((a, b) => b.excluded_count - a.excluded_count || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }

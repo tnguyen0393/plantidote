@@ -65,7 +65,7 @@ function readResult(search: string, typeId: string): State {
   return {
     kind: "ready",
     picks,
-    note: fallbackNote(result, catalog as unknown as PlantRecord[]),
+    note: fallbackNote(result),
     tip: result.long_absence_tip_message,
     status: result.status,
     names: picks.slice(0, 3).map((plant) => plant.common_name),
