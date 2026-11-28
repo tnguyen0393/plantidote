@@ -84,7 +84,7 @@ export default async function PlantPage({ params }: { params: Promise<Params> })
           decoding="async"
         />
         <figcaption>
-          <PhotoCredit image={image} />
+          <PhotoCredit plantId={id} image={image} />
         </figcaption>
       </figure>
       <h1>{plant.common_name}</h1>
