@@ -7,6 +7,10 @@
     "width": 1200,
     "height": 1600
   },
+  "areca-palm": {
+    "width": 1189,
+    "height": 1600
+  },
   "artillery-plant": {
     "width": 1600,
     "height": 1067
@@ -15,6 +19,10 @@
     "width": 1600,
     "height": 914
   },
+  "babys-tears": {
+    "width": 1600,
+    "height": 1306
+  },
   "boston-fern": {
     "width": 705,
     "height": 599
@@ -22,6 +30,10 @@
   "burros-tail": {
     "width": 1600,
     "height": 1600
+  },
+  "button-fern": {
+    "width": 1600,
+    "height": 1067
   },
   "cast-iron-plant": {
     "width": 1600,
@@ -47,6 +59,14 @@
     "width": 1064,
     "height": 1600
   },
+  "florist-kalanchoe": {
+    "width": 1200,
+    "height": 1600
+  },
+  "gloxinia": {
+    "width": 1600,
+    "height": 1200
+  },
   "haworthia-retusa": {
     "width": 1280,
     "height": 812
@@ -58,6 +78,10 @@
   "heartleaf-philodendron": {
     "width": 1600,
     "height": 1200
+  },
+  "holly-fern": {
+    "width": 1600,
+    "height": 1043
   },
   "jade-plant": {
     "width": 1200,
@@ -72,6 +96,10 @@
     "height": 1600
   },
   "monstera": {
+    "width": 1600,
+    "height": 1200
+  },
+  "panda-plant": {
     "width": 1600,
     "height": 1200
   },
@@ -91,6 +119,10 @@
     "width": 978,
     "height": 1600
   },
+  "ponytail-palm": {
+    "width": 1239,
+    "height": 1600
+  },
   "pothos": {
     "width": 1200,
     "height": 1600
@@ -98,6 +130,10 @@
   "prayer-plant": {
     "width": 1600,
     "height": 1067
+  },
+  "purple-passion-vine": {
+    "width": 1024,
+    "height": 768
   },
   "red-edged-peperomia": {
     "width": 1600,
@@ -111,9 +147,29 @@
     "width": 963,
     "height": 1280
   },
+  "staghorn-fern": {
+    "width": 1600,
+    "height": 1067
+  },
+  "string-of-buttons": {
+    "width": 1599,
+    "height": 1600
+  },
+  "string-of-pearls": {
+    "width": 1200,
+    "height": 1600
+  },
   "watermelon-peperomia": {
     "width": 1600,
     "height": 1067
+  },
+  "zebra-haworthia": {
+    "width": 1600,
+    "height": 1172
+  },
+  "zebra-plant": {
+    "width": 1600,
+    "height": 900
   },
   "zz-plant": {
     "width": 1200,

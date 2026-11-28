@@ -144,7 +144,7 @@
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "non_toxic"
+      "humans": "toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
@@ -223,13 +223,13 @@
     "care_level": "easy",
     "water_need": "low",
     "pet_safety": {
-      "cats": "non_toxic",
-      "dogs": "non_toxic",
+      "cats": "toxic",
+      "dogs": "toxic",
       "toxic_principles": null,
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "non_toxic"
+      "humans": "toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "medium",
@@ -238,7 +238,6 @@
       "low_maintenance",
       "forgiving_of_neglect",
       "sun_lover",
-      "pet_friendly",
       "trailing"
     ],
     "mature_size": {
@@ -444,7 +443,7 @@
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "non_toxic"
+      "humans": "toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
@@ -916,7 +915,7 @@
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "non_toxic"
+      "humans": "toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
@@ -1086,7 +1085,7 @@
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "non_toxic"
+      "humans": "toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
@@ -1214,7 +1213,7 @@
       "clinical_signs": null
     },
     "human_safety": {
-      "humans": "non_toxic"
+      "humans": "toxic"
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
@@ -1279,6 +1278,610 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Starr_080103-1155_Zamioculcas_zamiifolia.jpg",
       "attribution_text": "Photo by Forest & Kim Starr / Wikimedia Commons / CC BY 3.0"
+    }
+  },
+  {
+    "id": "purple-passion-vine",
+    "common_name": "Purple passion vine",
+    "scientific_name": "Gynura aurantiaca",
+    "light": [
+      "partial_shade",
+      "bright_indirect"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "trailing",
+      "compact",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "image": {
+      "src": "/images/plants/purple-passion-vine/hero.jpg",
+      "alt": "Close view of a purple passion vine (Gynura aurantiaca) leaf, green with a dense coat of purple hairs along the toothed edge and veins.",
+      "width": 1024,
+      "height": 768,
+      "author": "Botanischer Garten TU Darmstadt",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AGynura_aurantiaca_%28Botanischer_Garten_TU_Darmstadt%29.jpg",
+      "attribution_text": "Photo by Botanischer Garten TU Darmstadt / Wikimedia Commons / CC BY 2.0"
+    }
+  },
+  {
+    "id": "button-fern",
+    "common_name": "Button fern",
+    "scientific_name": "Pellaea rotundifolia",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "compact",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 18
+    },
+    "image": {
+      "src": "/images/plants/button-fern/hero.jpg",
+      "alt": "A button fern (Pellaea rotundifolia) at a garden center, with arching stems of small, round, glossy dark-green leaflets.",
+      "width": 1600,
+      "height": 1067,
+      "author": "David J. Stang",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APellaea_rotundifolia_2zz.jpg",
+      "attribution_text": "Photo by David J. Stang / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "staghorn-fern",
+    "common_name": "Staghorn fern",
+    "scientific_name": "Platycerium bifurcatum",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "high",
+    "personality_tags": [
+      "sculptural",
+      "humidity_lover",
+      "low_maintenance",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 36
+    },
+    "image": {
+      "src": "/images/plants/staghorn-fern/hero.jpg",
+      "alt": "A staghorn fern (Platycerium bifurcatum) in a conservatory, with forked, antler-shaped grey-green fronds spreading from brown shield fronds.",
+      "width": 1600,
+      "height": 1067,
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APlatycerium_bifurcatum_kz01.jpg",
+      "attribution_text": "Photo by Krzysztof Ziarnek, Kenraiz / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "holly-fern",
+    "common_name": "Holly fern",
+    "scientific_name": "Cyrtomium falcatum",
+    "light": [
+      "low",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "low_light_tolerant",
+      "compact",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "image": {
+      "src": "/images/plants/holly-fern/hero.jpg",
+      "alt": "Holly fern (Cyrtomium falcatum) fronds with glossy, leathery, holly-like toothed leaflets.",
+      "width": 1600,
+      "height": 1043,
+      "author": "Stan Shebs",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACyrtomium_falcatum_3.jpg",
+      "attribution_text": "Photo by Stan Shebs / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "zebra-plant",
+    "common_name": "Zebra plant",
+    "scientific_name": "Aphelandra squarrosa",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "high",
+    "personality_tags": [
+      "flowering",
+      "humidity_lover",
+      "lush",
+      "attention_lover",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 72
+    },
+    "image": {
+      "src": "/images/plants/zebra-plant/hero.jpg",
+      "alt": "A zebra plant (Aphelandra squarrosa) with dark-green leaves boldly striped with white veins and an upright yellow flower spike.",
+      "width": 1600,
+      "height": 900,
+      "author": "Mokkie",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AZebra_Plant_%28Aphelandra_squarrosa%29.jpg",
+      "attribution_text": "Photo by Mokkie / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "gloxinia",
+    "common_name": "Gloxinia",
+    "scientific_name": "Sinningia speciosa",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "challenging",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "flowering",
+      "attention_lover",
+      "compact",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "image": {
+      "src": "/images/plants/gloxinia/hero.jpg",
+      "alt": "A potted gloxinia (Sinningia speciosa) with a rosette of velvety, scalloped green leaves and several violet, bell-shaped flowers.",
+      "width": 1600,
+      "height": 1200,
+      "author": "Christer T Johansson",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASinningia_speciosa-IMG_0660.JPG",
+      "attribution_text": "Photo by Christer T Johansson / Wikimedia Commons / CC BY 3.0, resized"
+    }
+  },
+  {
+    "id": "babys-tears",
+    "common_name": "Baby's tears",
+    "scientific_name": "Soleirolia soleirolii",
+    "light": [
+      "bright_indirect",
+      "partial_shade",
+      "low"
+    ],
+    "care_level": "challenging",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "high",
+    "personality_tags": [
+      "compact",
+      "humidity_lover",
+      "lush",
+      "attention_lover",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 6
+    },
+    "image": {
+      "src": "/images/plants/babys-tears/hero.jpg",
+      "alt": "A rounded mound of baby's tears (Soleirolia soleirolii), a dense mat of tiny, bright-green round leaves.",
+      "width": 1600,
+      "height": 1306,
+      "author": "Wouter Hagens",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASoleirolia_soleirolii_A.jpg",
+      "attribution_text": "Photo by Wouter Hagens / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "areca-palm",
+    "common_name": "Areca palm",
+    "scientific_name": "Chrysalidocarpus lutescens",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "high",
+    "personality_tags": [
+      "statement_size",
+      "lush",
+      "humidity_lover",
+      "low_maintenance",
+      "pet_friendly"
+    ],
+    "mature_size": {
+      "height_in_max": 84
+    },
+    "image": {
+      "src": "/images/plants/areca-palm/hero.jpg",
+      "alt": "Two potted areca palms (Chrysalidocarpus lutescens, labeled Dypsis lutescens) indoors, with clumping stems and arching feather-like fronds.",
+      "width": 1189,
+      "height": 1600,
+      "author": "KENPEI",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ADypsis_lutescens1.jpg",
+      "attribution_text": "Photo by KENPEI / Wikimedia Commons / CC BY-SA 3.0"
+    }
+  },
+  {
+    "id": "string-of-buttons",
+    "common_name": "String of buttons",
+    "scientific_name": "Crassula perforata",
+    "light": [
+      "full_sun",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Pyrrolizidine alkaloids (NCSU)",
+      "clinical_signs": "Ingestion by pets or humans can cause gastrointestinal pain, drooling, difficulty swallowing and difficulty speaking; sap can irritate skin (NCSU)."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "sun_lover",
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "sculptural",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "image": {
+      "src": "/images/plants/string-of-buttons/hero.jpg",
+      "alt": "Close view of a string of buttons (Crassula perforata) stem, with stacked pairs of triangular grey-green leaves edged and speckled in red.",
+      "width": 1599,
+      "height": 1600,
+      "author": "Agnieszka Kwiecie\u0144, Nova",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACrassula_perforata_Grubosz_2009-07-11_01.jpg",
+      "attribution_text": "Photo by Agnieszka Kwiecie\u0144, Nova / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "florist-kalanchoe",
+    "common_name": "Florist kalanchoe",
+    "scientific_name": "Kalanchoe blossfeldiana",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Bufadienolides (NCSU)",
+      "clinical_signs": "Nausea, vomiting, diarrhea, lethargy and abnormal heart rhythms; ingestion by pets can be fatal (NCSU)."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "flowering",
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 18
+    },
+    "image": {
+      "src": "/images/plants/florist-kalanchoe/hero.jpg",
+      "alt": "A florist kalanchoe (Kalanchoe blossfeldiana) in a patterned ceramic pot on a windowsill, with glossy scalloped leaves and clusters of small yellow flowers.",
+      "width": 1200,
+      "height": 1600,
+      "author": "Slyronit",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AFlaming_Katy_in_a_ceramic_pot.jpg",
+      "attribution_text": "Photo by Slyronit / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "panda-plant",
+    "common_name": "Panda plant",
+    "scientific_name": "Kalanchoe tomentosa",
+    "light": [
+      "full_sun",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Bufadienolides (NCSU)",
+      "clinical_signs": "If ingested: nausea, vomiting, diarrhea, arrhythmias and lethargy (NCSU)."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": null,
+    "personality_tags": [
+      "sculptural",
+      "sun_lover",
+      "low_maintenance",
+      "forgiving_of_neglect"
+    ],
+    "mature_size": {
+      "height_in_max": 36
+    },
+    "image": {
+      "src": "/images/plants/panda-plant/hero.jpg",
+      "alt": "A panda plant (Kalanchoe tomentosa) rosette of thick, fuzzy silver-green leaves with rusty-brown tips.",
+      "width": 1600,
+      "height": 1200,
+      "author": "Agnieszka Kwiecie\u0144, Nova",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AKalanchoe_tomentosa_01.jpg",
+      "attribution_text": "Photo by Agnieszka Kwiecie\u0144, Nova / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "ponytail-palm",
+    "common_name": "Ponytail palm",
+    "scientific_name": "Beaucarnea recurvata",
+    "light": [
+      "full_sun"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "non_toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "low",
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "sun_lover",
+      "pet_friendly",
+      "statement_size"
+    ],
+    "mature_size": {
+      "height_in_max": 96
+    },
+    "image": {
+      "src": "/images/plants/ponytail-palm/hero.jpg",
+      "alt": "A potted ponytail palm (Beaucarnea recurvata) kept indoors, with a swollen caudex and long, narrow, cascading leaves.",
+      "width": 1239,
+      "height": 1600,
+      "author": "Wcedmisten",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3APonytail_Palm_Houseplant.jpg",
+      "attribution_text": "Photo by Wcedmisten / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "zebra-haworthia",
+    "common_name": "Zebra haworthia",
+    "scientific_name": "Haworthiopsis fasciata",
+    "light": [
+      "bright_indirect",
+      "partial_shade",
+      "low"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "average",
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "low_light_tolerant",
+      "pet_friendly",
+      "compact"
+    ],
+    "mature_size": {
+      "height_in_max": 6
+    },
+    "image": {
+      "src": "/images/plants/zebra-haworthia/hero.jpg",
+      "alt": "A zebra haworthia (Haworthiopsis fasciata, photographed as Haworthia fasciata) forming a small rosette of pointed succulent leaves with white tubercles, photographed at Hankey, South Africa.",
+      "width": 1600,
+      "height": 1172,
+      "author": "Abu Shawka",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AHaworthia_fasciata_-_hankey_1.jpg",
+      "attribution_text": "Photo by Abu Shawka / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "string-of-pearls",
+    "common_name": "String of pearls",
+    "scientific_name": "Curio rowleyanus",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "challenging",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "toxic",
+      "dogs": "toxic",
+      "toxic_principles": "Pyrrolizidine alkaloid (NCSU spelling: Pyrrolizideine alkaloid)",
+      "clinical_signs": "Ingestion of the leaves can cause vomiting and diarrhea; sap can cause skin irritation and rash (NCSU)."
+    },
+    "human_safety": {
+      "humans": "toxic"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "trailing"
+    ],
+    "mature_size": {
+      "height_in_max": 24
+    },
+    "image": {
+      "src": "/images/plants/string-of-pearls/hero.jpg",
+      "alt": "Several small pots of string of pearls (Curio rowleyanus, labeled Senecio rowleyanus) with trailing stems of spherical green leaves.",
+      "width": 1200,
+      "height": 1600,
+      "author": "Forest & Kim Starr",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ASenecio_rowleyanus_potted.jpg",
+      "attribution_text": "Photo by Forest & Kim Starr / Wikimedia Commons / CC BY 2.0"
     }
   }
 ]

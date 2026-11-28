@@ -21,7 +21,7 @@ QUESTIONS = json.loads((HERE / "questions.json").read_text())
 TYPES = json.loads((HERE / "types.json").read_text())
 FIXTURES = json.loads((HERE / "fixtures.json").read_text())
 AMAP = {a["id"]: a for q in QUESTIONS for a in q["answers"]}
-PLANTS_PATH = Path("/workspace/plant-quiz-data/plants.json")
+PLANTS_PATH = HERE.parents[1] / "src" / "data" / "plants.json"
 PLANTS = json.loads(PLANTS_PATH.read_text())
 
 
@@ -155,8 +155,26 @@ class FixtureInvariants(unittest.TestCase):
 class ProductionCatalogInvariants(unittest.TestCase):
     """Hard-filter invariants on the current plants.json. File is not edited."""
 
+    def test_challenging_plants_stay_out_of_results(self):
+        """care_level challenging is never recommended. Spec v3.1 is unchanged."""
+        ids = {"gloxinia", "babys-tears", "string-of-pearls"}
+        found = {p["id"]: p for p in PLANTS if p["id"] in ids}
+        self.assertEqual(set(found), ids)
+        for plant in found.values():
+            self.assertEqual(plant["care_level"], "challenging")
+        permissive = [
+            "a_light_direct", "a_time_all", "a_travel_never", "a_pets_none", "a_kids_no",
+            "a_place_sill", "a_space_loft", "a_air_normal", "a_love_smother", "a_wk_market",
+        ]
+        result = run(permissive, PLANTS, "production", AMAP, TYPES)
+        self.assertTrue(ids.isdisjoint(result["plants"]))
+        self.assertTrue(ids.isdisjoint(result["top_plants"]))
+        for plant in found.values():
+            reasons, _ = fail_reasons(plant, result["combined_hard_constraints"], "production")
+            self.assertIn("care_level", reasons)
+
     def test_sample_and_full_combos(self):
-        self.assertEqual(len(PLANTS), 30)
+        self.assertEqual(len(PLANTS), 44)
         lists = [[a["id"] for a in q["answers"]] for q in QUESTIONS]
         # Full enumeration: eligibility + unlock-hint invariants. Soft-score
         # formula is unchanged, so ranking buckets are not re-derived here.
