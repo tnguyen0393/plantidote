@@ -8,7 +8,7 @@ const PAGE_DESCRIPTION =
   "A plant personality quiz and indoor plant catalog for every level of plant lover. How our picks work, how we source safety data, and who runs the site.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PAGE_PATH}` },
   openGraph: {

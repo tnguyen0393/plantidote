@@ -8,7 +8,7 @@ const PAGE_DESCRIPTION =
   "Write to Plantidote with questions, plant-data corrections, or partnership ideas. This inbox is not an emergency line for plant poisoning.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PAGE_PATH}` },
   openGraph: {
