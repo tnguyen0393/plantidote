@@ -23,6 +23,10 @@ Launch data is indoor only. Question text, scoring rules, and plant facts are co
 | `tiny_curator` | `tiny-curator` |
 | `doting_parent` | `helicopter-plant-parent` |
 
+`src/data/art-types.json` includes the final v4 artwork for all eight types. Bloom Chaser (`bloom-chaser`, id `bloom_chaser`) and Plant Nerd (`plant-nerd`, id `plant_nerd`) are staged: the live quiz is still spec v3.1, the scorer never returns those ids, and result pages are built from `src/data/types.json` rather than every key in `art-types.json`, so these two types have no route. Character image alt text is `art_alt`. Card image alt text is `card_alt`. There is no `character_alt` field.
+
+Answer tiles are named with the final v4 question numbers (travel is `q04`, weekend is `q11`). The quiz looks each tile up by answer id from `src/data/answers_alt.json`. No component hardcodes a question number. The four `q_experience` tiles (`a_exp_new` and the rest) are in that file and are not quiz questions yet. Staged cards are `public/art/cards/card_<slug>_og.png` and `card_<slug>_square.png`. Files in `public/og/` stay the v3.1 link previews.
+
 Quiz answers are passed as `?a=` plus ten answer ids in question order, comma-separated. Example: `/result/sun-worshipper/?a=a_light_direct,a_time_all,...`. The link reloads and can be shared. A result whose answers belong to a different type redirects to that type and keeps `a`.
 
 ## Plants

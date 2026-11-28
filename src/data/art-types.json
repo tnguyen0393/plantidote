@@ -3,8 +3,7 @@
     "id": "low_key_legend",
     "name": "The Low-Key Legend",
     "blurb": "You thrive on benign neglect — travel days included — and so will your plants.",
-    "character_description": "A relaxed figure in a worn hoodie, slouched in a chair beside one sturdy plant that has clearly been ignored and is fine anyway. One hand is mid-casual wave, as if already leaving.",
-    "character_alt": "Relaxed person in a worn hoodie slouched beside a sturdy, unbothered plant, waving casually.",
+    "character_description": "A cartoon apricot pot with a smiling face and a black outline, topped with a snake plant that's clearly been ignored and is fine anyway. A folded lavender hoodie sits beside it, as if this pot is already halfway out the door.",
     "palette_hint": "muted olive, warm gray, dusty clay",
     "accent": {
       "name": "Apricot",
@@ -14,14 +13,16 @@
       "origin": "extension hue"
     },
     "plant": "snake plant",
-    "prop": "folded lavender hoodie"
+    "prop": "folded lavender hoodie",
+    "spec_source": "quiz-spec.v4",
+    "art_alt": "The Low-Key Legend character: a cartoon apricot plant pot with a smiling face and black outline, topped with snake plant, with folded lavender hoodie beside it.",
+    "card_alt": "Share card for The Low-Key Legend, with the “Your plant type” label and “Top picks” label. The Low-Key Legend character: a cartoon apricot plant pot with a smiling face and black outline, topped with snake plant, with folded lavender hoodie beside it. The card reads: “You thrive on benign neglect — travel days included — and so will your plants.” with three placeholder plant picks and the placeholder address plantidote.example."
   },
   "jungle-romantic": {
     "id": "jungle_romantic",
     "name": "The Jungle Romantic",
     "blurb": "More leaves, more drama, more humidity. Your home is a rainforest in progress.",
-    "character_description": "A delighted person almost hidden in a cloud of broad leaves, arms open, slightly overdressed for a living room. A vine is making a bid for their shoulder.",
-    "character_alt": "Delighted person nearly hidden by broad leaves, arms open, a vine reaching toward their shoulder.",
+    "character_description": "A cartoon sky teal pot with a smiling face and a black outline, almost hidden under broad split leaves (monstera-style). A curling vine with a blue bloom is making a bid for its shoulder — more leaves, more drama.",
     "palette_hint": "deep emerald, moss, a flash of magenta",
     "accent": {
       "name": "Sky teal",
@@ -31,14 +32,16 @@
       "origin": "extension hue"
     },
     "plant": "broad split leaves (monstera-style)",
-    "prop": "curling vine with a blue bloom"
+    "prop": "curling vine with a blue bloom",
+    "spec_source": "quiz-spec.v4",
+    "art_alt": "The Jungle Romantic character: a cartoon sky teal plant pot with a smiling face and black outline, topped with broad split leaves (monstera-style), with curling vine with a blue bloom beside it.",
+    "card_alt": "Share card for The Jungle Romantic, with the “Your plant type” label and “Top picks” label. The Jungle Romantic character: a cartoon sky teal plant pot with a smiling face and black outline, topped with broad split leaves (monstera-style), with curling vine with a blue bloom beside it. The card reads: “More leaves, more drama, more humidity. Your home is a rainforest in progress.” with three placeholder plant picks and the placeholder address plantidote.example."
   },
   "sun-worshipper": {
     "id": "sun_worshipper",
     "name": "The Sun Worshipper",
     "blurb": "You chase golden hour at the one bright window, and you want a plant that does too.",
-    "character_description": "A sun-flushed figure in a wide-brim hat, standing at a bright indoor window with chin lifted toward the light, a blooming pot on the sill.",
-    "character_alt": "Person in a wide-brim hat at a sunny indoor window, chin lifted to the light, a blooming pot on the sill.",
+    "character_description": "A cartoon lime pot with a smiling face and a black outline, topped with sun-facing daisy-style blooms, rim lifted toward the light. A wide-brim lavender hat sits beside it, ready for golden hour at the one bright window.",
     "palette_hint": "golden yellow, terracotta, sky blue",
     "accent": {
       "name": "Lime",
@@ -48,14 +51,16 @@
       "origin": "brand lime / lime 38% + black 62%"
     },
     "plant": "sun-facing daisy-style blooms",
-    "prop": "wide-brim lavender hat"
+    "prop": "wide-brim lavender hat",
+    "spec_source": "quiz-spec.v4",
+    "art_alt": "The Sun Worshipper character: a cartoon lime plant pot with a smiling face and black outline, topped with sun-facing daisy-style blooms, with wide-brim lavender hat beside it.",
+    "card_alt": "Share card for The Sun Worshipper, with the “Your plant type” label and “Top picks” label. The Sun Worshipper character: a cartoon lime plant pot with a smiling face and black outline, topped with sun-facing daisy-style blooms, with wide-brim lavender hat beside it. The card reads: “You chase golden hour at the one bright window, and you want a plant that does too.” with three placeholder plant picks and the placeholder address plantidote.example."
   },
   "cozy-homebody": {
     "id": "cozy_homebody",
     "name": "The Cozy Homebody",
     "blurb": "Soft light, soft blankets, soft leaves. Hygge, but make it green.",
-    "character_description": "Someone curled into a deep couch with a mug, socks on, a trailing plant framing the lamp-lit corner like a soft curtain.",
-    "character_alt": "Person curled on a couch with a mug in a lamp-lit corner, a trailing plant framing the scene.",
+    "character_description": "A cartoon lavender pot with a smiling face and a black outline, draped in a trailing heart-leaf vine (pothos-style) like a soft curtain. A steaming mug sits beside it: hygge, but make it green.",
     "palette_hint": "oatmeal, blush, soft sage",
     "accent": {
       "name": "Lavender",
@@ -65,14 +70,16 @@
       "origin": "brand lavender / lavender 34% + black 66%"
     },
     "plant": "trailing heart-leaf vine (pothos-style)",
-    "prop": "steaming mug"
+    "prop": "steaming mug",
+    "spec_source": "quiz-spec.v4",
+    "art_alt": "The Cozy Homebody character: a cartoon lavender plant pot with a smiling face and black outline, topped with trailing heart-leaf vine (pothos-style), with steaming mug beside it.",
+    "card_alt": "Share card for The Cozy Homebody, with the “Your plant type” label and “Top picks” label. The Cozy Homebody character: a cartoon lavender plant pot with a smiling face and black outline, topped with trailing heart-leaf vine (pothos-style), with steaming mug beside it. The card reads: “Soft light, soft blankets, soft leaves. Hygge, but make it green.” with three placeholder plant picks and the placeholder address plantidote.example."
   },
   "tiny-curator": {
     "id": "tiny_curator",
     "name": "The Tiny Curator",
     "blurb": "Small space, big taste. Every plant is a little sculpture.",
-    "character_description": "A precise figure standing at a narrow shelf, adjusting one small architectural plant by a centimeter, a single object as its companion.",
-    "character_alt": "Person carefully adjusting a small architectural plant on a narrow shelf beside one decorative object.",
+    "character_description": "A cartoon periwinkle pot with a smiling face and a black outline, topped with a tidy symmetric rosette (haworthia-style) adjusted to the last centimeter. A lime sphere on a plinth sits beside it — one small sculpture, carefully placed.",
     "palette_hint": "charcoal, cream, a single brass accent",
     "accent": {
       "name": "Periwinkle",
@@ -82,14 +89,16 @@
       "origin": "offwhite 42% + blue 58% / brand blue"
     },
     "plant": "tidy symmetric rosette (haworthia-style)",
-    "prop": "lime sphere on a plinth"
+    "prop": "lime sphere on a plinth",
+    "spec_source": "quiz-spec.v4",
+    "art_alt": "The Tiny Curator character: a cartoon periwinkle plant pot with a smiling face and black outline, topped with tidy symmetric rosette (haworthia-style), with lime sphere on a plinth beside it.",
+    "card_alt": "Share card for The Tiny Curator, with the “Your plant type” label and “Top picks” label. The Tiny Curator character: a cartoon periwinkle plant pot with a smiling face and black outline, topped with tidy symmetric rosette (haworthia-style), with lime sphere on a plinth beside it. The card reads: “Small space, big taste. Every plant is a little sculpture.” with three placeholder plant picks and the placeholder address plantidote.example."
   },
   "helicopter-plant-parent": {
     "id": "doting_parent",
     "name": "The Helicopter Plant Parent",
     "blurb": "You'll name it, talk to it, and check on it twice a day. It'll love that.",
-    "character_description": "A kneeling caretaker at plant height, offering a pep talk and a mister, a little handwritten name tag tucked into the pot.",
-    "character_alt": "Person kneeling at plant height with a mister, giving a pep talk to a plant with a handwritten name tag.",
+    "character_description": "A cartoon pink pot with a smiling face and a black outline, topped with a lush leaf mound with lavender blooms and a mister bottle at the ready. It would like a pep talk, a name, and a check-in twice a day.",
     "palette_hint": "leafy green, warm cream, soft coral",
     "accent": {
       "name": "Pink",
@@ -99,6 +108,47 @@
       "origin": "extension hue"
     },
     "plant": "lush leaf mound with lavender blooms",
-    "prop": "mister bottle"
+    "prop": "mister bottle",
+    "spec_source": "quiz-spec.v4",
+    "art_alt": "The Helicopter Plant Parent character: a cartoon pink plant pot with a smiling face and black outline, topped with lush leaf mound with lavender blooms, with mister bottle beside it.",
+    "card_alt": "Share card for The Helicopter Plant Parent, with the “Your plant type” label and “Top picks” label. The Helicopter Plant Parent character: a cartoon pink plant pot with a smiling face and black outline, topped with lush leaf mound with lavender blooms, with mister bottle beside it. The card reads: “You'll name it, talk to it, and check on it twice a day. It'll love that.” with three placeholder plant picks and the placeholder address plantidote.example."
+  },
+  "bloom-chaser": {
+    "id": "bloom_chaser",
+    "name": "The Bloom Chaser",
+    "blurb": "Leaves are nice. Flowers are the plot twist. You want a plant that throws a party.",
+    "character_description": "A cartoon poppy pot with a smiling face and a black outline, topped with two arching spikes of pink blossoms (orchid-style), a few petals like confetti. A tear-off calendar with a circled day sits beside it — bloom day, obviously.",
+    "palette_hint": "rose pink, butter yellow, fresh leaf green",
+    "accent": {
+      "name": "Poppy",
+      "fill": "#F0685A",
+      "dark": "#8A2316",
+      "tint": "#F2BDB2",
+      "origin": "extension hue"
+    },
+    "plant": "two arching spikes of pink blossoms (orchid-style)",
+    "prop": "tear-off calendar with a circled day",
+    "spec_source": "quiz-spec.v4",
+    "art_alt": "The Bloom Chaser character: a cartoon poppy plant pot with a smiling face and black outline, topped with two arching spikes of pink blossoms (orchid-style), with tear-off calendar with a circled day beside it.",
+    "card_alt": "Share card for The Bloom Chaser, with the “Your plant type” label and “Top picks” label. The Bloom Chaser character: a cartoon poppy plant pot with a smiling face and black outline, topped with two arching spikes of pink blossoms (orchid-style), with tear-off calendar with a circled day beside it. The card reads: “Leaves are nice. Flowers are the plot twist. You want a plant that throws a party.” with three placeholder plant picks and the placeholder address plantidote.example."
+  },
+  "plant-nerd": {
+    "id": "plant_nerd",
+    "name": "The Plant Nerd",
+    "blurb": "Moisture meter, propagation jars, strong opinions about soil. You want a plant that's a project.",
+    "character_description": "A cartoon spring green pot with a smiling face and a black outline, topped with a fan of striped oval leaves (calathea-style). A handheld moisture meter is held to one leaf like a stethoscope, because this pot has opinions about soil.",
+    "palette_hint": "lab white, deep teal, amber glass",
+    "accent": {
+      "name": "Spring green",
+      "fill": "#7BCB6A",
+      "dark": "#1E5C27",
+      "tint": "#C3E5B9",
+      "origin": "extension hue"
+    },
+    "plant": "fan of striped oval leaves (calathea-style)",
+    "prop": "handheld moisture meter",
+    "spec_source": "quiz-spec.v4",
+    "art_alt": "The Plant Nerd character: a cartoon spring green plant pot with a smiling face and black outline, topped with fan of striped oval leaves (calathea-style), with handheld moisture meter beside it.",
+    "card_alt": "Share card for The Plant Nerd, with the “Your plant type” label and “Top picks” label. The Plant Nerd character: a cartoon spring green plant pot with a smiling face and black outline, topped with fan of striped oval leaves (calathea-style), with handheld moisture meter beside it. The card reads: “Moisture meter, propagation jars, strong opinions about soil. You want a plant that's a project.” with three placeholder plant picks and the placeholder address plantidote.example."
   }
 }

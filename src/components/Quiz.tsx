@@ -132,7 +132,6 @@ export default function Quiz() {
         {question.answers.map((answer, answerIndex) => (
           <Choice
             key={answer.id}
-            question={question}
             answer={answer}
             pressed={choice === answer.id}
             tabIndex={answerIndex === roving ? 0 : -1}
@@ -168,13 +167,11 @@ export default function Quiz() {
 }
 
 function Choice({
-  question,
   answer,
   pressed,
   tabIndex,
   onChoose,
 }: {
-  question: Question;
   answer: Answer;
   pressed: boolean;
   tabIndex: number;
@@ -191,7 +188,7 @@ function Choice({
       onClick={onChoose}
     >
       <img
-        src={answerImage(question.id, answer.id)}
+        src={answerImage(answer.id)}
         alt={answer.visual.alt}
         width={512}
         height={512}
