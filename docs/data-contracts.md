@@ -9,8 +9,8 @@ Launch data is indoor only. Question text, scoring rules, and plant facts are co
 | `/` | Landing. WebSite JSON-LD. Start link. Link to the plant catalog. |
 | `/quiz/` | One picture-choice question at a time. State stays in the browser. |
 | `/result/[type]/` | One static page per personality type. Personal picks are client-rendered from the `a` query. |
-| `/plants/` | Static catalog. One photo card per plant. CollectionPage / ItemList JSON-LD. |
-| `/plants/[id]/` | Static detail page for each of the 30 plants. |
+| `/plants/` | Static catalog. One photo card per plant record (44). CollectionPage / ItemList JSON-LD. |
+| `/plants/[id]/` | Static detail page for every plant record (44). |
 
 `[type]` is the art slug, not the spec id:
 

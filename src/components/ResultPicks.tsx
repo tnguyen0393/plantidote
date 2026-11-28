@@ -125,7 +125,7 @@ export default function ResultPicks({ typeId, slug }: { typeId: string; slug: st
                         {careLabel(plant.care_level)} care · {plant.light.map(lightLabel).join(", ")} ·{" "}
                         {waterLabel(plant.water_need)} water
                       </p>
-                      {plant.image ? <PhotoCredit image={plant.image} /> : null}
+                      {plant.image ? <PhotoCredit plantId={plant.id} image={plant.image} /> : null}
                     </div>
                   </article>
                 </li>

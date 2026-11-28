@@ -68,6 +68,49 @@ test("partial fixture note states the honest count and does not drop safety", ()
   assert.doesNotMatch(note, /re-answer|ignore your pet/i);
 });
 
+test("challenging plants stay out of quiz results", () => {
+  const challenging = ["gloxinia", "babys-tears", "string-of-pearls"];
+  const permissive = [
+    "a_light_direct",
+    "a_time_all",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_normal",
+    "a_love_smother",
+    "a_wk_market",
+  ];
+  const withKidsAndPets = [
+    "a_light_direct",
+    "a_time_all",
+    "a_travel_never",
+    "a_pets_zoo",
+    "a_kids_yes",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_normal",
+    "a_love_smother",
+    "a_wk_market",
+  ];
+  for (const rel of ["src/data/plants.json", "src/data/catalog.json"]) {
+    const plants = readJson(rel) as PlantRecord[];
+    for (const id of challenging) {
+      const plant = plants.find((item) => item.id === id);
+      assert.ok(plant, `${rel} ${id}`);
+      assert.equal(plant.care_level, "challenging", id);
+    }
+    for (const answers of [permissive, withKidsAndPets]) {
+      const result = score(answers, plants, "production", answerMap, types);
+      for (const id of challenging) {
+        assert.equal(result.plants.includes(id), false, `${rel} ${id}`);
+        assert.equal(result.top_plants.includes(id), false, `${rel} ${id}`);
+      }
+    }
+  }
+});
+
 test("catalog scoring fields match plants.json", () => {
   const plants = readJson("src/data/plants.json");
   const catalog = readJson("src/data/catalog.json");

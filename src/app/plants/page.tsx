@@ -87,7 +87,7 @@ function PlantCard({ plant }: { plant: Plant }) {
             />
           </Link>
           <figcaption>
-            <PhotoCredit image={image} />
+            <PhotoCredit plantId={plant.id} image={image} />
           </figcaption>
         </figure>
         <h2>

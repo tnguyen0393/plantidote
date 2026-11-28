@@ -1,0 +1,310 @@
+{
+  "african-violet": {
+    "original": [
+      1024,
+      768
+    ],
+    "resized": false
+  },
+  "aloe-vera": {
+    "original": [
+      6000,
+      8000
+    ],
+    "resized": true
+  },
+  "areca-palm": {
+    "original": [
+      1712,
+      2304
+    ],
+    "resized": true
+  },
+  "artillery-plant": {
+    "original": [
+      3504,
+      2336
+    ],
+    "resized": true
+  },
+  "baby-rubber-plant": {
+    "original": [
+      5615,
+      3208
+    ],
+    "resized": true
+  },
+  "babys-tears": {
+    "original": [
+      3489,
+      2848
+    ],
+    "resized": true
+  },
+  "boston-fern": {
+    "original": [
+      705,
+      599
+    ],
+    "resized": false
+  },
+  "burros-tail": {
+    "original": [
+      3024,
+      3024
+    ],
+    "resized": true
+  },
+  "button-fern": {
+    "original": [
+      3504,
+      2336
+    ],
+    "resized": true
+  },
+  "cast-iron-plant": {
+    "original": [
+      6000,
+      4000
+    ],
+    "resized": true
+  },
+  "chinese-evergreen": {
+    "original": [
+      1600,
+      1200
+    ],
+    "resized": false
+  },
+  "chinese-money-plant": {
+    "original": [
+      2946,
+      3928
+    ],
+    "resized": true
+  },
+  "christmas-cactus": {
+    "original": [
+      2000,
+      3000
+    ],
+    "resized": true
+  },
+  "emerald-ripple-peperomia": {
+    "original": [
+      4288,
+      2848
+    ],
+    "resized": true
+  },
+  "fiddle-leaf-fig": {
+    "original": [
+      2000,
+      3008
+    ],
+    "resized": true
+  },
+  "florist-kalanchoe": {
+    "original": [
+      1536,
+      2048
+    ],
+    "resized": true
+  },
+  "gloxinia": {
+    "original": [
+      1600,
+      1200
+    ],
+    "resized": false
+  },
+  "haworthia-retusa": {
+    "original": [
+      1280,
+      812
+    ],
+    "resized": false
+  },
+  "haworthiopsis-attenuata": {
+    "original": [
+      3864,
+      5152
+    ],
+    "resized": true
+  },
+  "heartleaf-philodendron": {
+    "original": [
+      4000,
+      3000
+    ],
+    "resized": true
+  },
+  "holly-fern": {
+    "original": [
+      1800,
+      1173
+    ],
+    "resized": true
+  },
+  "jade-plant": {
+    "original": [
+      3120,
+      4160
+    ],
+    "resized": true
+  },
+  "lady-palm": {
+    "original": [
+      684,
+      1023
+    ],
+    "resized": false
+  },
+  "money-tree": {
+    "original": [
+      2204,
+      3920
+    ],
+    "resized": true
+  },
+  "monstera": {
+    "original": [
+      3072,
+      2304
+    ],
+    "resized": true
+  },
+  "panda-plant": {
+    "original": [
+      3264,
+      2448
+    ],
+    "resized": true
+  },
+  "parlor-palm": {
+    "original": [
+      4080,
+      3060
+    ],
+    "resized": true
+  },
+  "peace-lily": {
+    "original": [
+      2560,
+      1536
+    ],
+    "resized": true
+  },
+  "peacock-plant": {
+    "original": [
+      1536,
+      2048
+    ],
+    "resized": true
+  },
+  "pearl-plant": {
+    "original": [
+      1436,
+      2349
+    ],
+    "resized": true
+  },
+  "ponytail-palm": {
+    "original": [
+      2176,
+      2809
+    ],
+    "resized": true
+  },
+  "pothos": {
+    "original": [
+      3000,
+      4000
+    ],
+    "resized": true
+  },
+  "prayer-plant": {
+    "original": [
+      3504,
+      2336
+    ],
+    "resized": true
+  },
+  "purple-passion-vine": {
+    "original": [
+      1024,
+      768
+    ],
+    "resized": false
+  },
+  "red-edged-peperomia": {
+    "original": [
+      4000,
+      3000
+    ],
+    "resized": true
+  },
+  "snake-plant": {
+    "original": [
+      1536,
+      2048
+    ],
+    "resized": true
+  },
+  "spider-plant": {
+    "original": [
+      963,
+      1280
+    ],
+    "resized": false
+  },
+  "staghorn-fern": {
+    "original": [
+      4608,
+      3072
+    ],
+    "resized": true
+  },
+  "string-of-buttons": {
+    "original": [
+      2147,
+      2148
+    ],
+    "resized": true
+  },
+  "string-of-pearls": {
+    "original": [
+      2592,
+      3456
+    ],
+    "resized": true
+  },
+  "watermelon-peperomia": {
+    "original": [
+      5070,
+      3380
+    ],
+    "resized": true
+  },
+  "zebra-haworthia": {
+    "original": [
+      4183,
+      3064
+    ],
+    "resized": true
+  },
+  "zebra-plant": {
+    "original": [
+      3920,
+      2204
+    ],
+    "resized": true
+  },
+  "zz-plant": {
+    "original": [
+      2112,
+      2816
+    ],
+    "resized": true
+  }
+}
