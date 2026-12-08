@@ -327,5 +327,47 @@
       2816
     ],
     "resized": true
+  },
+  "graptopetalum-paraguayense": {
+    "original": [
+      4961,
+      3735
+    ],
+    "resized": true
+  },
+  "ceropegia-woodii": {
+    "original": [
+      4199,
+      6298
+    ],
+    "resized": true
+  },
+  "gerbera-jamesonii": {
+    "original": [
+      4160,
+      3120
+    ],
+    "resized": true
+  },
+  "stephanotis-floribunda": {
+    "original": [
+      1000,
+      667
+    ],
+    "resized": false
+  },
+  "kohleria-lindeniana": {
+    "original": [
+      4320,
+      3240
+    ],
+    "resized": true
+  },
+  "episcia-reptans": {
+    "original": [
+      4608,
+      3072
+    ],
+    "resized": true
   }
 }

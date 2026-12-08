@@ -56,6 +56,11 @@ test("resized is added once, and skipped when the record already says so", () =>
     "hoya-carnosa",
     "cissus-rhombifolia",
     "exacum-affine",
+    "graptopetalum-paraguayense",
+    "ceropegia-woodii",
+    "gerbera-jamesonii",
+    "kohleria-lindeniana",
+    "episcia-reptans",
   ]);
   for (const plant of plants) {
     const image = plant.images[0];

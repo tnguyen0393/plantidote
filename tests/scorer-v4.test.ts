@@ -117,7 +117,7 @@ test("runtime questions and types are the v4 spec files", () => {
 
 test("v4 counts the collector tag and the live catalog still matches v3.1 hard filters", () => {
   const live = readJson("src/data/plants.json") as PlantRecordV4[];
-  assert.equal(live.length, 47);
+  assert.equal(live.length, 53);
   const tagged = live.filter((plant) => plant.personality_tags?.includes("collector"));
   assert.ok(tagged.length > 0);
   const sample = tagged[0];

@@ -174,7 +174,7 @@ class ProductionCatalogInvariants(unittest.TestCase):
             self.assertIn("care_level", reasons)
 
     def test_sample_and_full_combos(self):
-        self.assertEqual(len(PLANTS), 47)
+        self.assertEqual(len(PLANTS), 53)
         lists = [[a["id"] for a in q["answers"]] for q in QUESTIONS]
         # Full enumeration: eligibility + unlock-hint invariants. Soft-score
         # formula is unchanged, so ranking buckets are not re-derived here.

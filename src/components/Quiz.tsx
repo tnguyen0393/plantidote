@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import questions from "@/data/questions.json";
+import { canonicalResultUrl } from "@/lib/resolve-v41";
 import { score, type AnswerRecord, type TypeRecordV4 } from "@/lib/scorer-v4";
 import { answerImage, slugForType } from "@/lib/site";
 import types from "@/data/types.json";
@@ -79,7 +80,7 @@ export default function Quiz() {
       types as TypeRecordV4[],
     );
     const slug = slugForType(result.result_type);
-    router.push(`/result/${slug}/?a=${ids.join(",")}`);
+    router.push(canonicalResultUrl(slug, ids, 0));
   }
 
   function goNext() {

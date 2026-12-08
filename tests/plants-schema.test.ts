@@ -28,8 +28,8 @@ test("catalog tags stay inside plant-schema v2.2", () => {
   assert.ok(tags.includes("collector"));
   assert.ok(v21.$defs.personality_tag.enum.includes("collector"));
   assert.equal(previous.$defs.personality_tag.enum.includes("collector"), false);
-  assert.equal(plants.length, 47);
-  assert.equal(new Set(plants.map((plant) => plant.id)).size, 47);
+  assert.equal(plants.length, 53);
+  assert.equal(new Set(plants.map((plant) => plant.id)).size, 53);
   for (const plant of plants) {
     assert.ok(schema.$defs.care_level.enum.includes(plant.care_level), plant.id);
     for (const tag of plant.personality_tags) {

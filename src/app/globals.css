@@ -132,6 +132,25 @@ main { padding-bottom: 2rem; }
   border-color: var(--ink);
 }
 
+/* Lower emphasis than the solid button. Ink on the page background stays AA. Text is not lime or lavender. */
+.btn.btn-soft {
+  background: transparent;
+  color: #000000;
+  border-color: #000000;
+  font-weight: 600;
+}
+
+.btn.btn-soft:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 3px;
+}
+
+.retake-help {
+  flex-basis: 100%;
+  margin: 0;
+  color: #000000;
+}
+
 .btn:disabled {
   cursor: not-allowed;
   border-style: dashed;

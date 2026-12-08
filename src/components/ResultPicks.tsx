@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import catalog from "@/data/catalog.json";
+import penaltyTable from "@/data/penalty/b5h-53.json";
 import questions from "@/data/questions.json";
 import types from "@/data/types.json";
+import { PICKS_UPDATED_NOTE, RETAKE_BUTTON_LABEL, RETAKE_BUTTON_SOFT_LABEL, RETAKE_SOFT_HELP } from "@/lib/quiz-copy";
 import { fallbackNote } from "@/lib/fallback-copy";
-import { score, type AnswerRecord, type PlantRecordV4, type TypeRecordV4 } from "@/lib/scorer-v4";
+import { canonicalResultUrl, parseResultUrl, resolveResultUrl } from "@/lib/resolve-v41";
+import { type AnswerRecord, type PlantRecordV4, type TypeRecordV4 } from "@/lib/scorer-v4";
+import { R_MAX, type PenaltyTable } from "@/lib/scorer-v41";
 import { slugForType } from "@/lib/site";
 import { lightLabel, waterLabel } from "@/lib/format";
 import { safetyLabel } from "@/lib/safety-label";
@@ -24,7 +28,6 @@ const answerById: Record<string, AnswerRecord> = {};
 for (const question of questions) {
   for (const answer of question.answers) answerById[answer.id] = answer as AnswerRecord;
 }
-const questionOrder = questions.map((question) => new Set(question.answers.map((answer) => answer.id)));
 
 type ShownPick = CatalogPlant & {
   care_level: string;
@@ -33,53 +36,27 @@ type ShownPick = CatalogPlant & {
   care_copy: string;
 };
 
-type State =
-  | { kind: "empty" }
-  | { kind: "invalid" }
-  | { kind: "redirect"; href: string }
-  | {
-      kind: "ready";
-      picks: ShownPick[];
-      note: string | null;
-      tip: string | null;
-      status: string;
-      names: string[];
-    };
+type Ready = {
+  kind: "ready";
+  search: string;
+  picks: ShownPick[];
+  note: string | null;
+  tip: string | null;
+  status: string;
+  names: string[];
+  legacyRescored: boolean;
+  retakeHref: string;
+  retakeSoft: boolean;
+};
+
+type State = { kind: "empty" } | { kind: "invalid" } | { kind: "redirect"; href: string } | { kind: "scoring" } | Ready;
 
 function subscribe(onStoreChange: () => void) {
   window.addEventListener("popstate", onStoreChange);
   return () => window.removeEventListener("popstate", onStoreChange);
 }
 
-function readResult(search: string, typeId: string, familyById: Record<string, string>): State {
-  const raw = new URLSearchParams(search).get("a");
-  if (!raw) return { kind: "empty" };
-  const ids = raw.split(",").filter(Boolean);
-  if (ids.length !== questions.length || ids.some((id, index) => !questionOrder[index]?.has(id))) {
-    return { kind: "invalid" };
-  }
-  const plants = catalog.map((plant) => ({
-    ...plant,
-    family: familyById[plant.id],
-  })) as PlantRecordV4[];
-  const result = score(ids, plants, "production", answerById, types as TypeRecordV4[]);
-  if (result.result_type !== typeId) {
-    return { kind: "redirect", href: `/result/${slugForType(result.result_type)}/?a=${ids.join(",")}` };
-  }
-  const picks = result.picks.flatMap((pick) => {
-    const plant = byId.get(pick.id);
-    if (!plant) return [];
-    return [{ ...plant, ...pick }];
-  });
-  return {
-    kind: "ready",
-    picks,
-    note: fallbackNote(result),
-    tip: result.long_absence_tip_message,
-    status: result.status,
-    names: picks.slice(0, 3).map((plant) => plant.common_name),
-  };
-}
+const penalty = penaltyTable as PenaltyTable;
 
 export default function ResultPicks({
   typeId,
@@ -92,18 +69,63 @@ export default function ResultPicks({
 }) {
   const router = useRouter();
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => "");
-  const state = useMemo(() => readResult(search, typeId, familyById), [search, typeId, familyById]);
-  const type = types.find((item) => item.id === typeId && item.live !== false);
+  const parsed = useMemo(() => parseResultUrl(search, questions), [search]);
+  const [ready, setReady] = useState<Ready | null>(null);
 
   useEffect(() => {
-    if (state.kind === "redirect") router.replace(state.href);
-  }, [router, state]);
+    if (parsed.kind !== "ok") return;
+    let cancel = false;
+    resolveResultUrl(search, {
+      plants: catalog.map((plant) => ({ ...plant, family: familyById[plant.id] })) as PlantRecordV4[],
+      questions,
+      types: types as TypeRecordV4[],
+      answerMap: answerById,
+      penalty,
+    }).then((resolved) => {
+      if (cancel || resolved.kind !== "ok") return;
+      const result = resolved.result;
+      if (result.result_type !== typeId) {
+        router.replace(`/result/${slugForType(result.result_type)}/${search}`);
+        return;
+      }
+      const picks = result.picks.flatMap((pick) => {
+        const plant = byId.get(pick.id);
+        if (!plant) return [];
+        return [{ ...plant, ...pick }];
+      });
+      setReady({
+        kind: "ready",
+        search,
+        picks,
+        note: fallbackNote(result),
+        tip: result.long_absence_tip_message,
+        status: result.status,
+        names: picks.slice(0, 3).map((plant) => plant.common_name),
+        legacyRescored: resolved.legacy_rescored,
+        retakeHref: canonicalResultUrl(slug, resolved.a, Math.min(resolved.r + 1, R_MAX)),
+        retakeSoft: !result.next_retake_has_new,
+      });
+    });
+    return () => {
+      cancel = true;
+    };
+  }, [familyById, parsed, router, search, slug, typeId]);
 
+  const type = types.find((item) => item.id === typeId && item.live !== false);
   if (!type) return null;
+
+  const state: State =
+    parsed.kind === "empty"
+      ? { kind: "empty" }
+      : parsed.kind === "invalid"
+        ? { kind: "invalid" }
+        : ready?.search === search
+          ? ready
+          : { kind: "scoring" };
 
   return (
     <section className="picks" aria-label="Plant picks">
-      {state.kind === "redirect" ? <p>Opening your result…</p> : null}
+      {state.kind === "scoring" ? <p>Finding plants…</p> : null}
       {state.kind === "empty" ? (
         <p>
           <Link href="/quiz/">Start the quiz</Link> to see plant picks.
@@ -116,6 +138,11 @@ export default function ResultPicks({
       ) : null}
       {state.kind === "ready" ? (
         <>
+          {state.legacyRescored ? (
+            <p className="callout" data-notice="picks-updated">
+              {PICKS_UPDATED_NOTE}
+            </p>
+          ) : null}
           {state.tip ? <p className="callout">{state.tip}</p> : null}
           {state.note ? <p className="tough">{state.note}</p> : null}
           <h2 id="picks-heading">{state.status === "ok" ? "Top picks" : "Plants that fit"}</h2>
@@ -157,6 +184,20 @@ export default function ResultPicks({
               ))}
             </ol>
           ) : null}
+          <div className="quiz-actions">
+            <a
+              className={state.retakeSoft ? "btn btn-soft" : "btn"}
+              href={state.retakeHref}
+              aria-describedby={state.retakeSoft ? "retake-help" : undefined}
+            >
+              {state.retakeSoft ? RETAKE_BUTTON_SOFT_LABEL : RETAKE_BUTTON_LABEL}
+            </a>
+            {state.retakeSoft ? (
+              <p id="retake-help" className="retake-help">
+                {RETAKE_SOFT_HELP}
+              </p>
+            ) : null}
+          </div>
           <Disclosure />
           <AffiliateLink />
           <ShareCards slug={slug} name={type.name} blurb={type.blurb} picks={state.names} />

@@ -1,0 +1,1279 @@
+{
+ "spec_version": "4.1",
+ "catalog_version": "b5h-53",
+ "catalog_sha256": "db6121ceb216793fb69c10f9eb1dc39995aaa0fc2c813bb4c53ae4f0340ed857",
+ "penalty_sha256": "80e6090c18532c3510b5f93889a924b0e8aebffe8568a1a1117322c3c912d450",
+ "seed_test_vectors": [
+  {
+   "a": "a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket",
+   "r": 1,
+   "plant_id": "spider-plant",
+   "message": "plantidote|v4.1|a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket|1|spider-plant",
+   "sha256_hex": "e821bdd3afde7b1e6a4448a65a50bc5ce4ac9fc3a113bd673727b08d95f6f4f4"
+  },
+  {
+   "a": "a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket",
+   "r": 2,
+   "plant_id": "spider-plant",
+   "message": "plantidote|v4.1|a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket|2|spider-plant",
+   "sha256_hex": "a3c10eae0e0d69d117010dd3033c9f6a7cacf444647b3daebc131f26280e7413"
+  },
+  {
+   "a": "a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket",
+   "r": 1,
+   "plant_id": "haworthia-retusa",
+   "message": "plantidote|v4.1|a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket|1|haworthia-retusa",
+   "sha256_hex": "2749ac02e4c93257769c0fd66a6e53944aa0a0dd1ace23e5d5f0bc9e11fbe8ce"
+  },
+  {
+   "message": "plantidote|v4.1",
+   "sha256_hex": "86c97c0e8bf0072b4ad194749e17d41f43d55eb19f00fb6b7afc4d429cdae3df"
+  }
+ ],
+ "penalty_formula_test_vectors": [
+  {
+   "count": 1204912,
+   "max_count": 1204912,
+   "penalty_milli": 2000
+  },
+  {
+   "count": 602456,
+   "max_count": 1204912,
+   "penalty_milli": 1000
+  },
+  {
+   "count": 1,
+   "max_count": 1204912,
+   "penalty_milli": 0
+  },
+  {
+   "count": 301228,
+   "max_count": 1204912,
+   "penalty_milli": 500
+  },
+  {
+   "count": 0,
+   "max_count": 1204912,
+   "penalty_milli": 0
+  },
+  {
+   "count": 903684,
+   "max_count": 1204912,
+   "penalty_milli": 1500
+  }
+ ],
+ "cases": [
+  {
+   "id": "G1_choice_room_r0",
+   "description": "Bright, cozy, no pets/kids room with many safe plants; take r=0.",
+   "answers": [
+    "a_light_bright",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_desk",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket&v=4.1&c=b5h-53",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "zebra-haworthia",
+     "string-of-buttons",
+     "haworthiopsis-attenuata",
+     "snake-plant",
+     "zz-plant"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "zebra-haworthia": 10250,
+     "string-of-buttons": 9926,
+     "haworthiopsis-attenuata": 9000,
+     "snake-plant": 8915,
+     "zz-plant": 7924
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 4,
+    "legacy_rescored": false,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G2_choice_room_r1",
+   "description": "Bright, cozy, no pets/kids room with many safe plants; take r=1.",
+   "answers": [
+    "a_light_bright",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_desk",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket&v=4.1&c=b5h-53&r=1",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "zebra-haworthia",
+     "red-edged-peperomia",
+     "emerald-ripple-peperomia",
+     "graptopetalum-paraguayense",
+     "ceropegia-woodii"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "zebra-haworthia": 10250,
+     "red-edged-peperomia": 7697,
+     "emerald-ripple-peperomia": 7536,
+     "graptopetalum-paraguayense": 7466,
+     "ceropegia-woodii": 7391
+    },
+    "retake_new_count": 4,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 1,
+    "legacy_rescored": false,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 1
+   }
+  },
+  {
+   "id": "G3_choice_room_r2",
+   "description": "Bright, cozy, no pets/kids room with many safe plants; take r=2.",
+   "answers": [
+    "a_light_bright",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_desk",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket&v=4.1&c=b5h-53&r=2",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "zebra-haworthia",
+     "baby-rubber-plant",
+     "string-of-buttons",
+     "haworthiopsis-attenuata",
+     "snake-plant"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "zebra-haworthia": 10250,
+     "baby-rubber-plant": 7254,
+     "string-of-buttons": 9926,
+     "haworthiopsis-attenuata": 9000,
+     "snake-plant": 8915
+    },
+    "retake_new_count": 1,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": false,
+    "next_retake_new_count": 0,
+    "legacy_rescored": false,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 2
+   }
+  },
+  {
+   "id": "G4_legacy_no_v",
+   "description": "Share URL without v: re-scored by v4.1 at r=0 on the current catalog b5h-53; legacy_rescored=true (show the 'picks updated' note). Same picks as G1.",
+   "answers": [
+    "a_light_bright",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_desk",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "zebra-haworthia",
+     "string-of-buttons",
+     "haworthiopsis-attenuata",
+     "snake-plant",
+     "zz-plant"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "zebra-haworthia": 10250,
+     "string-of-buttons": 9926,
+     "haworthiopsis-attenuata": 9000,
+     "snake-plant": 8915,
+     "zz-plant": 7924
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 4,
+    "legacy_rescored": true,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G5_legacy_stray_r",
+   "description": "No v but r=2: r (and c) are ignored; v4.1 r=0 on b5h-53; legacy_rescored=true; notice no_v_r_ignored.",
+   "answers": [
+    "a_light_bright",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_desk",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket&r=2",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "zebra-haworthia",
+     "string-of-buttons",
+     "haworthiopsis-attenuata",
+     "snake-plant",
+     "zz-plant"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "zebra-haworthia": 10250,
+     "string-of-buttons": 9926,
+     "haworthiopsis-attenuata": 9000,
+     "snake-plant": 8915,
+     "zz-plant": 7924
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 4,
+    "legacy_rescored": true,
+    "url_notices": [
+     "no_v_r_ignored"
+    ]
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G6_strict_room_r0",
+   "description": "Low light, nomad, cats+dogs, kids, shoebox: <=5 safe plants; r=0.",
+   "answers": [
+    "a_light_cave",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_nomad",
+    "a_pets_zoo",
+    "a_kids_yes",
+    "a_place_desk",
+    "a_space_shoebox",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/tiny-curator/?a=a_light_cave,a_time_some,a_exp_some,a_travel_nomad,a_pets_zoo,a_kids_yes,a_place_desk,a_space_shoebox,a_air_normal,a_love_curate,a_wk_blanket&v=4.1&c=b5h-53",
+   "expected": {
+    "result_type": "tiny_curator",
+    "status": "tough_room_partial",
+    "eligible_count": 1,
+    "plants": [
+     "haworthiopsis-attenuata"
+    ],
+    "care_levels": [
+     "easy"
+    ],
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": false,
+    "next_retake_new_count": 0,
+    "legacy_rescored": false,
+    "url_notices": [],
+    "unlock_hints": [
+     {
+      "filter": "travel",
+      "would_unlock": 5,
+      "tip_plain_words": "A self-watering pot would open up 5 plants that already meet your other must-haves."
+     },
+     {
+      "filter": "light",
+      "would_unlock": 1,
+      "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+     }
+    ]
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G7_strict_room_r1",
+   "description": "Low light, nomad, cats+dogs, kids, shoebox: <=5 safe plants; r=1.",
+   "answers": [
+    "a_light_cave",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_nomad",
+    "a_pets_zoo",
+    "a_kids_yes",
+    "a_place_desk",
+    "a_space_shoebox",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/tiny-curator/?a=a_light_cave,a_time_some,a_exp_some,a_travel_nomad,a_pets_zoo,a_kids_yes,a_place_desk,a_space_shoebox,a_air_normal,a_love_curate,a_wk_blanket&v=4.1&c=b5h-53&r=1",
+   "expected": {
+    "result_type": "tiny_curator",
+    "status": "tough_room_partial",
+    "eligible_count": 1,
+    "plants": [
+     "haworthiopsis-attenuata"
+    ],
+    "care_levels": [
+     "easy"
+    ],
+    "retake_new_count": 0,
+    "retake_exhausted": true,
+    "bloom_slot": null,
+    "retake_hint": {
+     "reason": "every_safe_plant_shown",
+     "unlock_hints": [
+      {
+       "filter": "travel",
+       "would_unlock": 5,
+       "tip_plain_words": "A self-watering pot would open up 5 plants that already meet your other must-haves."
+      },
+      {
+       "filter": "light",
+       "would_unlock": 1,
+       "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+      }
+     ]
+    },
+    "next_retake_has_new": false,
+    "next_retake_new_count": 0,
+    "legacy_rescored": false,
+    "url_notices": [],
+    "unlock_hints": [
+     {
+      "filter": "travel",
+      "would_unlock": 5,
+      "tip_plain_words": "A self-watering pot would open up 5 plants that already meet your other must-haves."
+     },
+     {
+      "filter": "light",
+      "would_unlock": 1,
+      "tip_plain_words": "A grow light or a brighter spot would open up 1 plant that already meets your other must-haves."
+     }
+    ]
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 1
+   }
+  },
+  {
+   "id": "G8_pets_kids_r0",
+   "description": "Cats+dogs and kids, more than 7 safe plants; r=0. Every pick is non-toxic to cats, dogs and humans (sourced or not, never fail_closed_default).",
+   "answers": [
+    "a_light_cave",
+    "a_time_none",
+    "a_exp_new",
+    "a_travel_never",
+    "a_pets_zoo",
+    "a_kids_yes",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_dry",
+    "a_love_smother",
+    "a_wk_blanket"
+   ],
+   "url": "/result/helicopter-plant-parent/?a=a_light_cave,a_time_none,a_exp_new,a_travel_never,a_pets_zoo,a_kids_yes,a_place_sill,a_space_loft,a_air_dry,a_love_smother,a_wk_blanket&v=4.1&c=b5h-53",
+   "expected": {
+    "result_type": "doting_parent",
+    "status": "ok",
+    "eligible_count": 9,
+    "plants": [
+     "lady-palm",
+     "african-violet",
+     "parlor-palm",
+     "baby-rubber-plant",
+     "cast-iron-plant"
+    ],
+    "care_levels": [
+     "easy",
+     "moderate",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "lady-palm": 8616,
+     "african-violet": 8407,
+     "parlor-palm": 7578,
+     "baby-rubber-plant": 7254,
+     "cast-iron-plant": 6251
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 2,
+    "legacy_rescored": false,
+    "url_notices": [],
+    "safety_display": {
+     "lady-palm": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "african-violet": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "parlor-palm": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "baby-rubber-plant": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "cast-iron-plant": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     }
+    }
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G9_pets_kids_r1",
+   "description": "Cats+dogs and kids, more than 7 safe plants; r=1. Every pick is non-toxic to cats, dogs and humans (sourced or not, never fail_closed_default).",
+   "answers": [
+    "a_light_cave",
+    "a_time_none",
+    "a_exp_new",
+    "a_travel_never",
+    "a_pets_zoo",
+    "a_kids_yes",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_dry",
+    "a_love_smother",
+    "a_wk_blanket"
+   ],
+   "url": "/result/helicopter-plant-parent/?a=a_light_cave,a_time_none,a_exp_new,a_travel_never,a_pets_zoo,a_kids_yes,a_place_sill,a_space_loft,a_air_dry,a_love_smother,a_wk_blanket&v=4.1&c=b5h-53&r=1",
+   "expected": {
+    "result_type": "doting_parent",
+    "status": "ok",
+    "eligible_count": 9,
+    "plants": [
+     "lady-palm",
+     "haworthiopsis-attenuata",
+     "spider-plant",
+     "african-violet",
+     "parlor-palm"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "moderate",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "lady-palm": 8616,
+     "haworthiopsis-attenuata": 6000,
+     "spider-plant": 5847,
+     "african-violet": 8407,
+     "parlor-palm": 7578
+    },
+    "retake_new_count": 2,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": false,
+    "next_retake_new_count": 0,
+    "legacy_rescored": false,
+    "url_notices": [],
+    "safety_display": {
+     "lady-palm": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "haworthiopsis-attenuata": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "spider-plant": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "african-violet": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "parlor-palm": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     }
+    }
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 1
+   }
+  },
+  {
+   "id": "G10_seed_breaks_tie_r1",
+   "description": "r=1 where equal adjusted scores straddle the cut: sha256 seed order (not id order) decides.",
+   "answers": [
+    "a_light_bright",
+    "a_time_none",
+    "a_exp_new",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_loft",
+    "a_air_skip",
+    "a_love_smother",
+    "a_wk_market"
+   ],
+   "url": "/result/sun-worshipper/?a=a_light_bright,a_time_none,a_exp_new,a_travel_never,a_pets_none,a_kids_no,a_place_sill,a_space_loft,a_air_skip,a_love_smother,a_wk_market&v=4.1&c=b5h-53&r=1",
+   "expected": {
+    "result_type": "sun_worshipper",
+    "status": "ok",
+    "eligible_count": 51,
+    "plants": [
+     "panda-plant",
+     "jade-plant",
+     "fiddle-leaf-fig",
+     "pothos",
+     "chinese-evergreen"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "panda-plant": 9942,
+     "jade-plant": 9810,
+     "fiddle-leaf-fig": 6998,
+     "pothos": 6990,
+     "chinese-evergreen": 6989
+    },
+    "retake_new_count": 4,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 4,
+    "legacy_rescored": false,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 1
+   }
+  },
+  {
+   "id": "G11_fail_closed_default_shown",
+   "description": "No kids: a plant whose human safety is fail_closed_default may be picked and must display 'Safety not confirmed' for humans.",
+   "answers": [
+    "a_light_cave",
+    "a_time_none",
+    "a_exp_new",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_shoebox",
+    "a_air_dry",
+    "a_love_smother",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_cave,a_time_none,a_exp_new,a_travel_never,a_pets_none,a_kids_no,a_place_sill,a_space_shoebox,a_air_dry,a_love_smother,a_wk_blanket&v=4.1&c=b5h-53",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 11,
+    "plants": [
+     "spider-plant",
+     "red-edged-peperomia",
+     "emerald-ripple-peperomia",
+     "zebra-haworthia",
+     "haworthiopsis-attenuata"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "spider-plant": 11847,
+     "red-edged-peperomia": 10697,
+     "emerald-ripple-peperomia": 10536,
+     "zebra-haworthia": 10250,
+     "haworthiopsis-attenuata": 9000
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 4,
+    "legacy_rescored": false,
+    "url_notices": [],
+    "safety_display": {
+     "spider-plant": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "red-edged-peperomia": {
+      "humans": "Safety not confirmed",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "emerald-ripple-peperomia": {
+      "humans": "Safety not confirmed",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "zebra-haworthia": {
+      "humans": "Safety not confirmed",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "haworthiopsis-attenuata": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     }
+    }
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G12_fail_closed_default_excluded",
+   "description": "Same answers but kids visit: every fail_closed_default human-safety plant is excluded (treated as toxic).",
+   "answers": [
+    "a_light_cave",
+    "a_time_none",
+    "a_exp_new",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_visit",
+    "a_place_sill",
+    "a_space_shoebox",
+    "a_air_dry",
+    "a_love_smother",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_cave,a_time_none,a_exp_new,a_travel_never,a_pets_none,a_kids_visit,a_place_sill,a_space_shoebox,a_air_dry,a_love_smother,a_wk_blanket&v=4.1&c=b5h-53",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 7,
+    "plants": [
+     "spider-plant",
+     "baby-rubber-plant",
+     "haworthiopsis-attenuata",
+     "prayer-plant",
+     "holly-fern"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "moderate"
+    ],
+    "adjusted_milli": {
+     "spider-plant": 11847,
+     "baby-rubber-plant": 10254,
+     "haworthiopsis-attenuata": 9000,
+     "prayer-plant": 8947,
+     "holly-fern": 8745
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": false,
+    "next_retake_new_count": 0,
+    "legacy_rescored": false,
+    "url_notices": [],
+    "safety_display": {
+     "spider-plant": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "baby-rubber-plant": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "haworthiopsis-attenuata": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     },
+     "prayer-plant": {
+      "humans": "non_toxic",
+      "cats": "Safety not confirmed",
+      "dogs": "Safety not confirmed"
+     },
+     "holly-fern": {
+      "humans": "non_toxic",
+      "cats": "non_toxic",
+      "dogs": "non_toxic"
+     }
+    }
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G13_exactly_five_r1",
+   "description": "Exactly 5 safe plants: r=1 returns the same five with retake_exhausted.",
+   "answers": [
+    "a_light_cave",
+    "a_time_none",
+    "a_exp_new",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_shoebox",
+    "a_air_dry",
+    "a_love_smother",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_cave,a_time_none,a_exp_new,a_travel_weekends,a_pets_none,a_kids_no,a_place_sill,a_space_shoebox,a_air_dry,a_love_smother,a_wk_blanket&v=4.1&c=b5h-53&r=1",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 5,
+    "plants": [
+     "zebra-haworthia",
+     "emerald-ripple-peperomia",
+     "baby-rubber-plant",
+     "haworthiopsis-attenuata",
+     "red-edged-peperomia"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "retake_new_count": 0,
+    "retake_exhausted": true,
+    "bloom_slot": null,
+    "retake_hint": {
+     "reason": "every_safe_plant_shown",
+     "unlock_hints": [
+      {
+       "filter": "light",
+       "would_unlock": 7,
+       "tip_plain_words": "A grow light or a brighter spot would open up 7 plants that already meet your other must-haves."
+      },
+      {
+       "filter": "travel",
+       "would_unlock": 6,
+       "tip_plain_words": "A self-watering pot would open up 6 plants that already meet your other must-haves."
+      }
+     ]
+    },
+    "next_retake_has_new": false,
+    "next_retake_new_count": 0,
+    "legacy_rescored": false,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 1
+   }
+  },
+  {
+   "id": "G14_bloom_inactive_routes",
+   "description": "Bloom-heavy answers: Bloom Chaser is inactive in v4.1, weights route to Sun Worshipper.",
+   "answers": [
+    "a_light_direct",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_show",
+    "a_wk_market"
+   ],
+   "url": "/result/sun-worshipper/?a=a_light_direct,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_sill,a_space_cozy,a_air_normal,a_love_show,a_wk_market&v=4.1&c=b5h-53",
+   "expected": {
+    "result_type": "sun_worshipper",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "panda-plant",
+     "string-of-buttons",
+     "aloe-vera",
+     "ceropegia-woodii",
+     "zz-plant"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "panda-plant": 9942,
+     "string-of-buttons": 9926,
+     "aloe-vera": 9916,
+     "ceropegia-woodii": 5391,
+     "zz-plant": 4924
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 3,
+    "legacy_rescored": false,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G15_c_not_current",
+   "description": "v=4.1 with c=old-catalog (not current): re-scored on the current catalog b5h-53; legacy_rescored=true; notice c_not_current_used_current.",
+   "answers": [
+    "a_light_bright",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_desk",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket&v=4.1&c=old-catalog",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "zebra-haworthia",
+     "string-of-buttons",
+     "haworthiopsis-attenuata",
+     "snake-plant",
+     "zz-plant"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "zebra-haworthia": 10250,
+     "string-of-buttons": 9926,
+     "haworthiopsis-attenuata": 9000,
+     "snake-plant": 8915,
+     "zz-plant": 7924
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 4,
+    "legacy_rescored": true,
+    "url_notices": [
+     "c_not_current_used_current"
+    ]
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G16_r_over_cap_clamped",
+   "description": "r=100: clamped to 99 (notice r_clamped_to_99). At the cap next_retake_has_new=false.",
+   "answers": [
+    "a_light_bright",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_desk",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket&v=4.1&c=b5h-53&r=100",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "zebra-haworthia",
+     "zz-plant",
+     "red-edged-peperomia",
+     "emerald-ripple-peperomia",
+     "graptopetalum-paraguayense"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "zebra-haworthia": 10250,
+     "zz-plant": 7924,
+     "red-edged-peperomia": 7697,
+     "emerald-ripple-peperomia": 7536,
+     "graptopetalum-paraguayense": 7466
+    },
+    "retake_new_count": 0,
+    "retake_exhausted": true,
+    "bloom_slot": null,
+    "retake_hint": {
+     "reason": "no_unseen_plant_within_band",
+     "unlock_hints": [
+      {
+       "filter": "travel",
+       "would_unlock": 22,
+       "tip_plain_words": "A self-watering pot would open up 22 plants that already meet your other must-haves."
+      },
+      {
+       "filter": "space",
+       "would_unlock": 5,
+       "tip_plain_words": "A bit more room would open up 5 plants that already meet your other must-haves."
+      }
+     ]
+    },
+    "next_retake_has_new": false,
+    "next_retake_new_count": 0,
+    "legacy_rescored": false,
+    "url_notices": [
+     "r_clamped_to_99"
+    ]
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 99
+   }
+  },
+  {
+   "id": "G17_r_malformed",
+   "description": "r=01 (leading zero): malformed, treated as 0 (notice bad_r_used_0).",
+   "answers": [
+    "a_light_bright",
+    "a_time_some",
+    "a_exp_some",
+    "a_travel_weekends",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_desk",
+    "a_space_cozy",
+    "a_air_normal",
+    "a_love_curate",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_bright,a_time_some,a_exp_some,a_travel_weekends,a_pets_none,a_kids_no,a_place_desk,a_space_cozy,a_air_normal,a_love_curate,a_wk_blanket&v=4.1&c=b5h-53&r=01",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 19,
+    "plants": [
+     "zebra-haworthia",
+     "string-of-buttons",
+     "haworthiopsis-attenuata",
+     "snake-plant",
+     "zz-plant"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "zebra-haworthia": 10250,
+     "string-of-buttons": 9926,
+     "haworthiopsis-attenuata": 9000,
+     "snake-plant": 8915,
+     "zz-plant": 7924
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 4,
+    "legacy_rescored": false,
+    "url_notices": [
+     "bad_r_used_0"
+    ]
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G18_retake_button_active_r0",
+   "description": "Choice room at r=0 where one fresh retake exists: next_retake_has_new=true (button active).",
+   "answers": [
+    "a_light_cave",
+    "a_time_none",
+    "a_exp_new",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_shoebox",
+    "a_air_dry",
+    "a_love_smother",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_cave,a_time_none,a_exp_new,a_travel_never,a_pets_none,a_kids_no,a_place_sill,a_space_shoebox,a_air_dry,a_love_smother,a_wk_blanket&v=4.1&c=b5h-53",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 11,
+    "plants": [
+     "spider-plant",
+     "red-edged-peperomia",
+     "emerald-ripple-peperomia",
+     "zebra-haworthia",
+     "haworthiopsis-attenuata"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "easy"
+    ],
+    "adjusted_milli": {
+     "spider-plant": 11847,
+     "red-edged-peperomia": 10697,
+     "emerald-ripple-peperomia": 10536,
+     "zebra-haworthia": 10250,
+     "haworthiopsis-attenuata": 9000
+    },
+    "retake_new_count": null,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": true,
+    "next_retake_new_count": 4,
+    "legacy_rescored": false,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 0
+   }
+  },
+  {
+   "id": "G19_retake_button_softened_r1",
+   "description": "Same room at r=1: take 2 would add nothing new, next_retake_has_new=false (button softened).",
+   "answers": [
+    "a_light_cave",
+    "a_time_none",
+    "a_exp_new",
+    "a_travel_never",
+    "a_pets_none",
+    "a_kids_no",
+    "a_place_sill",
+    "a_space_shoebox",
+    "a_air_dry",
+    "a_love_smother",
+    "a_wk_blanket"
+   ],
+   "url": "/result/cozy-homebody/?a=a_light_cave,a_time_none,a_exp_new,a_travel_never,a_pets_none,a_kids_no,a_place_sill,a_space_shoebox,a_air_dry,a_love_smother,a_wk_blanket&v=4.1&c=b5h-53&r=1",
+   "expected": {
+    "result_type": "cozy_homebody",
+    "status": "ok",
+    "eligible_count": 11,
+    "plants": [
+     "spider-plant",
+     "baby-rubber-plant",
+     "chinese-evergreen",
+     "prayer-plant",
+     "holly-fern"
+    ],
+    "care_levels": [
+     "easy",
+     "easy",
+     "easy",
+     "easy",
+     "moderate"
+    ],
+    "adjusted_milli": {
+     "spider-plant": 11847,
+     "baby-rubber-plant": 10254,
+     "chinese-evergreen": 8989,
+     "prayer-plant": 8947,
+     "holly-fern": 8745
+    },
+    "retake_new_count": 4,
+    "retake_exhausted": false,
+    "bloom_slot": null,
+    "next_retake_has_new": false,
+    "next_retake_new_count": 0,
+    "legacy_rescored": false,
+    "url_notices": []
+   },
+   "resolves_to": {
+    "scorer": "v4.1",
+    "catalog_version": "b5h-53",
+    "r": 1
+   }
+  }
+ ]
+}
