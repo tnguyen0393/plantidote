@@ -311,7 +311,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "medium",
-    "humidity": null,
+    "humidity": "average",
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
@@ -981,7 +981,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "medium",
-    "humidity": null,
+    "humidity": "high",
     "personality_tags": [
       "low_maintenance",
       "low_light_tolerant",
@@ -1075,7 +1075,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
-    "humidity": null,
+    "humidity": "low",
     "personality_tags": [
       "low_maintenance",
       "pet_friendly",
@@ -1122,7 +1122,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "medium",
-    "humidity": null,
+    "humidity": "high",
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
@@ -1361,7 +1361,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
-    "humidity": null,
+    "humidity": "high",
     "personality_tags": [
       "low_maintenance",
       "pet_friendly",
@@ -1408,7 +1408,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "medium",
-    "humidity": null,
+    "humidity": "average",
     "personality_tags": [
       "low_maintenance",
       "forgiving_of_neglect",
@@ -1454,7 +1454,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
-    "humidity": null,
+    "humidity": "average",
     "personality_tags": [
       "low_maintenance",
       "trailing",
@@ -1594,7 +1594,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
-    "humidity": null,
+    "humidity": "low",
     "personality_tags": [
       "low_light_tolerant",
       "compact",
@@ -1689,7 +1689,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
-    "humidity": null,
+    "humidity": "high",
     "personality_tags": [
       "flowering",
       "attention_lover",
@@ -1883,7 +1883,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "small",
-    "humidity": null,
+    "humidity": "low",
     "personality_tags": [
       "flowering",
       "low_maintenance",
@@ -1930,7 +1930,7 @@
     },
     "indoor_outdoor": "indoor",
     "space_class": "medium",
-    "humidity": null,
+    "humidity": "low",
     "personality_tags": [
       "sculptural",
       "sun_lover",
@@ -2237,6 +2237,290 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File%3AExacum_affine_4zz.jpg",
       "attribution_text": "Photo by David J. Stang / Wikimedia Commons / CC BY-SA 4.0, resized"
+    }
+  },
+  {
+    "id": "graptopetalum-paraguayense",
+    "common_name": "Ghost plant",
+    "scientific_name": "Graptopetalum paraguayense",
+    "light": [
+      "full_sun",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "California Poison Control System 'Know Your Plants!' Table 2 lists Graptopetalum paraguayense (Mother-of-pearl plant) as nontoxic; it also lists Sedum weinbergii under the same common name, which NCSU gives as the previous name of this species. Single poison-center source for humans. Keep all plants out of reach of very young children.",
+      "basis": "sourced"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "sun_lover",
+      "pet_friendly",
+      "compact",
+      "trailing"
+    ],
+    "mature_size": {
+      "height_in_max": 12
+    },
+    "image": {
+      "src": "/images/plants/graptopetalum-paraguayense/hero.jpg",
+      "alt": "A potted ghost plant (Graptopetalum paraguayense) with several blue-green rosettes on bare stems rising from a terracotta pot topped with small stones.",
+      "width": 1600,
+      "height": 1205,
+      "author": "PlaneManGreen",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AA_graptopetalum_paraguayense,_common_names_%22ghost_plant%22_or_%22mother-of-pearl_plant%22..jpg",
+      "attribution_text": "Photo by PlaneManGreen / Wikimedia Commons / CC0, resized"
+    }
+  },
+  {
+    "id": "ceropegia-woodii",
+    "common_name": "String of hearts",
+    "scientific_name": "Ceropegia woodii",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "easy",
+    "water_need": "low",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "Two exact-species lists name Ceropegia woodii as safe: the California Poison Control System 'Know Your Plants!' (Table 2: Ceropegia woodii - String of hearts, Rosary vine) and the University of California Cooperative Extension safe-plant list (Rosary vine, Ceropegia woodii; archived 2010-01-25). Keep all plants out of reach of very young children.",
+      "basis": "sourced"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": null,
+    "personality_tags": [
+      "low_maintenance",
+      "pet_friendly",
+      "trailing",
+      "flowering"
+    ],
+    "mature_size": {
+      "height_in_max": 36
+    },
+    "image": {
+      "src": "/images/plants/ceropegia-woodii/hero.jpg",
+      "alt": "Thin purple stems hanging down with small heart-shaped, silver-marbled green and purple leaves of a string of hearts (Ceropegia woodii) against a soft grey background.",
+      "width": 1067,
+      "height": 1600,
+      "author": "Agnieszka Kwiecień, Nova",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3ACeropegia_woodii_Ceropegia_Wooda_2024-04-26_01.jpg",
+      "attribution_text": "Photo by Agnieszka Kwiecień, Nova / Wikimedia Commons / CC BY-SA 4.0, resized"
+    }
+  },
+  {
+    "id": "gerbera-jamesonii",
+    "common_name": "Gerbera daisy",
+    "scientific_name": "Gerbera jamesonii",
+    "light": [
+      "full_sun",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "Two exact-species lists name Gerbera jamesonii as safe: the California Poison Control System 'Know Your Plants!' (Table 2: Gerbera jamesonii - African daisy, Gerbera daisy) and the University of California Cooperative Extension safe-plant list (Gerbera jamesonii; Transvaal daisy; archived 2010-01-25). Keep all plants out of reach of very young children.",
+      "basis": "sourced"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": null,
+    "personality_tags": [
+      "sun_lover",
+      "pet_friendly",
+      "compact",
+      "flowering"
+    ],
+    "mature_size": {
+      "height_in_max": 18
+    },
+    "image": {
+      "src": "/images/plants/gerbera-jamesonii/hero.jpg",
+      "alt": "A single orange gerbera daisy (Gerbera jamesonii) with a yellow-green center and dew drops on its petals, surrounded by green leaves.",
+      "width": 1600,
+      "height": 1200,
+      "author": "Adeep309",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AGerbera_jamesonii.jpg",
+      "attribution_text": "Photo by Adeep309 / Wikimedia Commons / CC BY 4.0, resized"
+    }
+  },
+  {
+    "id": "stephanotis-floribunda",
+    "common_name": "Madagascar jasmine",
+    "scientific_name": "Stephanotis floribunda",
+    "light": [
+      "full_sun"
+    ],
+    "care_level": "challenging",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "California Poison Control System 'Know Your Plants!' Table 2 lists Stephanotis floribunda (Bride's flower, Clustered wax flower, Wax flower) as nontoxic. The University of Nebraska-Lincoln Extension houseplant list (031-91) also lists 'Madagascar Jasmine (Stephanotis floribunda) non-toxic'; UNL is corroboration only. Keep all plants out of reach of very young children.",
+      "basis": "sourced"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "large",
+    "humidity": "high",
+    "personality_tags": [
+      "sun_lover",
+      "humidity_lover",
+      "pet_friendly",
+      "flowering",
+      "attention_lover"
+    ],
+    "mature_size": {
+      "height_in_max": null
+    },
+    "image": {
+      "src": "/images/plants/stephanotis-floribunda/hero.jpg",
+      "alt": "A cluster of white, star-shaped, waxy Madagascar jasmine (Stephanotis floribunda) flowers among glossy dark green leaves.",
+      "width": 1000,
+      "height": 667,
+      "author": "David J. Stang",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AStephanotis_floribunda_18zz.jpg",
+      "attribution_text": "Photo by David J. Stang / Wikimedia Commons / CC BY-SA 4.0"
+    }
+  },
+  {
+    "id": "kohleria-lindeniana",
+    "common_name": "Tree gloxinia",
+    "scientific_name": "Gloxinella lindeniana",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "moderate",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "California Poison Control System 'Know Your Plants!' Table 2 lists Kohleria lindeniana (Kohleria) as nontoxic; Kohleria lindeniana is the previous name of Gloxinella lindeniana per NCSU. Single poison-center source for humans. Keep all plants out of reach of very young children.",
+      "basis": "sourced"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "medium",
+    "humidity": "high",
+    "personality_tags": [
+      "humidity_lover",
+      "pet_friendly",
+      "flowering"
+    ],
+    "mature_size": {
+      "height_in_max": 48
+    },
+    "image": {
+      "src": "/images/plants/kohleria-lindeniana/hero.jpg",
+      "alt": "A low mat of velvety green leaves with bold white veins and pink-flushed new growth, with a botanical-garden label reading Kohleria lindeniana.",
+      "width": 1600,
+      "height": 1200,
+      "author": "Daderot",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AGloxinella_lindeniana_-_Copenhagen_Botanical_Garden_-_DSC07426.JPG",
+      "attribution_text": "Photo by Daderot / Wikimedia Commons / CC0, resized"
+    }
+  },
+  {
+    "id": "episcia-reptans",
+    "common_name": "Flame violet",
+    "scientific_name": "Episcia reptans",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "care_level": "challenging",
+    "water_need": "high",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "human_safety": {
+      "humans": "non_toxic",
+      "notes": "California Poison Control System 'Know Your Plants!' Table 2 lists Episcia reptans (Flame violet; Moss agate) as nontoxic. The University of Nebraska-Lincoln Extension houseplant list (031-91) lists 'African Violet - (Episcia reptans) non-toxic'; UNL is corroboration only. The UC Davis list names Episcia cupreata (flame violet), a different species, and was not used. Keep all plants out of reach of very young children.",
+      "basis": "sourced"
+    },
+    "indoor_outdoor": "indoor",
+    "space_class": "small",
+    "humidity": "high",
+    "personality_tags": [
+      "humidity_lover",
+      "pet_friendly",
+      "compact",
+      "flowering",
+      "attention_lover"
+    ],
+    "mature_size": {
+      "height_in_max": 6
+    },
+    "image": {
+      "src": "/images/plants/episcia-reptans/hero.jpg",
+      "alt": "Bright red trumpet-shaped flowers among dark green, silver-veined, hairy leaves of a flame violet (Episcia reptans 'Lady Lou').",
+      "width": 1600,
+      "height": 1067,
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File%3AEpiscia_reptans_'Lady_Lou'_kz01.jpg",
+      "attribution_text": "Photo by Krzysztof Ziarnek, Kenraiz / Wikimedia Commons / CC BY-SA 4.0, resized"
     }
   }
 ]

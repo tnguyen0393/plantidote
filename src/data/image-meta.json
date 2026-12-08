@@ -186,5 +186,29 @@
   "zz-plant": {
     "width": 1200,
     "height": 1600
+  },
+  "graptopetalum-paraguayense": {
+    "width": 1600,
+    "height": 1205
+  },
+  "ceropegia-woodii": {
+    "width": 1067,
+    "height": 1600
+  },
+  "gerbera-jamesonii": {
+    "width": 1600,
+    "height": 1200
+  },
+  "stephanotis-floribunda": {
+    "width": 1000,
+    "height": 667
+  },
+  "kohleria-lindeniana": {
+    "width": 1600,
+    "height": 1200
+  },
+  "episcia-reptans": {
+    "width": 1600,
+    "height": 1067
   }
 }

@@ -968,7 +968,7 @@
       "description": "NCSU: water regularly from spring to autumn and during droughts; water sparingly in winter. The plant is drought tolerant and can also tolerate dry and nutrient-poor soils. 'Water regularly' alone is not used as a water_need level.",
       "cadence": "let_soil_dry_out"
     },
-    "humidity": null,
+    "humidity": "average",
     "mature_size": {
       "height_in_min": 12,
       "height_in_max": 36,
@@ -1015,7 +1015,11 @@
         "last_verified_date": "2026-11-27",
         "note": "Mapped let_soil_dry_out from NCSU drought-tolerant / water-sparingly / tolerate dry soils language."
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=282290",
+        "last_verified_date": "2026-11-27",
+        "note": "MoBot Plant Finder (Aspidistra elatior), Culture: \"Easily grown as a houseplant in St. Louis because, among other things, it tolerates a wide range of temperatures, does not require a humid atmosphere, may be grown in low light...\""
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/aspidistra-elatior/",
         "last_verified_date": "2026-11-27"
@@ -1058,11 +1062,6 @@
         "note": "NCSU gives a seasonal watering description and drought tolerance but not a single indoor dry-down or evenly-moist cadence. Enum left null."
       },
       {
-        "field": "humidity",
-        "code": "unverified",
-        "note": "No humidity class was stated on the NCSU or MoBot pages fetched."
-      },
-      {
         "field": "mature_size",
         "code": "mapping_note",
         "note": "Height 1-3 ft from NCSU and MoBot; spread was not stated as a numeric range. Context is outdoor (also used as a houseplant). Family: NCSU/MoBot Asparagaceae; ASPCA Liliaceae."
@@ -1076,6 +1075,16 @@
         "field": "mature_size",
         "code": "context_recode",
         "note": "NCSU/MoBot height 1–3 ft (12–36 in) is the species dimension; those pages also describe it as a houseplant and container plant (NCSU: 'indoors in pots', 'grow well in containers'). No separate indoor-only height was stated. context recoded from outdoor to indoor so the record can meet the v2 indoor-size contract; inches are unchanged."
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to average (ordinary indoor air) from 'does not require a humid atmosphere'. The source does not say it prefers dry air, so low was not used. This is a weaker mapping (no explicit class). The RHS genus page for aspidistras (not exact-species, not used as the source) says they are 'fine in the fairly dry air of typical homes'."
+      },
+      {
+        "field": "humidity",
+        "code": "lower_confidence",
+        "note": "No explicit humidity class in the source; mapped from 'does not require a humid atmosphere'."
       }
     ],
     "personality_tags": [
@@ -3277,7 +3286,7 @@
       "description": "Best grown in evenly moist but not soggy soil. Let the soil dry between waterings, but do not allow to wilt (MoBot). NCSU: keep the soil moist, but not soggy; allow it to dry between waterings. Watering from below works well.",
       "cadence": "let_top_inch_dry"
     },
-    "humidity": null,
+    "humidity": "high",
     "mature_size": {
       "height_in_min": 12,
       "height_in_max": 36,
@@ -3323,7 +3332,11 @@
         "source_url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=264610",
         "last_verified_date": "2026-11-27"
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://hgic.clemson.edu/indoor-plants-for-the-classroom/",
+        "last_verified_date": "2026-11-27",
+        "note": "Clemson HGIC, Indoor Plants for the Classroom: \"Common indoor plants, such as spider plants and peace lilies enjoy high humidity.\" NCSU Plant Toolbox (Spathiphyllum, already the record's source): brown leaf tips are caused by excessive direct sunlight, underwatering, or low humidity."
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
         "last_verified_date": "2026-11-27"
@@ -3366,11 +3379,6 @@
         "note": "NCSU: plants can grow up to 6 ft but more typically reach 3 ft high and wide indoors. Indoor size uses the typical 1-3 ft; MoBot profile lists 1-6 ft height and 1-5 ft spread for the group."
       },
       {
-        "field": "humidity",
-        "code": "unverified",
-        "note": "NCSU notes brown leaf tips can be caused by low humidity but does not state a preferred humidity class. Left null."
-      },
-      {
         "field": "indoor_outdoor",
         "code": "mapping_note",
         "note": "Treated as indoor because NCSU and MoBot describe it as typically grown as a houseplant; hardy only in zones 11-12."
@@ -3393,12 +3401,22 @@
       {
         "field": "personality_tags",
         "code": "tag_basis",
-        "note": "flowering: NCSU: \"showy, white blooms that change to pale green after 10 days\"; NCSU Flower Value To Gardener: Long Bloom Season ; Showy https://plants.ces.ncsu.edu/plants/spathiphyllum/ (verified 2026-11-27)."
+        "note": "flowering: flowering = the flowers are the main ornamental feature on a houseplant: NCSU Flower Value To Gardener Showy and/or Play Value Attractive Flowers, blooming under normal indoor culture. Evidence: NCSU: \"showy, white blooms that change to pale green after 10 days\" | NCSU Flower Value To Gardener: Long Bloom Season ; Showy (https://plants.ces.ncsu.edu/plants/spathiphyllum/)"
       },
       {
         "field": "personality_tags",
         "code": "tag_basis",
-        "note": "weaker_call. lush: NCSU: \"popular as specimens or accents in interior groupings for their deep-green glossy foliage and showy, white blooms\"; NCSU: \"wide foliage\"; NCSU: leaves \"4 to 25 inches long and 1 to 10 inches wide\"; NCSU Design Feature: Accent ; Specimen https://plants.ces.ncsu.edu/plants/spathiphyllum/ (verified 2026-11-27)."
+        "note": "lush: lush = NCSU describes large, broad, or full glossy foliage used as a specimen or in interior groupings. Weaker than L1 (no 'lush'/'dense'/'bushy' wording). Flagged weaker_call. Evidence: NCSU: \"popular as specimens or accents in interior groupings for their deep-green glossy foliage and showy, white blooms\" | NCSU: \"wide foliage\" | NCSU: leaves \"4 to 25 inches long and 1 to 10 inches wide\" | NCSU Design Feature: Accent ; Specimen (https://plants.ces.ncsu.edu/plants/spathiphyllum/)"
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to high. The record's taxon is Spathiphyllum spp. (peace lily group), so a peace-lily-level statement matches it; no species-level humidity statement exists for a single Spathiphyllum species. Lower confidence."
+      },
+      {
+        "field": "humidity",
+        "code": "lower_confidence",
+        "note": "Group-level (peace lily / Spathiphyllum spp.) statement, not a single species."
       }
     ],
     "personality_tags": [
@@ -3613,7 +3631,7 @@
       "description": "Allow the top of the soil to dry out between waterings (NCSU). Also tagged drought tolerant.",
       "cadence": "let_top_inch_dry"
     },
-    "humidity": null,
+    "humidity": "low",
     "mature_size": {
       "height_in_min": 2,
       "height_in_max": 8,
@@ -3661,7 +3679,11 @@
         "source_url": "https://plants.ces.ncsu.edu/plants/tulista-pumila/",
         "last_verified_date": "2026-11-27"
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://www.rhs.org.uk/plants/501170/tulista-pumila/details",
+        "last_verified_date": "2026-11-27",
+        "note": "RHS Plants, Tulista pumila | pearl plant, Cultivation: \"Grow under glass in a standard cactus compost, in full light. Provide low humidity.\""
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/tulista-pumila/",
         "last_verified_date": "2026-11-27"
@@ -3717,7 +3739,12 @@
       {
         "field": "personality_tags",
         "code": "tag_basis",
-        "note": "sculptural: NCSU: \"forms a rosette of thick, fleshy, olive-green to dark brownish-green leaves that are covered in white tubercles\" https://plants.ces.ncsu.edu/plants/tulista-pumila/ (verified 2026-11-27)."
+        "note": "sculptural: sculptural = NCSU describes a rosette or stiff upright architectural form AND lists Design Feature Accent/Specimen (or the page describes a distinct geometric rosette). Evidence: NCSU: \"forms a rosette of thick, fleshy, olive-green to dark brownish-green leaves that are covered in white tubercles\" (https://plants.ces.ncsu.edu/plants/tulista-pumila/)"
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to low from 'Provide low humidity'."
       }
     ],
     "personality_tags": [
@@ -3767,7 +3794,7 @@
       "description": "Let the well-drained potting medium dry out between waterings (NCSU). MoBot: keep soil consistently moist during the growing season and reduce watering from fall to late winter.",
       "cadence": "let_soil_dry_out"
     },
-    "humidity": null,
+    "humidity": "high",
     "mature_size": {
       "height_in_min": 72,
       "height_in_max": 96,
@@ -3813,7 +3840,11 @@
         "source_url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/",
         "last_verified_date": "2026-11-27"
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://hgic.clemson.edu/factsheet/how-to-grow-pothos-indoors-epipremnum-spp-care-cultivars-and-common-problems/",
+        "last_verified_date": "2026-11-27",
+        "note": "Clemson HGIC 1568 (E. aureum): \"Humidity: Prefers 50% to 70%\"; the same sheet gives the average home range as 30 to 60% and says pothos will tolerate that. Wisconsin Horticulture: \"does best in filtered light, with high humidity\" (https://hort.extension.wisc.edu/articles/pothos-epipremmum-aureum/). SDSU Extension: \"Pothos prefer high humidity\" (https://extension.sdstate.edu/pothos-devils-ivy-golden-pothos-house-plant-how). NCSU recommends a humidifier or pebble tray to increase humidity (already the record's source)."
+      },
       "mature_size": {
         "source_url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=276360",
         "last_verified_date": "2026-11-27"
@@ -3856,11 +3887,6 @@
         "note": "NCSU: let the potting medium dry out between watering. MoBot culture: keep soil consistently moist during the growing season, then reduce watering from fall to late winter. Cadence enum follows the more specific NCSU indoor instruction."
       },
       {
-        "field": "humidity",
-        "code": "unverified",
-        "note": "NCSU recommends a humidifier or pebble tray to increase humidity but does not state a preferred humidity class. Left null."
-      },
-      {
         "field": "pet_safety",
         "code": "source_conflict",
         "note": "Devil's Ivy page lists toxic to dogs, cats, and horses. The Golden Pothos page for the same species (Epipremnum aureum) lists toxic to dogs and cats only and uses slightly different clinical-sign wording. Record follows the Devil's Ivy page."
@@ -3878,7 +3904,12 @@
       {
         "field": "personality_tags",
         "code": "tag_basis",
-        "note": "trailing: NCSU: \"grown for its glossy, green or variegated leaves on cascading stems\"; NCSU: \"the trailing and climbing vines can grow as long as 40 feet\"; NCSU: \"This feature makes it well-suited for hanging baskets\" https://plants.ces.ncsu.edu/plants/epipremnum-aureum/ (verified 2026-11-27)."
+        "note": "trailing: trailing = NCSU Habit/Form lists Cascading/Weeping/Creeping/Prostrate or the text says trailing, cascading, pendulous or hanging-basket stems. Evidence: NCSU: \"grown for its glossy, green or variegated leaves on cascading stems\" | NCSU: \"the trailing and climbing vines can grow as long as 40 feet\" | NCSU: \"This feature makes it well-suited for hanging baskets\" (https://plants.ces.ncsu.edu/plants/epipremnum-aureum/)"
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to high: the preferred range (50-70%) is above the average-home range the same Clemson sheet gives, and two more extension sources say 'high humidity'. Tension: Clemson also says pothos tolerates ordinary home air, so this is a preference, not a requirement."
       },
       {
         "field": "personality_tags",
@@ -4591,7 +4622,7 @@
       "description": "NCSU: allow the soil to dry to the touch at the top before watering and reduce watering in the winter months; intolerant of wet soil and very dry soil. Clemson (Peperomia, including watermelon peperomia / P. argyraea): prefers to dry out between waterings.",
       "cadence": "let_top_inch_dry"
     },
-    "humidity": null,
+    "humidity": "high",
     "mature_size": {
       "height_in_min": 8,
       "height_in_max": 8,
@@ -4640,7 +4671,11 @@
         "last_verified_date": "2026-11-27",
         "note": "Species-level top-dry language used for cadence. Clemson genus/species page dry-out-between is cited as a conflicting lower signal on water_need."
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285109",
+        "last_verified_date": "2026-11-27",
+        "note": "MoBot Plant Finder (Peperomia argyreia), Culture: \"Likes high humidity in summer, so consider setting plant in a humidified room.\" NCSU and RHS species pages give no humidity class for this species."
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/peperomia-argyraea/",
         "last_verified_date": "2026-11-27",
@@ -4707,7 +4742,12 @@
       {
         "field": "personality_tags",
         "code": "tag_basis",
-        "note": "collector: NCSU: \"The decorative, watermelon-striped, waxy leaves\"; NCSU: \"showy mixture of silver and white stripes\"; NCSU Design Feature: Accent ; Specimen https://plants.ces.ncsu.edu/plants/peperomia-argyraea/ (verified 2026-11-27)."
+        "note": "collector: collector = the unusual pattern, form, or habit is documented in a source, and it is something plant people seek out or trade (NCSU 'desired for' / 'unique' / 'collection' / distinctive named pattern plus evidence of popularity or propagation), not merely pretty or compact. Care level is a separate field. Evidence: NCSU: \"The decorative, watermelon-striped, waxy leaves\" | NCSU: \"showy mixture of silver and white stripes\" | NCSU Design Feature: Accent ; Specimen (https://plants.ces.ncsu.edu/plants/peperomia-argyraea/)"
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to high from 'likes high humidity in summer'. Single exact-species source (no conflicting source found, unlike P. caperata and P. obtusifolia where NCSU says medium to low)."
       }
     ],
     "personality_tags": [
@@ -4757,7 +4797,7 @@
       "description": "Water routinely but allow the soil to dry out between waterings. Water twice monthly in summer only if the soil has dried out completely; about once a month in winter (NCSU). MoBot: water regularly but allow the soils to dry between applications; avoid wet soils.",
       "cadence": "let_soil_dry_out"
     },
-    "humidity": null,
+    "humidity": "average",
     "mature_size": {
       "height_in_min": 24,
       "height_in_max": 36,
@@ -4803,7 +4843,11 @@
         "source_url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/",
         "last_verified_date": "2026-11-27"
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://hgic.clemson.edu/factsheet/zz-plant-zamioculcas-zamiifolia-indoor-care-growing-tips-plant-guide/",
+        "last_verified_date": "2026-11-27",
+        "note": "Clemson HGIC 1570 (Zamioculcas zamiifolia): \"ZZ plants are acclimated to arid conditions and will thrive with regular indoor humidity levels.\" Illinois Extension (2026-01-09 blog): \"adapts to variable humidity levels\" (https://extension.illinois.edu/blogs/good-growing/2026-01-09-houseplant-spotlight-zz-plant)."
+      },
       "mature_size": {
         "source_url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=d179",
         "last_verified_date": "2026-11-27"
@@ -4851,11 +4895,6 @@
         "note": "MoBot height/spread 2-3 ft; NCSU Dimensions height 2-4 ft. Indoor size uses MoBot 24-36 in."
       },
       {
-        "field": "humidity",
-        "code": "unverified",
-        "note": "Neither NCSU nor MoBot stated a humidity preference class."
-      },
-      {
         "field": "care_level",
         "code": "mapping_note",
         "note": "Mapped from NCSU and MoBot Maintenance: Low -> easy."
@@ -4879,6 +4918,11 @@
         "field": "overwintering",
         "code": "deferred_indoor_scope",
         "note": "Launch is indoor-only. indoor_outdoor remains 'both' as previously sourced. overwintering was not filled, per the indoor-only scope change."
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to average (ordinary indoor air) from 'thrive with regular indoor humidity levels'."
       }
     ],
     "personality_tags": [
@@ -4926,7 +4970,7 @@
       "description": "Soil should be kept moist, with less frequent watering in winter, as overwatering may cause rot (NCSU).",
       "cadence": "keep_evenly_moist"
     },
-    "humidity": null,
+    "humidity": "average",
     "mature_size": {
       "height_in_min": 12,
       "height_in_max": 24,
@@ -4987,7 +5031,11 @@
         "source_url": "https://plants.ces.ncsu.edu/plants/gynura-aurantiaca/",
         "last_verified_date": "2026-11-27"
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://ask.ifas.ufl.edu/publication/EP346/pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "UF/IFAS EDIS ENH1079 / EP346, Cultural Guidelines for Commercial Production of Purple Passion Plant (Gynura aurantiaca), Interior Care: \"Plants maintain their aesthetic appearance better if relative humidity is kept between 40% and 60%.\""
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/gynura-aurantiaca/",
         "last_verified_date": "2026-11-27"
@@ -5021,11 +5069,6 @@
     },
     "flags": [
       {
-        "field": "humidity",
-        "code": "unsourced",
-        "note": "No humidity preference stated on the exact-species sources; left null."
-      },
-      {
         "field": "mature_size",
         "code": "mapping_note",
         "note": "NCSU gives height only (1-2 ft). Spread not stated; NCSU Available Space To Plant (3-6 ft) was not used as spread."
@@ -5039,6 +5082,16 @@
         "field": "personality_tags",
         "code": "mapping_note",
         "note": "trailing from NCSU sprawling/twining habit and hanging-basket use."
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to average: 40-60% relative humidity is ordinary indoor air. The source is a commercial-production guide; its interior-care paragraph is the only humidity statement found for this exact species."
+      },
+      {
+        "field": "humidity",
+        "code": "lower_confidence",
+        "note": "Commercial-production interior-care paragraph only."
       }
     ],
     "images": [
@@ -5375,7 +5428,7 @@
       "description": "Grows best in moist, humus-rich soil; tagged drought intolerant (NCSU). Clemson indoor ferns: all ferns are moisture lovers; do not allow any of them to dry out completely.",
       "cadence": "keep_evenly_moist"
     },
-    "humidity": null,
+    "humidity": "low",
     "mature_size": {
       "height_in_min": 17,
       "height_in_max": 24,
@@ -5439,7 +5492,11 @@
         "last_verified_date": "2026-11-27",
         "note": "NCSU #drought intolerant; prose 'grows best in moist, humus-rich soil'. Clemson general fern rule quoted."
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://hgic.clemson.edu/factsheet/indoor-ferns/",
+        "last_verified_date": "2026-11-27",
+        "note": "Clemson HGIC, Indoor Ferns, Holly Fern (Cyrtomium falcatum): \"This is an easy, adaptable fern. It tolerates dry air, drafts and low light levels.\" NC Cooperative Extension (Union County): holly fern \"will also tolerate dry air so is a good candidate for use as a house plant\" (https://union.ces.ncsu.edu/news/christmas-and-holly-ferns-2022/). NCSU Plant Toolbox tags it 'humidity tolerant' (already the record's source)."
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/cyrtomium-falcatum/",
         "last_verified_date": "2026-11-27",
@@ -5484,11 +5541,6 @@
         "note": "Assigned high from drought-intolerant tag plus the Clemson fern rule (genus-general care text, not safety). No species-level dry-down instruction found."
       },
       {
-        "field": "humidity",
-        "code": "unsourced",
-        "note": "Clemson says it tolerates dry air and NCSU tags it humidity tolerant; neither states a preference. Left null."
-      },
-      {
         "field": "space_class",
         "code": "mapping_note",
         "note": "Height <=24 in -> small, but NCSU width is 2-3 ft."
@@ -5501,7 +5553,17 @@
       {
         "field": "personality_tags",
         "code": "tag_basis",
-        "note": "lush: NCSU Habit/Form: Clumping ; Dense ; Erect ; Mounding ; Rounded; NCSU: \"lustrous, pinnately compound fronds\" https://plants.ces.ncsu.edu/plants/cyrtomium-falcatum/ (verified 2026-11-27)."
+        "note": "lush: lush = NCSU describes dense, bushy or lush foliage (Habit/Form Dense, or the words bushy/lush/dense growth). Evidence: NCSU Habit/Form: Clumping ; Dense ; Erect ; Mounding ; Rounded | NCSU: \"lustrous, pinnately compound fronds\" (https://plants.ces.ncsu.edu/plants/cyrtomium-falcatum/)"
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to low from two independent exact-species extension statements that it tolerates dry air. This is a tolerance statement, not a stated preference; mapped to low because the matcher only penalizes plants that want MORE humidity than the room, so low records 'fine in dry air' without overclaiming a need for humidity."
+      },
+      {
+        "field": "humidity",
+        "code": "lower_confidence",
+        "note": "Tolerance statement, not a stated preference."
       }
     ],
     "images": [
@@ -5685,7 +5747,7 @@
       "description": "Needs bright indoor light with no direct sunlight and constant moisture; after the second bloom reduce watering until the foliage dies back, then rest the tuber (NCSU).",
       "cadence": "keep_evenly_moist"
     },
-    "humidity": null,
+    "humidity": "high",
     "mature_size": {
       "height_in_min": 6,
       "height_in_max": 12,
@@ -5746,7 +5808,11 @@
         "source_url": "https://plants.ces.ncsu.edu/plants/sinningia-speciosa/",
         "last_verified_date": "2026-11-27"
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://aggie-horticulture.tamu.edu/ornamental/a-reference-guide-to-plant-care-handling-and-merchandising/selected-foliage-flowering-plants/flowering-plants/gloxinia/",
+        "last_verified_date": "2026-11-27",
+        "note": "Texas A&M AgriLife Extension (Scientific name: Sinningia speciosa): \"Require fairly high humidity.\" Iowa State Extension: after dormancy, place the gloxinia in a \"brightly lit, warm (65 to 75 degrees Fahrenheit), humid location\" (https://yardandgarden.extension.iastate.edu/faq/how-do-you-care-gloxinia)."
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/sinningia-speciosa/",
         "last_verified_date": "2026-11-27"
@@ -5790,11 +5856,6 @@
         "note": "Moist during growth; watering is reduced to dormancy after flowering. water_need reflects the growing season."
       },
       {
-        "field": "humidity",
-        "code": "unsourced",
-        "note": "Humidity text on NCSU refers to rooting cuttings only. Left null."
-      },
-      {
         "field": "images",
         "code": "modified",
         "note": "Hero image resized from the Wikimedia Commons original (4864×3648, 14.7 MB) to 1600×1200 JPEG (223 KB). Uncompressed original kept at research/batch3/commons/originals/gloxinia-hero-original.jpg."
@@ -5803,6 +5864,11 @@
         "field": "human_safety",
         "code": "archived_source",
         "note": "Human safety cites the archived UC Davis safe list (capture 2010-01-25). Ivy accepted this source on 2026-11-27, provided the archive URL and capture date are cited and the original URL is kept in notes."
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to high from 'require fairly high humidity'. Iowa State (common name only) agrees but is corroboration only."
       }
     ],
     "images": [
@@ -6304,7 +6370,7 @@
       "description": "Drought tolerant; best to allow the soil to dry out between waterings and then water deeply. Overwatering can cause root or stem rot (NCSU).",
       "cadence": "let_soil_dry_out"
     },
-    "humidity": null,
+    "humidity": "low",
     "mature_size": {
       "height_in_min": 6,
       "height_in_max": 18,
@@ -6365,7 +6431,11 @@
         "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-blossfeldiana/",
         "last_verified_date": "2026-11-27"
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://extension.illinois.edu/blogs/good-growing/2025-12-19-nontraditional-holiday-plant-kalanchoe",
+        "last_verified_date": "2026-11-27",
+        "note": "Illinois Extension, A nontraditional holiday plant: Kalanchoe (focus species K. blossfeldiana): \"As a house plant, Kalanchoe prefers bright indirect sunlight, very well drained soils, and relatively low humidity.\" NYBG Houseplant Care guide for K. blossfeldiana: \"do not need misting\" (https://libguides.nybg.org/kalanchoe, corroboration only; not an extension service). The NCSU Kalanchoe genus page also says low relative humidity but is genus-level and not used."
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-blossfeldiana/",
         "last_verified_date": "2026-11-27"
@@ -6398,14 +6468,14 @@
     },
     "flags": [
       {
-        "field": "humidity",
-        "code": "unsourced",
-        "note": "No humidity preference stated. Left null."
-      },
-      {
         "field": "care_level",
         "code": "mapping_note",
         "note": "NCSU Maintenance: Low -> easy."
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to low from 'relatively low humidity'."
       }
     ],
     "images": [
@@ -6440,7 +6510,7 @@
       "description": "The soil should be allowed to dry out between waterings; overwatering can cause root rot (NCSU).",
       "cadence": "let_soil_dry_out"
     },
-    "humidity": null,
+    "humidity": "low",
     "mature_size": {
       "height_in_min": 12,
       "height_in_max": 36,
@@ -6502,7 +6572,11 @@
         "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/",
         "last_verified_date": "2026-11-27"
       },
-      "humidity": null,
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Plant Toolbox (Kalanchoe tomentosa): \"The plant prefers low humidity, is intolerant of extreme heat, and is not cold hardy.\""
+      },
       "mature_size": {
         "source_url": "https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/",
         "last_verified_date": "2026-11-27"
@@ -6540,11 +6614,6 @@
         "note": "ASPCA 'Panda Plant' page is Philodendron bipennifolium, a different plant, and was NOT used. NCSU exact-species poison block used."
       },
       {
-        "field": "humidity",
-        "code": "unsourced",
-        "note": "No humidity preference stated. Left null."
-      },
-      {
         "field": "care_level",
         "code": "mapping_note",
         "note": "NCSU Maintenance: Low -> easy."
@@ -6552,7 +6621,12 @@
       {
         "field": "personality_tags",
         "code": "tag_basis",
-        "note": "collector: NCSU: \"Its unique leaves will attract attention and would make an excellent addition to your indoor succulent collection.\" https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/ (verified 2026-11-27). Added because NCSU meets the collector definition (unique leaves + 'succulent collection'). Not one of the 22 requested rows."
+        "note": "collector: collector = the unusual pattern, form, or habit is documented in a source, and it is something plant people seek out or trade (NCSU 'desired for' / 'unique' / 'collection' / distinctive named pattern plus evidence of popularity or propagation), not merely pretty or compact. Care level is a separate field. Evidence: NCSU: \"Its unique leaves will attract attention and would make an excellent addition to your indoor succulent collection.\" (https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/)"
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "Mapped to low from 'prefers low humidity'. NCSU species page, already cited by this record."
       }
     ],
     "images": [
@@ -7596,6 +7670,1022 @@
           "resized"
         ],
         "role": "hero"
+      }
+    ]
+  },
+  {
+    "id": "graptopetalum-paraguayense",
+    "common_name": "Ghost plant",
+    "other_common_names": [
+      "Mother of pearl"
+    ],
+    "scientific_name": "Graptopetalum paraguayense",
+    "family": "Crassulaceae",
+    "care_level": "easy",
+    "light": [
+      "full_sun",
+      "partial_shade"
+    ],
+    "water_cadence": {
+      "description": "Well-drained soil is a must; once established the plant is drought tolerant and the soil drainage is listed as occasionally dry (NCSU).",
+      "cadence": "let_soil_dry_out"
+    },
+    "humidity": null,
+    "mature_size": {
+      "height_in_min": 6,
+      "height_in_max": 12,
+      "spread_in_min": 24,
+      "spread_in_max": 36,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "water_need": "low",
+    "water_interval_days": null,
+    "space_class": "medium",
+    "human_safety": {
+      "humans": "non_toxic",
+      "basis": "sourced",
+      "notes": "California Poison Control System 'Know Your Plants!' Table 2 lists Graptopetalum paraguayense (Mother-of-pearl plant) as nontoxic; it also lists Sedum weinbergii under the same common name, which NCSU gives as the previous name of this species. Single poison-center source for humans. Keep all plants out of reach of very young children."
+    },
+    "personality_tags": [
+      "low_maintenance",
+      "forgiving_of_neglect",
+      "sun_lover",
+      "pet_friendly",
+      "compact",
+      "trailing"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names: Ghost Plant; Mother of Pearl. ASPCA 'Ghost Plant' page uses the previous name Sedum weinbergii."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: Mother of Pearl. 'Mother-of-pearl plant' is the CPCS wording."
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27"
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27"
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: Low -> easy; 'It is low maintenance and deer resistant.'"
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Light: Full sun (6+ hours) ; Partial Shade. 'This plant will grow in full sun to partial shade.' Prose adds leaves turn blue-gray in part shade or indoors."
+      },
+      "water_cadence": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'Well-drained soil is a must and once established is drought tolerant'; Soil Drainage: Good Drainage ; Occasionally Dry; Resistance To Challenges: Drought."
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "No humidity statement in NCSU; left null."
+      },
+      "mature_size": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Dimensions: height 6 in - 1 ft, width 2-3 ft. Prose: 'will grow to 1 foot tall and 2-3 feet wide'. Context is the potted/container plant."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Plant Type: Houseplant ; Succulent; Landscape Location includes Houseplants and Container."
+      },
+      "pet_safety": {
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ghost-plant",
+        "last_verified_date": "2026-11-27",
+        "note": "ASPCA 'Ghost Plant' (scientific name listed as Sedum weinbergii): Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses. NCSU's Graptopetalum paraguayense page lists 'Previously known as: Sedum weinbergii' and carries #non-toxic for cats/dogs/horses badges (NCSU page: https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/). CPCS Table 2 also pairs Sedum weinbergii with 'Mother-of-pearl plant'."
+      },
+      "water_need": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "Drought tolerant, occasionally dry soil, no keep-moist wording -> low. NCSU gives no explicit watering interval."
+      },
+      "human_safety": {
+        "source_url": "https://web.archive.org/web/20140513052557/http://www.calpoison.org/hcp/KNOW%20YOUR%20PLANTS-plant%20list%20for%20CPCS%2009B.pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "California Poison Control System 'Know Your Plants!' (Table 2, Nontoxic Plants by Latin or Scientific Name; the list is described as 'considered to be safe to humans'). The entry is not in the bold typeface the list uses for plants dangerous to dogs and cats. Archived copy captured 2014-05-13 (the live calpoison.org URL no longer serves the PDF). Entry: 'Graptopetalum paraguayense - Mother-of-pearl plant'. No exact-species entry was found in the other local lists (UC archive, UConn, UNL, MARI, TN, Utah)."
+      },
+      "space_class": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/",
+        "last_verified_date": "2026-11-27",
+        "note": "Largest NCSU dimension is the 3 ft (36 in) spread -> medium (<= 48 in). Height is only 6-12 in; NCSU Available Space To Plant: less than 12 inches."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "human_safety",
+        "code": "single_source_lower_confidence",
+        "note": "One exact-species human source: the CPCS 'Know Your Plants!' list (archived 2014-05-13). Review before it counts as kid-safe."
+      },
+      {
+        "field": "pet_safety",
+        "code": "synonym_note",
+        "note": "ASPCA lists the plant as Sedum weinbergii (ghost-plant). NCSU documents Sedum weinbergii as the previous name of Graptopetalum paraguayense, so the page is treated as exact-species. Both pet bases are sourced."
+      },
+      {
+        "field": "humidity",
+        "code": "unsourced",
+        "note": "No humidity statement in the sources; left null."
+      },
+      {
+        "field": "water_cadence",
+        "code": "mapping_note",
+        "note": "NCSU gives no explicit dry-down sentence; cadence let_soil_dry_out comes from 'drought tolerant once established' and Soil Drainage: Occasionally Dry."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU Habit/Form Prostrate ; Spreading and 'The stems ... eventually become pendulous and can look nice cascading over a pot'. compact: height_in_max 12 <= 18. forgiving_of_neglect: NCSU Resistance To Challenges includes Drought and the cadence is let_soil_dry_out."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Potted plant with blue-green rosettes on bare stems, indoors. The uploader's own caption names the species (ghost plant / mother-of-pearl plant). Resized from 4961x3735 to 1600x1205; no crop."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/graptopetalum-paraguayense/hero.jpg",
+        "alt": "A potted ghost plant (Graptopetalum paraguayense) with several blue-green rosettes on bare stems rising from a terracotta pot topped with small stones.",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3AA_graptopetalum_paraguayense,_common_names_%22ghost_plant%22_or_%22mother-of-pearl_plant%22..jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0",
+        "author": "PlaneManGreen",
+        "attribution_text": "Photo by PlaneManGreen / Wikimedia Commons / CC0, resized",
+        "role": "hero",
+        "modifications": [
+          "resized"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ceropegia-woodii",
+    "common_name": "String of hearts",
+    "other_common_names": [
+      "Chain of hearts",
+      "Rosary vine",
+      "Sweetheart vine",
+      "Necklace vine",
+      "Bushman's pipe"
+    ],
+    "scientific_name": "Ceropegia woodii",
+    "family": "Apocynaceae",
+    "care_level": "easy",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "water_cadence": {
+      "description": "Be careful not to overwater; allow the soil to dry out completely between waterings, and water even less in winter dormancy (NCSU).",
+      "cadence": "let_soil_dry_out"
+    },
+    "humidity": null,
+    "mature_size": {
+      "height_in_min": null,
+      "height_in_max": 36,
+      "spread_in_min": null,
+      "spread_in_max": null,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "water_need": "low",
+    "water_interval_days": null,
+    "space_class": "medium",
+    "human_safety": {
+      "humans": "non_toxic",
+      "basis": "sourced",
+      "notes": "Two exact-species lists name Ceropegia woodii as safe: the California Poison Control System 'Know Your Plants!' (Table 2: Ceropegia woodii - String of hearts, Rosary vine) and the University of California Cooperative Extension safe-plant list (Rosary vine, Ceropegia woodii; archived 2010-01-25). Keep all plants out of reach of very young children."
+    },
+    "personality_tags": [
+      "low_maintenance",
+      "pet_friendly",
+      "trailing",
+      "flowering"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names include Chain of Hearts, Rosary Vine, String of Hearts, Sweetheart Vine, Necklace Vine, Bushman's Pipe, Chinese Lantern. 'Chinese lantern' omitted because it is shared with other plants."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common-name list; the VPIS pet-safe list uses Chain of hearts, Rosary vine, String of hearts, Sweetheart vine."
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27"
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Family: Apocynaceae."
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: Low -> easy; Play Value: Easy to Grow."
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Light (structured): Dappled Sunlight. Prose: 'prefers ... bright, indirect sunlight'; 'Too much sunlight will result in scorched leaves'. -> bright_indirect, partial_shade."
+      },
+      "water_cadence": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'Be careful not to overwater this plant. It should be allowed to dry out completely between waterings. It is dormant over the winter and watering should be reduced even further.'"
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "No humidity statement in NCSU; left null."
+      },
+      "mature_size": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU gives no Dimensions field. Prose: stems 'drape over a container and hang down about 3 feet' (vines reach 12 ft in the wild). height_in_max 36 records the trailing length of the potted plant; the other three values are null."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Plant Type: Houseplant ; Succulent; Landscape Location: Container ; Hanging Baskets ; Houseplants ; Patio."
+      },
+      "pet_safety": {
+        "source_url": "https://www.animalpoisonline.co.uk/wp-content/uploads/2024/07/Pet-safe-plants-version-1.pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "Veterinary Poisons Information Service (VPIS / Animal PoisonLine, UK) 'Pet safe plants' list, Version 1, August 2023: 'Chain of hearts - Ceropegia woodii', 'Rosary vine', 'String of hearts', 'Sweetheart vine' — listed as safe for households with pets (the list notes any plant can cause mild stomach upset). Ivy accepted this exact-species veterinary poisons source on 2026-11-27. ASPCA was rechecked the same day under the scientific name and the common names string of hearts, string hearts, rosary vine, chain of hearts, hearts entangled, heart vine, sweetheart vine, necklace vine, and bushman's pipe: no ASPCA listing exists (all those slugs 404 on the plant-page path; the ASPCA search path returns 'Your selection did not return results'). NCSU has no pet badge. No reliable exact-species source listing the plant as toxic was found, so cats and dogs stay sourced non_toxic. Single pet source. The VPIS PDF itself sits behind a bot check on vpisglobal.com; the identical file is served from animalpoisonline.co.uk (cited)."
+      },
+      "water_need": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "'Dry out completely between waterings' -> let_soil_dry_out -> low. NCSU gives no interval in days."
+      },
+      "human_safety": {
+        "source_url": "https://web.archive.org/web/20140513052557/http://www.calpoison.org/hcp/KNOW%20YOUR%20PLANTS-plant%20list%20for%20CPCS%2009B.pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "California Poison Control System 'Know Your Plants!' (Table 2, Nontoxic Plants by Latin or Scientific Name; the list is described as 'considered to be safe to humans'). The entry is not in the bold typeface the list uses for plants dangerous to dogs and cats. Archived copy captured 2014-05-13 (the live calpoison.org URL no longer serves the PDF). Entry: 'Ceropegia woodii - Hearts entangled; Hearts-on-a-string; Heart vine; Rosary bead plant; Rosary vine; String of hearts'. Corroborated by the UC Davis / UC Cooperative Extension 'Safe Plants (by scientific name)' list: 'Rosary vine - Ceropegia woodii' (archived https://web.archive.org/web/20100125185847/www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm, captured 2010-01-25)."
+      },
+      "space_class": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+        "last_verified_date": "2026-11-27",
+        "note": "Trailing length about 3 ft (36 in) -> medium (<= 48 in); there is no spread value. Trailing stems are not automatically large."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "pet_safety",
+        "code": "single_source_ivy_accepted",
+        "note": "Only one exact-species pet source: the VPIS/Animal PoisonLine 'Pet safe plants' list (UK veterinary poisons service, Aug 2023). Ivy accepted it on 2026-11-27. ASPCA has no listing under Ceropegia woodii or the common names string of hearts, rosary vine, chain of hearts, hearts entangled, sweetheart vine, necklace vine, or bushman's pipe (rechecked 2026-11-27). NCSU has no pet badge. No reliable exact-species source listing it as toxic was found, so the record stays sourced non_toxic with pet_friendly. The VPIS PDF itself sits behind a bot check on vpisglobal.com; the identical file is served from animalpoisonline.co.uk (cited)."
+      },
+      {
+        "field": "human_safety",
+        "code": "multi_source",
+        "note": "Exact species in two lists (CPCS and UC Davis archive). CPCS is cited as the primary source."
+      },
+      {
+        "field": "humidity",
+        "code": "unsourced",
+        "note": "No humidity statement in the sources; left null."
+      },
+      {
+        "field": "mature_size",
+        "code": "partial",
+        "note": "Only height_in_max (the 3 ft trailing length) is stated; no spread or minimum. Other inch values are null."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "trailing: NCSU Habit/Form Cascading ; Climbing ; Prostrate and 'drape over a container'. flowering: NCSU Flower Value To Gardener: Showy, with purple tubular flowers in summer and fall. forgiving_of_neglect not applied: NCSU documents the dry-out cadence but no drought-tolerance statement or Resistance field."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Trailing marbled heart-shaped leaves on thin stems, in a botanical-garden greenhouse; the uploader's caption names Ceropegia woodii. Resized from 4199x6298 to 1067x1600; no crop."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/ceropegia-woodii/hero.jpg",
+        "alt": "Thin purple stems hanging down with small heart-shaped, silver-marbled green and purple leaves of a string of hearts (Ceropegia woodii) against a soft grey background.",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3ACeropegia_woodii_Ceropegia_Wooda_2024-04-26_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Agnieszka Kwiecień, Nova",
+        "attribution_text": "Photo by Agnieszka Kwiecień, Nova / Wikimedia Commons / CC BY-SA 4.0, resized",
+        "role": "hero",
+        "modifications": [
+          "resized"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gerbera-jamesonii",
+    "common_name": "Gerbera daisy",
+    "other_common_names": [
+      "Barberton daisy",
+      "Transvaal daisy",
+      "Gerber daisy",
+      "Veldt daisy"
+    ],
+    "scientific_name": "Gerbera jamesonii",
+    "family": "Asteraceae",
+    "care_level": "moderate",
+    "light": [
+      "full_sun",
+      "partial_shade"
+    ],
+    "water_cadence": {
+      "description": "Prefers moist, well-drained soil; keep it moist and fertilize lightly (NCSU). Soggy soil can cause root rot.",
+      "cadence": "keep_evenly_moist"
+    },
+    "humidity": null,
+    "mature_size": {
+      "height_in_min": 12,
+      "height_in_max": 18,
+      "spread_in_min": 12,
+      "spread_in_max": 15,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "water_need": "high",
+    "water_interval_days": null,
+    "space_class": "small",
+    "human_safety": {
+      "humans": "non_toxic",
+      "basis": "sourced",
+      "notes": "Two exact-species lists name Gerbera jamesonii as safe: the California Poison Control System 'Know Your Plants!' (Table 2: Gerbera jamesonii - African daisy, Gerbera daisy) and the University of California Cooperative Extension safe-plant list (Gerbera jamesonii; Transvaal daisy; archived 2010-01-25). Keep all plants out of reach of very young children."
+    },
+    "personality_tags": [
+      "sun_lover",
+      "pet_friendly",
+      "compact",
+      "flowering"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names: African Daisy, Barberton Daisy, Gerbera Daisy, Gerber Daisy, Transvaal Daisy, Veldt Daisy."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common-name list. 'African daisy' omitted: the name is shared with Dimorphotheca and Arctotis (CPCS lists both a Gerbera and a Dimorphotheca 'African daisy')."
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27"
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27"
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: Medium -> moderate."
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Light: Full sun (6+ hours) ; Partial Shade. 'prefers moist, well-drained soil ... in full sun'; 'give it some protection from the hot afternoon sun in hot climates'."
+      },
+      "water_cadence": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'prefers moist, well-drained soil rich in organic matter'; 'It should be kept moist'; 'enough moisture to prevent the soil from totally drying out'; 'Soggy soils can cause root rot'."
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "No humidity statement in NCSU; left null."
+      },
+      "mature_size": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Dimensions: height 1-1.5 ft, width 1-1.25 ft (basal rosette of leaves up to 20 in long; flower stems rise above)."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Landscape Location: Container ; Houseplants ; Small Space; also a garden/bedding plant and #florist plant. Treated as an indoor potted plant; see flag."
+      },
+      "pet_safety": {
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/african-daisy",
+        "last_verified_date": "2026-11-27",
+        "note": "ASPCA 'African Daisy' page, scientific name Gerbera jamesonii: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses. NCSU species page carries matching non-toxic badges. (The VPIS pet-safe list names 'Gerbera species' at genus level only and was not used.)"
+      },
+      "water_need": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "'Should be kept moist' -> keep_evenly_moist -> high. No interval stated."
+      },
+      "human_safety": {
+        "source_url": "https://web.archive.org/web/20140513052557/http://www.calpoison.org/hcp/KNOW%20YOUR%20PLANTS-plant%20list%20for%20CPCS%2009B.pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "California Poison Control System 'Know Your Plants!' (Table 2, Nontoxic Plants by Latin or Scientific Name; the list is described as 'considered to be safe to humans'). The entry is not in the bold typeface the list uses for plants dangerous to dogs and cats. Archived copy captured 2014-05-13 (the live calpoison.org URL no longer serves the PDF). Entry: 'Gerbera jamesonii - African daisy; Gerbera daisy' (a typo variant 'Gerbera jamesoni - Transvaal daisy' also appears). Corroborated by the UC Davis / UC Cooperative Extension list: 'Gerbera jamesonii - Gerbera; Transvaal daisy' (archived https://web.archive.org/web/20100125185847/www.plantsciences.ucdavis.edu/ce/king/poisplant/SAFE-SCI.htm, captured 2010-01-25)."
+      },
+      "space_class": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU height up to 1.5 ft (18 in) -> small (<= 24 in)."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "human_safety",
+        "code": "multi_source",
+        "note": "Exact species in two lists (CPCS and UC Davis archive). CPCS is cited as the primary source."
+      },
+      {
+        "field": "pet_safety",
+        "code": "name_collision",
+        "note": "ASPCA's 'African Daisy' page is Gerbera jamesonii, but the common name African daisy is shared by other plants; the ASPCA scientific name, not the common name, is what was matched."
+      },
+      {
+        "field": "indoor_outdoor",
+        "code": "mapping_note",
+        "note": "NCSU treats Gerbera as an annual or perennial bedding and cut-flower plant as well as a houseplant. The record is indoor-only because the schema's indoor_outdoor enum has only 'indoor'; it is a short-lived indoor bloomer and needs bright light. Quiz Designer may want to treat it as a seasonal florist plant."
+      },
+      {
+        "field": "humidity",
+        "code": "unsourced",
+        "note": "No humidity statement in the sources; left null."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "flowering: NCSU Flower Value To Gardener: Long Bloom Season ; Showy ; #showy flowers. compact: height_in_max 18 <= 18. sun_lover: full_sun in light."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Single orange gerbera daisy with dew drops among green leaves; the file is categorized Gerbera jamesonii on Commons. Resized from 4160x3120 to 1600x1200; no crop."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/gerbera-jamesonii/hero.jpg",
+        "alt": "A single orange gerbera daisy (Gerbera jamesonii) with a yellow-green center and dew drops on its petals, surrounded by green leaves.",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3AGerbera_jamesonii.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Adeep309",
+        "attribution_text": "Photo by Adeep309 / Wikimedia Commons / CC BY 4.0, resized",
+        "role": "hero",
+        "modifications": [
+          "resized"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stephanotis-floribunda",
+    "common_name": "Madagascar jasmine",
+    "other_common_names": [
+      "Bride's flower",
+      "Clustered wax flower",
+      "Hawaiian wedding flower"
+    ],
+    "scientific_name": "Stephanotis floribunda",
+    "family": "Asclepiadaceae",
+    "care_level": "challenging",
+    "light": [
+      "full_sun"
+    ],
+    "water_cadence": {
+      "description": "During the summer growth season the vine needs abundant water and high humidity; too much water leads to root rot, so the mix must drain well (NCSU).",
+      "cadence": "keep_evenly_moist"
+    },
+    "humidity": "high",
+    "mature_size": {
+      "height_in_min": null,
+      "height_in_max": null,
+      "spread_in_min": null,
+      "spread_in_max": null,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "water_need": "high",
+    "water_interval_days": null,
+    "space_class": "large",
+    "human_safety": {
+      "humans": "non_toxic",
+      "basis": "sourced",
+      "notes": "California Poison Control System 'Know Your Plants!' Table 2 lists Stephanotis floribunda (Bride's flower, Clustered wax flower, Wax flower) as nontoxic. The University of Nebraska-Lincoln Extension houseplant list (031-91) also lists 'Madagascar Jasmine (Stephanotis floribunda) non-toxic'; UNL is corroboration only. Keep all plants out of reach of very young children."
+    },
+    "personality_tags": [
+      "sun_lover",
+      "humidity_lover",
+      "pet_friendly",
+      "flowering",
+      "attention_lover"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names: Bride's Flower, Clustered Wax Flower, Hawaiian Wedding Flower, Madagascar Jasmine, Wax Flower. ASPCA uses Madagascar Jasmine."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common-name list. 'Wax flower' omitted: it is shared with Hoya and Chamelaucium."
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27"
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Family: Asclepiadaceae (ASPCA agrees). Current botanical placement is Apocynaceae; NCSU wording kept."
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: High -> challenging."
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Light: Full sun (6+ hours). 'During the summer growth season, this vine requires full sun'; 'Sudden full sun exposure too quickly will result in leaf blister and sun burns'; 'can flourish for years, grown indoors on a sunny windowsill'."
+      },
+      "water_cadence": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'requires full sun, abundant water, high humidity and a balanced fertilizer' in the growing season; Soil Drainage: Good Drainage ; Moist; 'Too much water will lead to root rot.' Wetter wording used."
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: the vine 'requires ... high humidity' during the summer growth season -> high. (Humidity is a soft score only.)"
+      },
+      "mature_size": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU gives no Dimensions field and no indoor-pot size; prose says the climber 'can grow to more than 20 feet'. All four inch values are null."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Plant Type: Vine; badges #houseplant #interiorscape; Landscape Location: Hanging Baskets ; Houseplants; 'grown indoors on a sunny windowsill'; must return indoors when temperatures approach 39 F."
+      },
+      "pet_safety": {
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/madagascar-jasmine",
+        "last_verified_date": "2026-11-27",
+        "note": "ASPCA 'Madagascar Jasmine' (Stephanotis floribunda): Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses. NCSU species badges agree. Corroborated by the VPIS/Animal PoisonLine pet-safe list: 'Madagascar jasmine - Stephanotis floribunda' (https://www.animalpoisonline.co.uk/wp-content/uploads/2024/07/Pet-safe-plants-version-1.pdf)."
+      },
+      "water_need": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "'Abundant water' and Soil Drainage Moist -> keep_evenly_moist -> high; the root-rot caution is a drainage caveat, not a dry-out instruction."
+      },
+      "human_safety": {
+        "source_url": "https://web.archive.org/web/20140513052557/http://www.calpoison.org/hcp/KNOW%20YOUR%20PLANTS-plant%20list%20for%20CPCS%2009B.pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "California Poison Control System 'Know Your Plants!' (Table 2, Nontoxic Plants by Latin or Scientific Name; the list is described as 'considered to be safe to humans'). The entry is not in the bold typeface the list uses for plants dangerous to dogs and cats. Archived copy captured 2014-05-13 (the live calpoison.org URL no longer serves the PDF). Entry: 'Stephanotis floribunda - Bride's flower; Clustered wax flower; Stephanotis; Wax flower'. Corroborated (not sole source) by UNL Extension 031-91: 'Madagascar Jasmine - (Stephanotis floribunda) non-toxic' (https://huntersgardencentre.com/wp-content/uploads/2022/03/Toxicity-of-Common-Houseplants-University-of-Nebraska.pdf)."
+      },
+      "space_class": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/stephanotis-floribunda/",
+        "last_verified_date": "2026-11-27",
+        "note": "Conservative default (see flag): no indoor size is sourced and the vine reaches 20+ ft, so large is used; large is the safe direction for the space filter."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "space_class",
+        "code": "unsourced_size_conservative",
+        "note": "No indoor pot size is sourced (NCSU gives none; prose says 20+ ft climber that needs a trellis). space_class=large is a conservative default so the plant is not offered to small-space users on a guess."
+      },
+      {
+        "field": "mature_size",
+        "code": "unsourced",
+        "note": "All four inch values are null: NCSU has no Dimensions and gives only the 20+ ft wild/commercial figure."
+      },
+      {
+        "field": "human_safety",
+        "code": "multi_source",
+        "note": "Exact species in CPCS (primary) and UNL (corroboration). UNL alone would not count."
+      },
+      {
+        "field": "light",
+        "code": "mapping_note",
+        "note": "NCSU lists only full sun. Indoors this means a sunny window; the record does not add bright_indirect because no source says so."
+      },
+      {
+        "field": "care_level",
+        "code": "mapping_note",
+        "note": "NCSU Maintenance: High -> challenging."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "attention_lover: High maintenance plus several demands in NCSU prose (full sun, abundant water but good drainage, high humidity, 68-90 F, must come indoors near 39 F, avoid sudden full sun). flowering: clusters of waxy, intensely fragrant white flowers; Flower Value Fragrant ; Good Cut. sun_lover: full_sun in light. humidity_lover: humidity high. No 'trailing' tag: NCSU habit is Ascending ; Climbing."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Cluster of white waxy Stephanotis flowers among glossy leaves at the US Botanic Garden; the Commons file page names the species. Used as uploaded (1000x667); the file is byte-identical to the Commons original (SHA-1 afe386772601893a68e19c7ed462c14c8558c8d0)."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/stephanotis-floribunda/hero.jpg",
+        "alt": "A cluster of white, star-shaped, waxy Madagascar jasmine (Stephanotis floribunda) flowers among glossy dark green leaves.",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3AStephanotis_floribunda_18zz.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "David J. Stang",
+        "attribution_text": "Photo by David J. Stang / Wikimedia Commons / CC BY-SA 4.0",
+        "role": "hero"
+      }
+    ]
+  },
+  {
+    "id": "kohleria-lindeniana",
+    "common_name": "Tree gloxinia",
+    "other_common_names": [
+      "Kohleria"
+    ],
+    "scientific_name": "Gloxinella lindeniana",
+    "family": "Gesneriaceae",
+    "care_level": "moderate",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "water_cadence": {
+      "description": "Needs moist but well-drained soil and medium to high humidity; keep temperatures above 60 F and avoid afternoon sun (NCSU).",
+      "cadence": "keep_evenly_moist"
+    },
+    "humidity": "high",
+    "mature_size": {
+      "height_in_min": 6,
+      "height_in_max": 48,
+      "spread_in_min": 6,
+      "spread_in_max": 24,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "water_need": "high",
+    "water_interval_days": null,
+    "space_class": "medium",
+    "human_safety": {
+      "humans": "non_toxic",
+      "basis": "sourced",
+      "notes": "California Poison Control System 'Know Your Plants!' Table 2 lists Kohleria lindeniana (Kohleria) as nontoxic; Kohleria lindeniana is the previous name of Gloxinella lindeniana per NCSU. Single poison-center source for humans. Keep all plants out of reach of very young children."
+    },
+    "personality_tags": [
+      "humidity_lover",
+      "pet_friendly",
+      "flowering"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names: Gloxinia, Tree Gloxinia. ASPCA 'Tree Gloxinia' = Kohleria lindeniana. 'Gloxinia' omitted: it is the common name of Sinningia speciosa, already in the catalog."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "CPCS common name 'Kohleria'."
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU page title is Gloxinella lindeniana, 'Previously known as: Kohleria lindeniana'. ASPCA and CPCS use Kohleria lindeniana; the two names are one species per NCSU."
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27"
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: Medium -> moderate."
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Light: Dappled Sunlight ; Partial Shade; 'Avoid the afternoon sun as the leaves will burn'; badge #morning sun. -> bright_indirect, partial_shade."
+      },
+      "water_cadence": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'moist but well-drained soil'; Soil Drainage: Good Drainage ; Moist."
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'medium to high humid conditions'; 'Flowers best in humid conditions'; Resistance To Challenges: Humidity. The upper level is used -> high (see flag). Humidity is a soft score only."
+      },
+      "mature_size": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Dimensions: height 6 in - 4 ft, width 6 in - 2 ft. NCSU Available Space To Plant: less than 12 inches (conflict kept visible in the flag)."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Plant Type: Houseplant; 'usually grown as a house plant and also in terrariums'."
+      },
+      "pet_safety": {
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tree-gloxinia",
+        "last_verified_date": "2026-11-27",
+        "note": "ASPCA 'Tree Gloxinia' (Kohleria lindeniana): Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses. NCSU species page carries matching non-toxic badges."
+      },
+      "water_need": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "'Moist but well-drained' -> keep_evenly_moist -> high."
+      },
+      "human_safety": {
+        "source_url": "https://web.archive.org/web/20140513052557/http://www.calpoison.org/hcp/KNOW%20YOUR%20PLANTS-plant%20list%20for%20CPCS%2009B.pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "California Poison Control System 'Know Your Plants!' (Table 2, Nontoxic Plants by Latin or Scientific Name; the list is described as 'considered to be safe to humans'). The entry is not in the bold typeface the list uses for plants dangerous to dogs and cats. Archived copy captured 2014-05-13 (the live calpoison.org URL no longer serves the PDF). Entry: 'Kohleria lindeniana - Kohleria'. No second exact-species human source was found."
+      },
+      "space_class": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/kohleria-lindeniana/",
+        "last_verified_date": "2026-11-27",
+        "note": "Largest NCSU dimension is 4 ft (48 in) tall -> medium (<= 48 in). NCSU's 'less than 12 inches' space note describes planting space and was not used."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "human_safety",
+        "code": "single_source_lower_confidence",
+        "note": "One exact-species human source: the CPCS list (archived 2014-05-13), filed under the previous name Kohleria lindeniana. Review before it counts as kid-safe."
+      },
+      {
+        "field": "scientific_name",
+        "code": "taxonomy_note",
+        "note": "Record uses NCSU's current name Gloxinella lindeniana. ASPCA and CPCS list Kohleria lindeniana; NCSU documents it as the previous name of this species. The id keeps 'kohleria' because that is the name on the safety lists."
+      },
+      {
+        "field": "humidity",
+        "code": "mapping_note",
+        "note": "NCSU says 'medium to high humid conditions' and 'flowers best in humid conditions'. Mapped to high (the upper level). Lower confidence than a single-level statement."
+      },
+      {
+        "field": "mature_size",
+        "code": "source_tension",
+        "note": "Dimensions (up to 4 ft tall) are wider than NCSU's 'less than 12 inches' Available Space note. Dimensions are used, so space_class is medium."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "flowering: NCSU Flower Value Showy; bell-shaped purple and white flowers in spring and summer. humidity_lover: humidity high."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Spreading plant with green leaves marked by white veins and red-flushed undersides, beside the garden's species label (Kohleria lindeniana, a Gesneriaceae accession from Ecuador). Resized from 4320x3240 to 1600x1200; no crop."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/kohleria-lindeniana/hero.jpg",
+        "alt": "A low mat of velvety green leaves with bold white veins and pink-flushed new growth, with a botanical-garden label reading Kohleria lindeniana.",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3AGloxinella_lindeniana_-_Copenhagen_Botanical_Garden_-_DSC07426.JPG",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0",
+        "author": "Daderot",
+        "attribution_text": "Photo by Daderot / Wikimedia Commons / CC0, resized",
+        "role": "hero",
+        "modifications": [
+          "resized"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "episcia-reptans",
+    "common_name": "Flame violet",
+    "other_common_names": [
+      "Flame African violet",
+      "Lady Lou",
+      "Moss agate",
+      "Acajou"
+    ],
+    "scientific_name": "Episcia reptans",
+    "family": "Gesneriaceae",
+    "care_level": "challenging",
+    "light": [
+      "bright_indirect",
+      "partial_shade"
+    ],
+    "water_cadence": {
+      "description": "Needs moist, well-drained soil, warmth and high humidity; keep water off the leaves, and cut back on watering in winter to prevent root rot (NCSU).",
+      "cadence": "keep_evenly_moist"
+    },
+    "humidity": "high",
+    "mature_size": {
+      "height_in_min": 4,
+      "height_in_max": 6,
+      "spread_in_min": 8,
+      "spread_in_max": 12,
+      "context": "indoor"
+    },
+    "indoor_outdoor": "indoor",
+    "pet_safety": {
+      "cats": "non_toxic",
+      "dogs": "non_toxic",
+      "toxic_principles": null,
+      "clinical_signs": null,
+      "cats_basis": "sourced",
+      "dogs_basis": "sourced"
+    },
+    "water_need": "high",
+    "water_interval_days": null,
+    "space_class": "small",
+    "human_safety": {
+      "humans": "non_toxic",
+      "basis": "sourced",
+      "notes": "California Poison Control System 'Know Your Plants!' Table 2 lists Episcia reptans (Flame violet; Moss agate) as nontoxic. The University of Nebraska-Lincoln Extension houseplant list (031-91) lists 'African Violet - (Episcia reptans) non-toxic'; UNL is corroboration only. The UC Davis list names Episcia cupreata (flame violet), a different species, and was not used. Keep all plants out of reach of very young children."
+    },
+    "personality_tags": [
+      "humidity_lover",
+      "pet_friendly",
+      "compact",
+      "flowering",
+      "attention_lover"
+    ],
+    "sources": {
+      "common_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common names: Acajou, Cyrtudeira, Flame, Flame African Violet, Flame Violet, Frosty, Lady Lou, Moss agate, Red African Violet."
+      },
+      "other_common_names": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU common-name list. 'Red African violet', 'Frosty' and 'Flame' omitted: ambiguous or cultivar-level names."
+      },
+      "scientific_name": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27"
+      },
+      "family": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27"
+      },
+      "care_level": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Maintenance: High -> challenging; badges #difficult to grow, #high maintenance."
+      },
+      "light": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Light: Dappled Sunlight ; Partial Shade. 'These plants need indirect sunlight'; 'Leaves scorch in full direct sun'."
+      },
+      "water_cadence": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: Soil Drainage: Good Drainage ; Moist; 'do not tolerate water on their leaves'; 'cut back on watering in winter to prevent root rot'; dieback 'if too much water'."
+      },
+      "humidity": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU: 'need indirect sunlight, warmth and high humidity'; Resistance To Challenges: Humidity; margins brown from low humidity -> high."
+      },
+      "mature_size": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Dimensions: height 4-6 in, width 8 in - 1 ft."
+      },
+      "indoor_outdoor": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU Plant Type: Houseplant; Landscape Location: Container ; Hanging Baskets ; Houseplants ; Small Space; also terrarium and greenhouse."
+      },
+      "pet_safety": {
+        "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/flame-african-violet",
+        "last_verified_date": "2026-11-27",
+        "note": "ASPCA 'Flame African Violet' (Episcia reptans): Non-Toxic to Dogs, Non-Toxic to Cats. NCSU species page carries matching non-toxic badges (cats, dogs, horses)."
+      },
+      "water_need": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "Moist soil -> keep_evenly_moist -> high; the winter cut-back and no-water-on-leaves cautions are not dry-out instructions."
+      },
+      "human_safety": {
+        "source_url": "https://web.archive.org/web/20140513052557/http://www.calpoison.org/hcp/KNOW%20YOUR%20PLANTS-plant%20list%20for%20CPCS%2009B.pdf",
+        "last_verified_date": "2026-11-27",
+        "note": "California Poison Control System 'Know Your Plants!' (Table 2, Nontoxic Plants by Latin or Scientific Name; the list is described as 'considered to be safe to humans'). The entry is not in the bold typeface the list uses for plants dangerous to dogs and cats. Archived copy captured 2014-05-13 (the live calpoison.org URL no longer serves the PDF). Entry: 'Episcia reptans - Flame violet; Moss agate'. Corroborated (not sole source) by UNL Extension 031-91: 'African Violet - (Episcia reptans) non-toxic' (https://huntersgardencentre.com/wp-content/uploads/2022/03/Toxicity-of-Common-Houseplants-University-of-Nebraska.pdf)."
+      },
+      "space_class": {
+        "source_url": "https://plants.ces.ncsu.edu/plants/episcia-reptans/",
+        "last_verified_date": "2026-11-27",
+        "note": "NCSU height 4-6 in, width up to 12 in -> small (<= 24 in)."
+      },
+      "water_interval_days": null
+    },
+    "flags": [
+      {
+        "field": "human_safety",
+        "code": "multi_source",
+        "note": "Exact species in CPCS (primary) and UNL (corroboration). UNL alone would not count. The UC Davis list's 'Flame violet' is Episcia cupreata, a different species, and was not counted."
+      },
+      {
+        "field": "pet_safety",
+        "code": "name_collision",
+        "note": "ASPCA 'Flame African Violet' is Episcia reptans; ASPCA 'Chocolate Soldier' and 'Episcia' pages are Episcia dianthiflora and were not used. 'African violet' (Streptocarpus ionanthus) is a different plant already in the catalog."
+      },
+      {
+        "field": "care_level",
+        "code": "mapping_note",
+        "note": "NCSU Maintenance: High -> challenging."
+      },
+      {
+        "field": "personality_tags",
+        "code": "tag_basis",
+        "note": "attention_lover: NCSU #difficult to grow ; #high maintenance; needs high humidity, indirect light, no water on leaves, a winter water cut-back; 'especially difficult in winter when the humidity is low and days are short'. flowering: Flower Value Showy; bright red trumpet flowers. compact: height_in_max 6 <= 18."
+      },
+      {
+        "field": "images",
+        "code": "image_note",
+        "note": "Red flowers and dark green, silver-veined, hairy leaves of the cultivar 'Lady Lou' (a name NCSU lists for Episcia reptans), in a botanical garden. Resized from 4608x3072 to 1600x1067; no crop."
+      }
+    ],
+    "images": [
+      {
+        "path": "images/plants/episcia-reptans/hero.jpg",
+        "alt": "Bright red trumpet-shaped flowers among dark green, silver-veined, hairy leaves of a flame violet (Episcia reptans 'Lady Lou').",
+        "source_url": "https://commons.wikimedia.org/wiki/File%3AEpiscia_reptans_'Lady_Lou'_kz01.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Krzysztof Ziarnek, Kenraiz",
+        "attribution_text": "Photo by Krzysztof Ziarnek, Kenraiz / Wikimedia Commons / CC BY-SA 4.0, resized",
+        "role": "hero",
+        "modifications": [
+          "resized"
+        ]
       }
     ]
   }
