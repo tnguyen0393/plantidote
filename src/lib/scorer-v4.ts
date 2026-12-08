@@ -269,13 +269,26 @@ function compareId(a: string, b: string): number {
   return 0;
 }
 
+/** v4.0 tie-breaks after the score: care-appetite distance, room-size distance, height, id. */
+export function compareV4TieBreak(
+  a: PlantRecordV4 & { care_level: CareLevel },
+  b: PlantRecordV4 & { care_level: CareLevel },
+  hc: HardConstraintsV4,
+): number {
+  const care = careDistance(a, hc) - careDistance(b, hc);
+  if (care) return care;
+  const size = sizeDistance(a, hc) - sizeDistance(b, hc);
+  if (size) return size;
+  const height = heightOf(a) - heightOf(b);
+  if (height) return height;
+  return compareId(a.id, b.id);
+}
+
 function familyOf(plant: PlantRecordV4): string {
   return plant.family || `_${plant.id}`;
 }
 
-function selectTop(
-  ranked: PlantRecordV4[],
-): { shown: PlantRecordV4[]; relaxed: boolean } {
+export function selectTopV4(ranked: PlantRecordV4[]): { shown: PlantRecordV4[]; relaxed: boolean } {
   const chosen: number[] = [];
   const counts = new Map<string, number>();
   for (let index = 0; index < ranked.length && chosen.length < RESULT_SET_SIZE; index += 1) {
@@ -397,7 +410,7 @@ export function score(
       if (height) return height;
       return compareId(a.id, b.id);
     });
-    const selected = selectTop(ranked);
+    const selected = selectTopV4(ranked);
     shownPlants = selected.shown as (PlantRecordV4 & { care_level: CareLevel })[];
     relaxed = selected.relaxed;
   } else {

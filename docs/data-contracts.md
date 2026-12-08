@@ -27,7 +27,7 @@ Launch data is indoor only. Question text, scoring rules, and plant facts are co
 
 Answer tiles use the final v4 question numbers. The quiz looks each tile up by answer id from `src/data/answers_alt.json`. No component hardcodes a question number. The four `q_experience` tiles are quiz answers. Staged cards are `public/art/cards/card_<slug>_og.png` and `card_<slug>_square.png`. Files in `public/og/` are the link previews from the art update.
 
-Quiz answers are passed as `?a=` plus eleven answer ids in question order, comma-separated. Example: `/result/sun-worshipper/?a=a_light_direct,a_time_all,a_exp_new,...`. The link reloads and can be shared. A result whose answers belong to a different type redirects to that type and keeps `a`. Bloom Chaser and Plant Nerd stay inactive, so they have no result page.
+Quiz answers are passed as `?a=` plus eleven answer ids in question order, comma-separated, then `v=4.1` and `c=b5h-53`. Leave `r` off the first result. Example: `/result/sun-worshipper/?a=a_light_direct,a_time_all,a_exp_new,...&v=4.1&c=b5h-53`. A retake adds `&r=` from 1 to 99. The link reloads and can be shared. A result whose answers belong to a different type redirects to that type and keeps every parameter. A link with no `v`, or with a `c` that is not the current catalog, is scored again with v4.1 at r=0 on the current catalog and shows the picks-updated note (`legacy_rescored`). Bloom Chaser and Plant Nerd stay inactive, so they have no result page.
 
 ## Plants
 
@@ -44,6 +44,8 @@ Plant JSON-LD is `schema.org/Thing`. It has no `Product`, `Offer`, price, or rat
 ## Quiz and scoring
 
 `src/data/questions.json` and `src/data/types.json` are quiz spec v4.0.0. `src/lib/scorer-v4.ts` is the runtime port of `reference/python/v4/scorer_v4.py`. `src/lib/scorer.ts` remains the v3.1 port and is what v4 calls for the hard safety filters. v3.1 golden cases in `tests/expected.json` still run against that module, including the rule that challenging plants stay out of v3.1 results. v4 does not use that rule.
+
+Result pages score with `src/lib/scorer-v41.ts` (spec v4.1): the v4.0 soft score minus the frozen penalty in `src/data/penalty/b5h-53.json`, then the retake order. The penalty file is also served at `/penalty/b5h-53.json` with a long immutable cache. v4.1 does not change who is eligible. Rooms with 5 or fewer safe plants keep the v4.0 order.
 
 v4 `score` returns the v3 fields plus `type_weights_raw`, `inactive_routes`, `picks` (`id`, `care_level`, `care_label`, `care_badge`, `care_copy`), `family_cap_relaxed`, and `data_errors_excluded`. Care level is not a filter. A missing or invalid `care_level` is `care_data`: the plant is hidden and is not an unlock tip or a limiting constraint. Unlock tips are light, travel, and space only.
 
