@@ -70,4 +70,8 @@ test("care badge colors use ink or off-white text, never lime or lavender text",
   assert.ok(soft, "softened retake button");
   assert.match(soft[0], /color:\s*#000000/);
   assert.doesNotMatch(soft[0], /lime|lavender|--lav|--lime/i);
+  const help = css.match(/\.retake-help\s*\{[^}]+\}/);
+  assert.ok(help, "softened retake helper");
+  assert.match(help[0], /color:\s*#000000/);
+  assert.doesNotMatch(help[0], /lime|lavender|--lav|--lime/i);
 });

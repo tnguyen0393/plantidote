@@ -7,7 +7,7 @@ import catalog from "@/data/catalog.json";
 import penaltyTable from "@/data/penalty/b5h-53.json";
 import questions from "@/data/questions.json";
 import types from "@/data/types.json";
-import { PICKS_UPDATED_NOTE, RETAKE_BUTTON_LABEL } from "@/lib/content-placeholders";
+import { PICKS_UPDATED_NOTE, RETAKE_BUTTON_LABEL, RETAKE_BUTTON_SOFT_LABEL, RETAKE_SOFT_HELP } from "@/lib/quiz-copy";
 import { fallbackNote } from "@/lib/fallback-copy";
 import { canonicalResultUrl, parseResultUrl, resolveResultUrl } from "@/lib/resolve-v41";
 import { type AnswerRecord, type PlantRecordV4, type TypeRecordV4 } from "@/lib/scorer-v4";
@@ -185,9 +185,18 @@ export default function ResultPicks({
             </ol>
           ) : null}
           <div className="quiz-actions">
-            <a className={state.retakeSoft ? "btn btn-soft" : "btn"} href={state.retakeHref}>
-              {RETAKE_BUTTON_LABEL}
+            <a
+              className={state.retakeSoft ? "btn btn-soft" : "btn"}
+              href={state.retakeHref}
+              aria-describedby={state.retakeSoft ? "retake-help" : undefined}
+            >
+              {state.retakeSoft ? RETAKE_BUTTON_SOFT_LABEL : RETAKE_BUTTON_LABEL}
             </a>
+            {state.retakeSoft ? (
+              <p id="retake-help" className="retake-help">
+                {RETAKE_SOFT_HELP}
+              </p>
+            ) : null}
           </div>
           <Disclosure />
           <AffiliateLink />

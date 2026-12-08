@@ -3,8 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { parseResultUrl, resolveResultUrl, canonicalResultUrl } from "../src/lib/resolve-v41.ts";
+import { safetyLabel } from "../src/lib/safety-label.ts";
 import { penaltyMilli, scoreV41, seedHex, sha256Hex, type PenaltyTable } from "../src/lib/scorer-v41.ts";
-import type { AnswerRecord, PlantRecordV4, TypeRecordV4 } from "../src/lib/scorer-v4.ts";
+import { combineV4, failReasonsV4, type AnswerRecord, type PlantRecordV4, type TypeRecordV4 } from "../src/lib/scorer-v4.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -186,6 +187,39 @@ test("v4.1 scorer rejects r outside 0..99 and r=99 has no next retake", async ()
   if (clamped.kind === "ok") {
     assert.deepEqual(clamped.result.plants, atCap.plants);
     assert.deepEqual(clamped.notices, ["r_clamped_to_99"]);
+  }
+});
+
+test("G11 fail_closed_default is filtered as toxic and is never labeled safe", async () => {
+  const shownCase = expected.cases.find((item) => item.id === "G11_fail_closed_default_shown");
+  const kidsCase = expected.cases.find((item) => item.id === "G12_fail_closed_default_excluded");
+  assert.ok(shownCase);
+  assert.ok(kidsCase);
+  const shown = await resolveResultUrl(shownCase.url, input);
+  const excluded = await resolveResultUrl(kidsCase.url, input);
+  assert.equal(shown.kind, "ok");
+  assert.equal(excluded.kind, "ok");
+  if (shown.kind !== "ok" || excluded.kind !== "ok") return;
+  const { hc } = combineV4(
+    kidsCase.answers.map((id) => answerMap[id]),
+    types,
+  );
+  const flagged = shownCase.expected.plants.filter((id) => {
+    const plant = plants.find((row) => row.id === id);
+    return plant?.human_safety?.basis === "fail_closed_default";
+  });
+  assert.ok(flagged.length > 0);
+  for (const id of flagged) {
+    const plant = plants.find((row) => row.id === id);
+    assert.ok(plant);
+    assert.equal(plant.human_safety?.humans, "toxic");
+    const label = safetyLabel("kids", plant.human_safety);
+    assert.equal(label.text, "Kid safety not confirmed");
+    assert.equal(label.verdict, "toxic");
+    assert.notEqual(label.text, "Kid-safe");
+    assert.equal(shown.result.plants.includes(id), true, id);
+    assert.equal(excluded.result.plants.includes(id), false, id);
+    assert.equal(failReasonsV4(plant, hc, "production").includes("kids"), true, id);
   }
 });
 

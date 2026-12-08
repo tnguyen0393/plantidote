@@ -145,6 +145,12 @@ main { padding-bottom: 2rem; }
   outline-offset: 3px;
 }
 
+.retake-help {
+  flex-basis: 100%;
+  margin: 0;
+  color: #000000;
+}
+
 .btn:disabled {
   cursor: not-allowed;
   border-style: dashed;
