@@ -8,9 +8,11 @@ Launch data is indoor only. Question text, scoring rules, and plant facts are co
 | --- | --- |
 | `/` | Landing. WebSite JSON-LD. Start link. Link to the plant catalog. |
 | `/quiz/` | One picture-choice question at a time. State stays in the browser. |
-| `/result/[type]/` | One static page per personality type. Personal picks are client-rendered from the `a` query. |
+| `/result/[type]/` | One static page per live personality type. The hero, the type name, and the blurb stay. The longer page copy from `src/data/result-copy.json` renders under the hero. Personal picks are client-rendered from the `a` query. Pet and kid labels in that copy are filled from `plants.json` at build time. |
 | `/plants/` | Static catalog. One photo card per plant record (53). CollectionPage / ItemList JSON-LD. |
 | `/plants/[id]/` | Static detail page for every plant record (53). |
+| `/guides/` | Index of the eight care guides. |
+| `/guides/[slug]/` | One static page per care guide. Copy is `src/content/guides/<slug>.md`. Pet and kid labels on the plant lines are filled from `plants.json` at build time. |
 
 `[type]` is the art slug, not the spec id:
 
@@ -23,6 +25,8 @@ Launch data is indoor only. Question text, scoring rules, and plant facts are co
 | `tiny_curator` | `tiny-curator` |
 | `doting_parent` | `helicopter-plant-parent` |
 
+Care guide slugs, in index order: `houseplants-safe-for-kids-and-pets`, `low-light-indoor-plants`, `houseplants-that-forgive-missed-waterings`, `humidity-loving-houseplants`, `compact-indoor-plants`, `indoor-plants-for-a-sunny-window`, `indoor-ferns`, `pet-safe-low-light-indoor-plants`.
+
 `src/data/art-types.json` includes the final v4 artwork for all eight types. Bloom Chaser (`bloom-chaser`, id `bloom_chaser`) and Plant Nerd (`plant-nerd`, id `plant_nerd`) stay inactive: the v4 scorer never returns those ids, and result pages are built only for live types, so these two have no route. Character image alt text is `art_alt`. Card image alt text is `card_alt`. `character_description` mirrors the spec pot description. There is no `character_alt` field.
 
 Answer tiles use the final v4 question numbers. The quiz looks each tile up by answer id from `src/data/answers_alt.json`. No component hardcodes a question number. The four `q_experience` tiles are quiz answers. Staged cards are `public/art/cards/card_<slug>_og.png` and `card_<slug>_square.png`. Files in `public/og/` are the link previews from the art update.
@@ -31,7 +35,7 @@ Quiz answers are passed as `?a=` plus eleven answer ids in question order, comma
 
 ## Plants
 
-`src/data/plants.json` is the catalog. Data validation uses `src/data/plant-schema.v2.2.json`. `plant-schema.v2.1.json` and `plant-schema.v2.json` stay in the repo. Detail pages and `/plants/` read the catalog at build time. Pet and kid labels use `safetyLabel` in `src/lib/safety-label.ts` and fail closed: `Pet-safe` only when both `pet_safety.cats` and `pet_safety.dogs` are `non_toxic`, `Kid-safe` only when `human_safety.humans` is `non_toxic`. The `pet_friendly` tag is not a safety label. There is no separate kids field; kid safety is `human_safety`. Schema v2.1 adds the `collector` personality tag. Quiz spec v3.1 scoring ignores any personality tag outside its matching list, including `collector`. Quiz spec v4 lists `collector` as a matching tag, so the live scorer counts it in the soft score.
+`src/data/plants.json` is the catalog. Data validation uses `src/data/plant-schema.v2.2.json`. `plant-schema.v2.1.json` and `plant-schema.v2.json` stay in the repo. Detail pages, `/plants/`, the care guides, and the result-page copy read the catalog at build time. Pet and kid labels use `safetyLabel` in `src/lib/safety-label.ts` and fail closed: `Pet-safe` only when both `pet_safety.cats` and `pet_safety.dogs` are `non_toxic`, `Kid-safe` only when `human_safety.humans` is `non_toxic`. The guide and result markdown keep the editor's sentences. The label slots on plant lines are replaced from the record when the page is built, so a stale "safe" in the file cannot be shown. The `pet_friendly` tag is not a safety label. There is no separate kids field; kid safety is `human_safety`. Schema v2.1 adds the `collector` personality tag. Quiz spec v3.1 scoring ignores any personality tag outside its matching list, including `collector`. Quiz spec v4 lists `collector` as a matching tag, so the live scorer counts it in the soft score.
 
 Optional `human_safety.basis`, `pet_safety.cats_basis`, and `pet_safety.dogs_basis` are each `sourced` or `fail_closed_default`. A missing basis is treated as `sourced`. `fail_closed_default` is valid only when the paired value is `toxic`, and that case is labeled "Kid safety not confirmed" or, when every toxic animal is `fail_closed_default`, "Pet safety not confirmed"; `sourced` keeps the toxic caution. Filters and the scorer do not read basis.
 

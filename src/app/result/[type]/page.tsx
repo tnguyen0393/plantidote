@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import MarkdownBody from "@/components/MarkdownBody";
 import ResultPicks from "@/components/ResultPicks";
 import artTypes from "@/data/art-types.json";
 import plants from "@/data/plants.json";
 import types from "@/data/types.json";
 import { characterAlt } from "@/lib/character-alt";
 import { accentForSlug } from "@/lib/palette";
+import { blocksForResult, resultCopyFor } from "@/lib/result-copy";
 import { SITE_URL, characterSrc, isLiveType, slugForType, typeIdForSlug } from "@/lib/site";
 
 type Params = { type: string };
@@ -27,15 +29,16 @@ export async function generateMetadata({
   const { type: slug } = await params;
   const id = typeIdForSlug(slug);
   const type = types.find((item) => item.id === id && isLiveType(item));
-  if (!type) return {};
+  const copy = resultCopyFor(slug);
+  if (!type || !copy) return {};
   const url = `${SITE_URL}/result/${slug}/`;
-  const description = type.blurb;
+  const description = copy.meta_description;
   return {
-    title: type.name,
+    title: copy.title,
     description,
     alternates: { canonical: url },
     openGraph: {
-      title: type.name,
+      title: copy.title,
       description,
       url,
       images: [
@@ -54,7 +57,8 @@ export default async function ResultPage({ params }: { params: Promise<Params> }
   const { type: slug } = await params;
   const id = typeIdForSlug(slug);
   const type = types.find((item) => item.id === id && isLiveType(item));
-  if (!type || !id) notFound();
+  const copy = id ? resultCopyFor(slug) : undefined;
+  if (!type || !id || !copy) notFound();
   const accent = accentForSlug(slug);
   const url = `${SITE_URL}/result/${slug}/`;
   const ld = {
@@ -85,6 +89,9 @@ export default async function ResultPage({ params }: { params: Promise<Params> }
           <p>{type.blurb}</p>
         </div>
       </div>
+      <article className="copy">
+        <MarkdownBody blocks={blocksForResult(slug, type.name)} />
+      </article>
       <ResultPicks typeId={id} slug={slug} familyById={familyById} />
     </main>
   );
